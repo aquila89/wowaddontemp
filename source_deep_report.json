@@ -1,0 +1,1593 @@
+{
+  "report_version": 2,
+  "archives": [
+    {
+      "archive": "wow_forever_kb.zip",
+      "file_count": 13,
+      "target_scripts": [
+        {
+          "path": "wow-forever-kb-main/README.md",
+          "line_count": 171,
+          "functions": [],
+          "imports": [
+            "import json, urllib.request"
+          ],
+          "database_sql_excerpts": [],
+          "preview": "# WoW Forever Armory & item data\n\n> **AI assistants (Claude, ChatGPT…):** to answer gear, quest or loot questions, read\n> https://gblaku.github.io/wow-forever-kb/llms.txt first. It explains how to answer and links\n> to every class, level, item and dungeon page.\n>\n> **Coding agents (Claude Code, Codex…):** you can also query the data directly. No build is needed:\n> ```bash\n> git clone https://github.com/gBlaku/wow-forever-kb && cd wow-forever-kb\n> curl -LO https://gblaku.github.io/wow-forever-kb/wow_forever.db\n> python query.py --class hunter --level 40 --slot ranged      # see --help; or use --sql\n> ```\n\nA free, searchable database of **World of Warcraft: Forever** items, quest rewards and boss loot.\nIt's built from the game client's own data, plus open-source quest and loot databases, and rebuilt\nautomatically every day.\n\n- **Search it:** https://gblaku.github.io/wow-forever-kb/\n- **Query it with SQL in your browser:** [open in Datasette Lite](https://lite.datasette.io/?url=https://gblaku.github.io/wow-forever-kb/wow_forever.db)\n- **Ask an AI:** paste https://gblaku.github.io/wow-forever-kb/llms.txt into Claude or ChatGPT, then\n  ask e.g. \"best weapons for a level 40 hunter\" or \"what drops in Uldaman\"\n- **Use it from code:** plain JSON and CSV files, listed [below](#data-api)\n\n## For players\n\nOpen the [Armory](https://gblaku.github.io/wow-forever-kb/):\n\n1. Pick your **class**, **level** and **slot**, or click a quick button like \"Hunter 40 · one-hand\".\n2. Results are sorted by DPS. Use **Sort by** to sort by a stat such as Agility.\n3. Click an item for its in-game style tooltip and **How to get it**: quest, boss with drop chance,\n   vendor, chest or crafting.\n4. The search box also finds bosses and zones. Try `Herod` or `Uldaman`.\n5. The **Quests** tab lists quests in your level range with what they reward. Rewards your class\n   can't use are crossed out.\n\nItems marked **Classic data** are still hidden in the Forever client. Their stats come from Classic\nand may change.\n\n## For AI assistants\n\n[`llms.txt`](https://gblaku.github.io/wow-forever-kb/llms.txt) is the entry point. It explains the\ndata and links to short Markdown pages an assistant can read in one go:\n\n- `ai/<class>.md`: weapon and armor rules, and links to levels 1-60\n- `ai/<class>/<level>.md`: best items per slot at that level, with stats and how to get each one,\n  plus quests with rewards ([example: hunter 40](https://gblaku.github.io/wow-forever-kb/ai/hunter/40.md))\n- `ai/item/<id>.md`: one i"
+        },
+        {
+          "path": "wow-forever-kb-main/build_db.py",
+          "line_count": 503,
+          "functions": [
+            {
+              "name": "load",
+              "line": 19
+            },
+            {
+              "name": "rpp_column",
+              "line": 112
+            },
+            {
+              "name": "damage_table",
+              "line": 126
+            },
+            {
+              "name": "main",
+              "line": 139
+            },
+            {
+              "name": "spell_duration",
+              "line": 188
+            },
+            {
+              "name": "effect_num",
+              "line": 200
+            },
+            {
+              "name": "fmt",
+              "line": 216
+            },
+            {
+              "name": "render",
+              "line": 223
+            },
+            {
+              "name": "sub",
+              "line": 227
+            },
+            {
+              "name": "val",
+              "line": 233
+            }
+          ],
+          "imports": [
+            "import csv",
+            "import json",
+            "import math",
+            "import os",
+            "import re",
+            "import sqlite3",
+            "import sys",
+            "import questie_sources  # quest rewards, vendors, crafting",
+            "import vmangos_loot     # creature and chest loot with drop chances"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 279,
+              "excerpt": "    if os.path.exists(con_path):\n        os.remove(con_path)\n    con = sqlite3.connect(con_path)\n    stat_cols = \", \".join(f\"{c} INTEGER\" for c in STAT_COLUMNS)\n    con.executescript(f\"\"\"\n    CREATE TABLE items (\n        id INTEGER PRIMARY KEY, name TEXT, hidden INTEGER, junk INTEGER,\n        quality INTEGER, quality_name TEXT, item_level INTEGER, required_level INTEGER,\n        item_class TEXT, subclass TEXT, slot TEXT, inventory_type INTEGER,\n        classes TEXT, class_mask INTEGER, bonding TEXT, is_unique INTEGER,\n        speed REAL, min_damage INTEGER, max_damage INTEGER, dps REAL, dps_approx INTEGER,\n        armor INTEGER, {stat_cols}, other_stats TEXT,\n        effects TEXT, item_set TEXT, required_reputation TEXT,\n        sell_price_copper INTEGER, buy_price_copper INTEGER, rep_rank TEXT, starts_quest INTEGER,\n        description TEXT, wowhead TEXT, estimated INTEGER);\n    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);"
+            },
+            {
+              "line": 281,
+              "excerpt": "    con = sqlite3.connect(con_path)\n    stat_cols = \", \".join(f\"{c} INTEGER\" for c in STAT_COLUMNS)\n    con.executescript(f\"\"\"\n    CREATE TABLE items (\n        id INTEGER PRIMARY KEY, name TEXT, hidden INTEGER, junk INTEGER,\n        quality INTEGER, quality_name TEXT, item_level INTEGER, required_level INTEGER,\n        item_class TEXT, subclass TEXT, slot TEXT, inventory_type INTEGER,\n        classes TEXT, class_mask INTEGER, bonding TEXT, is_unique INTEGER,\n        speed REAL, min_damage INTEGER, max_damage INTEGER, dps REAL, dps_approx INTEGER,\n        armor INTEGER, {stat_cols}, other_stats TEXT,\n        effects TEXT, item_set TEXT, required_reputation TEXT,\n        sell_price_copper INTEGER, buy_price_copper INTEGER, rep_rank TEXT, starts_quest INTEGER,\n        description TEXT, wowhead TEXT, estimated INTEGER);\n    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);\n    \"\"\")\n    for cls, subs in PROFICIENCY.items():"
+            },
+            {
+              "line": 282,
+              "excerpt": "    stat_cols = \", \".join(f\"{c} INTEGER\" for c in STAT_COLUMNS)\n    con.executescript(f\"\"\"\n    CREATE TABLE items (\n        id INTEGER PRIMARY KEY, name TEXT, hidden INTEGER, junk INTEGER,\n        quality INTEGER, quality_name TEXT, item_level INTEGER, required_level INTEGER,\n        item_class TEXT, subclass TEXT, slot TEXT, inventory_type INTEGER,\n        classes TEXT, class_mask INTEGER, bonding TEXT, is_unique INTEGER,\n        speed REAL, min_damage INTEGER, max_damage INTEGER, dps REAL, dps_approx INTEGER,\n        armor INTEGER, {stat_cols}, other_stats TEXT,\n        effects TEXT, item_set TEXT, required_reputation TEXT,\n        sell_price_copper INTEGER, buy_price_copper INTEGER, rep_rank TEXT, starts_quest INTEGER,\n        description TEXT, wowhead TEXT, estimated INTEGER);\n    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);\n    \"\"\")\n    for cls, subs in PROFICIENCY.items():\n        con.executemany(\"INSERT INTO proficiency VALUES (?,?)\", [(cls, s) for s in subs])"
+            },
+            {
+              "line": 292,
+              "excerpt": "        sell_price_copper INTEGER, buy_price_copper INTEGER, rep_rank TEXT, starts_quest INTEGER,\n        description TEXT, wowhead TEXT, estimated INTEGER);\n    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);\n    \"\"\")\n    for cls, subs in PROFICIENCY.items():\n        con.executemany(\"INSERT INTO proficiency VALUES (?,?)\", [(cls, s) for s in subs])\n    for cls, tiers in ARMOR.items():\n        top = ARMOR_ORDER.index(tiers[-1][0])\n        for i, a in enumerate(ARMOR_ORDER[: top + 1]):\n            lvl = next((l for t, l in tiers if t == a), 1)\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,?)\", (cls, a, lvl))\n        for a in (\"Miscellaneous\", \"Cosmetic\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")"
+            },
+            {
+              "line": 293,
+              "excerpt": "        description TEXT, wowhead TEXT, estimated INTEGER);\n    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);\n    \"\"\")\n    for cls, subs in PROFICIENCY.items():\n        con.executemany(\"INSERT INTO proficiency VALUES (?,?)\", [(cls, s) for s in subs])\n    for cls, tiers in ARMOR.items():\n        top = ARMOR_ORDER.index(tiers[-1][0])\n        for i, a in enumerate(ARMOR_ORDER[: top + 1]):\n            lvl = next((l for t, l in tiers if t == a), 1)\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,?)\", (cls, a, lvl))\n        for a in (\"Miscellaneous\", \"Cosmetic\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")"
+            },
+            {
+              "line": 294,
+              "excerpt": "    CREATE TABLE proficiency (class TEXT, subclass TEXT);\n    CREATE TABLE armor_proficiency (class TEXT, armor TEXT, from_level INTEGER);\n    CREATE TABLE meta (key TEXT, value TEXT);\n    \"\"\")\n    for cls, subs in PROFICIENCY.items():\n        con.executemany(\"INSERT INTO proficiency VALUES (?,?)\", [(cls, s) for s in subs])\n    for cls, tiers in ARMOR.items():\n        top = ARMOR_ORDER.index(tiers[-1][0])\n        for i, a in enumerate(ARMOR_ORDER[: top + 1]):\n            lvl = next((l for t, l in tiers if t == a), 1)\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,?)\", (cls, a, lvl))\n        for a in (\"Miscellaneous\", \"Cosmetic\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")"
+            },
+            {
+              "line": 302,
+              "excerpt": "        for i, a in enumerate(ARMOR_ORDER[: top + 1]):\n            lvl = next((l for t, l in tiers if t == a), 1)\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,?)\", (cls, a, lvl))\n        for a in (\"Miscellaneous\", \"Cosmetic\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):"
+            },
+            {
+              "line": 304,
+              "excerpt": "            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,?)\", (cls, a, lvl))\n        for a in (\"Miscellaneous\", \"Cosmetic\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()"
+            },
+            {
+              "line": 306,
+              "excerpt": "            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, a))\n        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []"
+            },
+            {
+              "line": 307,
+              "excerpt": "        if cls in (\"Warrior\", \"Paladin\", \"Shaman\"):\n            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []\n    for iid, it in item.items():"
+            },
+            {
+              "line": 308,
+              "excerpt": "            con.execute(\"INSERT INTO armor_proficiency VALUES (?,?,1)\", (cls, \"Shield\"))\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []\n    for iid, it in item.items():\n        sp = sparse.get(iid)"
+            },
+            {
+              "line": 309,
+              "excerpt": "    con.execute(\"INSERT INTO armor_proficiency VALUES ('Paladin','Libram',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Druid','Idol',1)\")\n    con.execute(\"INSERT INTO armor_proficiency VALUES ('Shaman','Totem',1)\")\n\n    # Classic item data (vmangos) for items the Forever client still hides\n    classic = {}\n    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []\n    for iid, it in item.items():\n        sp = sparse.get(iid)\n        cid, scid, inv = int(it[\"ClassID\"]), int(it[\"SubclassID\"]), int(it[\"InventoryType\"])"
+            },
+            {
+              "line": 315,
+              "excerpt": "    vm_path = os.path.join(DATA, \"vmangos\", \"mangos.sqlite\")\n    if os.path.exists(vm_path):\n        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []\n    for iid, it in item.items():\n        sp = sparse.get(iid)\n        cid, scid, inv = int(it[\"ClassID\"]), int(it[\"SubclassID\"]), int(it[\"InventoryType\"])\n        if cid == 2:\n            subclass = WEAPON_SUBCLASS.get(scid, subclass_names.get((it[\"ClassID\"], it[\"SubclassID\"])))\n        else:\n            subclass = subclass_names.get((it[\"ClassID\"], it[\"SubclassID\"]), \"\")\n        base = dict(id=int(iid), item_class=class_names.get(it[\"ClassID\"], it[\"ClassID\"]),\n                    subclass=subclass, slot=SLOTS.get(inv, str(inv)), inventory_type=inv,"
+            },
+            {
+              "line": 317,
+              "excerpt": "        vm = sqlite3.connect(f\"file:{vm_path}?mode=ro\", uri=True)\n        vm.row_factory = sqlite3.Row\n        for row in vm.execute(\"SELECT * FROM item_template WHERE patch <= 10 ORDER BY patch\"):\n            classic[row[\"entry\"]] = row\n        vm.close()\n\n    rows = []\n    for iid, it in item.items():\n        sp = sparse.get(iid)\n        cid, scid, inv = int(it[\"ClassID\"]), int(it[\"SubclassID\"]), int(it[\"InventoryType\"])\n        if cid == 2:\n            subclass = WEAPON_SUBCLASS.get(scid, subclass_names.get((it[\"ClassID\"], it[\"SubclassID\"])))\n        else:\n            subclass = subclass_names.get((it[\"ClassID\"], it[\"SubclassID\"]), \"\")\n        base = dict(id=int(iid), item_class=class_names.get(it[\"ClassID\"], it[\"ClassID\"]),\n                    subclass=subclass, slot=SLOTS.get(inv, str(inv)), inventory_type=inv,\n                    wowhead=f\"https://www.wowhead.com/forever/item={iid}\")\n        cl = None"
+            },
+            {
+              "line": 475,
+              "excerpt": "        print(f\"Applied {len(overrides)} hand-checked overrides\")\n\n    cols = [c[1] for c in con.execute(\"PRAGMA table_info(items)\")]\n    con.executemany(f\"INSERT INTO items ({','.join(cols)}) VALUES ({','.join('?'*len(cols))})\",\n                    [tuple(r.get(c) for c in cols) for r in rows])\n    build = open(os.path.join(DATA, \"BUILD.txt\")).read().strip()\n    con.executemany(\"INSERT INTO meta VALUES (?,?)\", [(\"build\", build), (\"source\", \"wago.tools DB2 export, product wowf\")])\n    sys.path.insert(0, HERE)\n    import questie_sources  # quest rewards, vendors, crafting\n    import vmangos_loot     # creature and chest loot with drop chances\n    questie_sources.add_sources(con)\n    vmangos_loot.add_loot(con)\n    questie_sources.summarize(con)\n    con.executescript(\"\"\"\n    CREATE INDEX ix_items_name ON items(name);\n    CREATE INDEX ix_items_slot ON items(slot, subclass, required_level);\n    CREATE VIEW visible_items AS SELECT * FROM items WHERE hidden = 0 AND junk = 0;\n    \"\"\")"
+            },
+            {
+              "line": 486,
+              "excerpt": "    vmangos_loot.add_loot(con)\n    questie_sources.summarize(con)\n    con.executescript(\"\"\"\n    CREATE INDEX ix_items_name ON items(name);\n    CREATE INDEX ix_items_slot ON items(slot, subclass, required_level);\n    CREATE VIEW visible_items AS SELECT * FROM items WHERE hidden = 0 AND junk = 0;\n    \"\"\")\n    con.commit()\n    con.close()\n    os.replace(con_path, DB_PATH)\n    vis = sum(1 for r in rows if not r.get(\"hidden\") and not r.get(\"junk\"))\n    hid = sum(1 for r in rows if r.get(\"hidden\"))\n    est = sum(1 for r in rows if r.get(\"estimated\"))\n    print(f\"{est} hidden items filled in from Classic data (marked estimated)\")\n    print(f\"Built {DB_PATH}: {len(rows)} items ({vis} visible, {hid} hidden by Blizzard, \"\n          f\"{len(rows)-vis-hid} test/junk) from build {build}\")\n\n"
+            },
+            {
+              "line": 487,
+              "excerpt": "    questie_sources.summarize(con)\n    con.executescript(\"\"\"\n    CREATE INDEX ix_items_name ON items(name);\n    CREATE INDEX ix_items_slot ON items(slot, subclass, required_level);\n    CREATE VIEW visible_items AS SELECT * FROM items WHERE hidden = 0 AND junk = 0;\n    \"\"\")\n    con.commit()\n    con.close()\n    os.replace(con_path, DB_PATH)\n    vis = sum(1 for r in rows if not r.get(\"hidden\") and not r.get(\"junk\"))\n    hid = sum(1 for r in rows if r.get(\"hidden\"))\n    est = sum(1 for r in rows if r.get(\"estimated\"))\n    print(f\"{est} hidden items filled in from Classic data (marked estimated)\")\n    print(f\"Built {DB_PATH}: {len(rows)} items ({vis} visible, {hid} hidden by Blizzard, \"\n          f\"{len(rows)-vis-hid} test/junk) from build {build}\")\n\n\nif __name__ == \"__main__\":"
+            },
+            {
+              "line": 488,
+              "excerpt": "    con.executescript(\"\"\"\n    CREATE INDEX ix_items_name ON items(name);\n    CREATE INDEX ix_items_slot ON items(slot, subclass, required_level);\n    CREATE VIEW visible_items AS SELECT * FROM items WHERE hidden = 0 AND junk = 0;\n    \"\"\")\n    con.commit()\n    con.close()\n    os.replace(con_path, DB_PATH)\n    vis = sum(1 for r in rows if not r.get(\"hidden\") and not r.get(\"junk\"))\n    hid = sum(1 for r in rows if r.get(\"hidden\"))\n    est = sum(1 for r in rows if r.get(\"estimated\"))\n    print(f\"{est} hidden items filled in from Classic data (marked estimated)\")\n    print(f\"Built {DB_PATH}: {len(rows)} items ({vis} visible, {hid} hidden by Blizzard, \"\n          f\"{len(rows)-vis-hid} test/junk) from build {build}\")\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())"
+            }
+          ],
+          "preview": "\"\"\"Build wow_forever.db (SQLite) from the WoW Forever client tables in ./data.\n\nData source: the game's own DB2 tables, exported as CSV by wago.tools\n(product \"wowf\"). Re-download with:  python download_data.py\nThen rebuild with:                  python build_db.py\n\"\"\"\nimport csv\nimport json\nimport math\nimport os\nimport re\nimport sqlite3\nimport sys\n\ncsv.field_size_limit(10_000_000)\nHERE = os.path.dirname(os.path.abspath(__file__))\nDATA = os.path.join(HERE, \"data\")\nDB_PATH = os.path.join(HERE, \"wow_forever.db\")\n\n\ndef load(name, key=\"ID\"):\n    with open(os.path.join(DATA, name + \".csv\"), encoding=\"utf-8\", newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n    return {r[key]: r for r in rows} if key else rows\n\n\nCLASSES = {1: \"Warrior\", 2: \"Paladin\", 3: \"Hunter\", 4: \"Rogue\", 5: \"Priest\",\n           7: \"Shaman\", 8: \"Mage\", 9: \"Warlock\", 11: \"Druid\"}\nQUALITY = {0: \"Poor\", 1: \"Common\", 2: \"Uncommon\", 3: \"Rare\", 4: \"Epic\",\n           5: \"Legendary\", 6: \"Artifact\", 7: \"Heirloom\"}\nBONDING = {0: \"\", 1: \"Binds when picked up\", 2: \"Binds when equipped\",\n           3: \"Binds when used\", 4: \"Quest item\"}\nSLOTS = {0: \"Non-equippable\", 1: \"Head\", 2: \"Neck\", 3: \"Shoulder\", 4: \"Shirt\",\n         5: \"Chest\", 6: \"Waist\", 7: \"Legs\", 8: \"Feet\", 9: \"Wrist\", 10: \"Hands\",\n         11: \"Finger\", 12: \"Trinket\", 13: \"One-Hand\", 14: \"Shield\", 15: \"Ranged\",\n         16: \"Back\", 17: \"Two-Hand\", 18: \"Bag\", 19: \"Tabard\", 20: \"Chest\",\n         21: \"Main Hand\", 22: \"Off Hand\", 23: \"Held In Off-hand\", 24: \"Ammo\",\n         25: \"Thrown\", 26: \"Ranged\", 27: \"Quiver\", 28: \"Relic\"}\n# Full subclass names (ItemSubClass only gives \"Axe\" for both 1H and 2H)\nWEAPON_SUBCLASS = {0: \"One-Handed Axe\", 1: \"Two-Handed Axe\", 2: \"Bow\", 3: \"Gun\",\n                   4: \"One-Handed Mace\", 5: \"Two-Handed Mace\", 6: \"Polearm\",\n                   7: \"One-Handed Sword\", 8: \"Two-Handed Sword\", 9: \"Warglaive\",\n                   10: \"Staff\", 11: \"Exotic\", 12: \"Exotic\", 13: \"Fist Weapon\",\n                   14: \"Miscellaneous\", 15: \"Dagger\", 16: \"Thrown\", 17: \"Spear\",\n                   18: \"Crossbow\", 19: \"Wand\", 20: \"Fishing Pole\"}\nSTATS = {0: \"mana\", 1: \"health\", 3: \"agility\", 4: \"strength\", 5: \"intellect\",\n         6: \"spirit\", 7: \"stamina\", 12: \"defense\", 13: \"dodge\", 14: \"parry\",\n         15: \"block\", 16: \"hit_melee\", 17: \"hit_ranged\", 18: \"hit_spell\",\n         19: \"crit_melee\", 20: \"crit_ranged\", 21: \"crit_spell\", 31: \"hit\",\n         32: \"crit\", 35: \"resilience\", 36: \"haste\", 37: \"expertise\",\n         38: \"att"
+        },
+        {
+          "path": "wow-forever-kb-main/query.py",
+          "line_count": 269,
+          "functions": [
+            {
+              "name": "stats_text",
+              "line": 46
+            },
+            {
+              "name": "print_items",
+              "line": 55
+            },
+            {
+              "name": "list_quests",
+              "line": 90
+            },
+            {
+              "name": "main",
+              "line": 154
+            }
+          ],
+          "imports": [
+            "import argparse",
+            "import os",
+            "import sqlite3",
+            "import sys"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 113,
+              "excerpt": "        where.append(\"(name LIKE ? OR zone LIKE ?)\")\n        params += [f\"%{a.name}%\"] * 2\n    quests = con.execute(f\"SELECT * FROM quests WHERE {' AND '.join(where)} ORDER BY quest_level, zone, name\",\n                         params).fetchall()\n    shown = 0\n    for q in quests:\n        rewards = con.execute(\"\"\"SELECT i.* FROM item_sources s JOIN items i ON i.id = s.item_id\n            WHERE s.kind = 'quest' AND s.source_id = ? AND i.hidden = 0 ORDER BY i.quality DESC, i.name\"\"\",\n                              (q[\"id\"],)).fetchall()\n        if a.slot:\n            rewards = [r for r in rewards if r[\"slot\"] in SLOT_GROUPS[a.slot]]\n        if not rewards and (a.slot or not a.verbose):\n            continue  # default: only quests that reward items (use -v to see all)\n        shown += 1\n        if shown > a.limit:\n            break\n        tags = [q[\"zone\"] or \"?\", q[\"faction\"]] + ([q[\"classes\"] + \" only\"] if q[\"classes\"] else [])\n        print(f\"[{q['quest_level']}] {q['name']}  (pick up at {q['required_level']}; {', '.join(tags)})\")"
+            },
+            {
+              "line": 117,
+              "excerpt": "    shown = 0\n    for q in quests:\n        rewards = con.execute(\"\"\"SELECT i.* FROM item_sources s JOIN items i ON i.id = s.item_id\n            WHERE s.kind = 'quest' AND s.source_id = ? AND i.hidden = 0 ORDER BY i.quality DESC, i.name\"\"\",\n                              (q[\"id\"],)).fetchall()\n        if a.slot:\n            rewards = [r for r in rewards if r[\"slot\"] in SLOT_GROUPS[a.slot]]\n        if not rewards and (a.slot or not a.verbose):\n            continue  # default: only quests that reward items (use -v to see all)\n        shown += 1\n        if shown > a.limit:\n            break\n        tags = [q[\"zone\"] or \"?\", q[\"faction\"]] + ([q[\"classes\"] + \" only\"] if q[\"classes\"] else [])\n        print(f\"[{q['quest_level']}] {q['name']}  (pick up at {q['required_level']}; {', '.join(tags)})\")\n        if q[\"start_npc\"]:\n            print(f\"    from {q['start_npc']}\" + (f\", turn in to {q['end_npc']}\" if q[\"end_npc\"] and q[\"end_npc\"] != q[\"start_npc\"] else \"\"))\n        for r in rewards:\n            bits = [f\"{r['slot']} {r['subclass']}\" if r[\"slot\"] != \"Non-equippable\" else r[\"item_class\"]]"
+            },
+            {
+              "line": 142,
+              "excerpt": "            usable = \"\"\n            if a.cls and r[\"item_class\"] in (\"Weapon\", \"Armor\"):\n                ok = con.execute(\"\"\"SELECT 1 FROM items WHERE id = ? AND (class_mask IN (-1,0) OR class_mask & ? != 0) AND (\n                    (item_class='Weapon' AND subclass IN (SELECT subclass FROM proficiency WHERE class=?)) OR\n                    (item_class='Armor' AND (slot IN ('Neck','Finger','Trinket','Back','Shirt','Tabard','Held In Off-hand')\n                      OR subclass IN (SELECT armor FROM armor_proficiency WHERE class=? AND from_level <= ?))))\"\"\",\n                                 (r[\"id\"], 1 << (CLASS_BIT[a.cls] - 1), a.cls.capitalize(), a.cls.capitalize(),\n                                  a.level or 60)).fetchone()\n                usable = \"\" if ok else \"  (can't use)\"\n            print(f\"    - [{r['quality_name']}] {r['name']}: {', '.join(bits)}{usable}\")\n        print(f\"    {q['wowhead']}\")\n    if not shown:\n        print(\"No quests found.\")\n    print(\"\\nNote: quest data is Classic Era content from the Questie addon; new WoW Forever quests are not included yet.\")\n\n\ndef main():\n    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)"
+            },
+            {
+              "line": 181,
+              "excerpt": "    a = ap.parse_args()\n\n    con = sqlite3.connect(DB)\n    con.row_factory = sqlite3.Row\n\n    if a.sql:\n        cur = con.execute(a.sql)\n        cols = [d[0] for d in cur.description]\n        print(\" | \".join(cols))\n        for row in cur:\n            print(\" | \".join(\"\" if v is None else str(v) for v in row))\n        return\n\n    if a.quests:\n        return list_quests(con, a)\n\n    where, params = [\"hidden = 0\"], []\n    if not a.include_junk:"
+            },
+            {
+              "line": 185,
+              "excerpt": "\n    if a.sql:\n        cur = con.execute(a.sql)\n        cols = [d[0] for d in cur.description]\n        print(\" | \".join(cols))\n        for row in cur:\n            print(\" | \".join(\"\" if v is None else str(v) for v in row))\n        return\n\n    if a.quests:\n        return list_quests(con, a)\n\n    where, params = [\"hidden = 0\"], []\n    if not a.include_junk:\n        where.append(\"junk = 0\")\n    if a.name:\n        where.append(\"name LIKE ?\")\n        params.append(f\"%{a.name}%\")"
+            },
+            {
+              "line": 256,
+              "excerpt": "        else f\"{sort} IS NULL, {sort} DESC, item_level DESC\"\n    sql = f\"SELECT * FROM items WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ?\"\n    rows = con.execute(sql, params + [a.limit]).fetchall()\n    print_items(rows, a.verbose)\n\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\" +\n                         (\" AND slot IN (%s)\" % \",\".join(\"?\" * len(SLOT_GROUPS[a.slot])) if a.slot else \"\"),\n                         SLOT_GROUPS[a.slot] if a.slot else []).fetchone()[0]\n    if hidden and not a.name:\n        print(f\"\\nNote: {hidden} items{' in this slot' if a.slot else ''} (all levels) are hidden by \"\n              f\"Blizzard until discovered in-game, so they have no name/stats in the client data. \"\n              f\"Re-run download_data.py after patches.\")\n\n\nif __name__ == \"__main__\":\n    main()"
+            },
+            {
+              "line": 259,
+              "excerpt": "    print_items(rows, a.verbose)\n\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\" +\n                         (\" AND slot IN (%s)\" % \",\".join(\"?\" * len(SLOT_GROUPS[a.slot])) if a.slot else \"\"),\n                         SLOT_GROUPS[a.slot] if a.slot else []).fetchone()[0]\n    if hidden and not a.name:\n        print(f\"\\nNote: {hidden} items{' in this slot' if a.slot else ''} (all levels) are hidden by \"\n              f\"Blizzard until discovered in-game, so they have no name/stats in the client data. \"\n              f\"Re-run download_data.py after patches.\")\n\n\nif __name__ == \"__main__\":\n    main()"
+            }
+          ],
+          "preview": "\"\"\"Look up WoW Forever items a class can use at a given level.\n\nExamples:\n  py query.py --class hunter --level 40 --slot one-hand\n  py query.py --class hunter --level 40 --slot ranged --sort agility\n  py query.py --class rogue --level 30 --slot chest --min-quality rare\n  py query.py --name \"krol blade\"\n  py query.py --sql \"select name, dps from visible_items where subclass='Dagger' order by dps desc limit 5\"\n\"\"\"\nimport argparse\nimport os\nimport sqlite3\nimport sys\n\nDB = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"wow_forever.db\")\nCLASS_BIT = {\"warrior\": 1, \"paladin\": 2, \"hunter\": 3, \"rogue\": 4, \"priest\": 5,\n             \"shaman\": 7, \"mage\": 8, \"warlock\": 9, \"druid\": 11}\nSLOT_GROUPS = {\n    \"one-hand\": [\"One-Hand\", \"Main Hand\", \"Off Hand\"],\n    \"1h\": [\"One-Hand\", \"Main Hand\", \"Off Hand\"],\n    \"main-hand\": [\"One-Hand\", \"Main Hand\"],\n    \"off-hand\": [\"One-Hand\", \"Off Hand\", \"Held In Off-hand\", \"Shield\"],\n    \"two-hand\": [\"Two-Hand\"], \"2h\": [\"Two-Hand\"],\n    \"weapon\": [\"One-Hand\", \"Main Hand\", \"Off Hand\", \"Two-Hand\"],\n    \"ranged\": [\"Ranged\", \"Thrown\"],\n    \"head\": [\"Head\"], \"neck\": [\"Neck\"], \"shoulder\": [\"Shoulder\"], \"back\": [\"Back\"],\n    \"chest\": [\"Chest\"], \"wrist\": [\"Wrist\"], \"hands\": [\"Hands\"], \"waist\": [\"Waist\"],\n    \"legs\": [\"Legs\"], \"feet\": [\"Feet\"], \"finger\": [\"Finger\"], \"ring\": [\"Finger\"],\n    \"trinket\": [\"Trinket\"], \"shield\": [\"Shield\"], \"relic\": [\"Relic\"],\n}\nQUALITY = {\"poor\": 0, \"common\": 1, \"uncommon\": 2, \"green\": 2, \"rare\": 3, \"blue\": 3,\n           \"epic\": 4, \"purple\": 4, \"legendary\": 5}\nSTAT_FIELDS = [\"agility\", \"strength\", \"stamina\", \"intellect\", \"spirit\", \"attack_power\",\n               \"ranged_attack_power\", \"hit\", \"crit\", \"haste\", \"spell_power\", \"healing\",\n               \"spell_damage\", \"mp5\", \"defense\", \"dodge\", \"parry\", \"block\", \"block_value\",\n               \"bonus_armor\", \"fire_res\", \"frost_res\", \"nature_res\", \"shadow_res\", \"arcane_res\",\n               \"expertise\"]\nSHORT = {\"agility\": \"Agi\", \"strength\": \"Str\", \"stamina\": \"Sta\", \"intellect\": \"Int\",\n         \"spirit\": \"Spi\", \"attack_power\": \"AP\", \"ranged_attack_power\": \"RAP\", \"hit\": \"Hit\",\n         \"crit\": \"Crit\", \"haste\": \"Haste\", \"spell_power\": \"SP\", \"healing\": \"Heal\",\n         \"spell_damage\": \"SpellDmg\", \"mp5\": \"MP5\", \"defense\": \"Def\", \"dodge\": \"Dodge\",\n         \"parry\": \"Parry\", \"block\": \"Block\", \"block_value\": \"BlockVal\",\n         \"bonus_armor\": \"Armor\", \"fire_res\": \"FireRes\", \"frost_res\": \"FrostRes\",\n         \"nature_res\": \"NatRes\", \"shadow_res\": \"ShadowRes\", \"arcane_res\":"
+        },
+        {
+          "path": "wow-forever-kb-main/questie_sources.py",
+          "line_count": 340,
+          "functions": [
+            {
+              "name": "_tokens",
+              "line": 33
+            },
+            {
+              "name": "parse_lua_table",
+              "line": 52
+            },
+            {
+              "name": "value",
+              "line": 58
+            },
+            {
+              "name": "table",
+              "line": 68
+            },
+            {
+              "name": "load_questie",
+              "line": 96
+            },
+            {
+              "name": "ids",
+              "line": 105
+            },
+            {
+              "name": "add_sources",
+              "line": 117
+            },
+            {
+              "name": "read_csv",
+              "line": 123
+            },
+            {
+              "name": "zone_name",
+              "line": 131
+            },
+            {
+              "name": "faction",
+              "line": 136
+            },
+            {
+              "name": "class_list",
+              "line": 143
+            },
+            {
+              "name": "first_npc",
+              "line": 168
+            },
+            {
+              "name": "summarize",
+              "line": 242
+            },
+            {
+              "name": "lvl",
+              "line": 259
+            },
+            {
+              "name": "giver",
+              "line": 272
+            },
+            {
+              "name": "money",
+              "line": 325
+            }
+          ],
+          "imports": [
+            "import csv",
+            "import os",
+            "import re",
+            "import sqlite3",
+            "import sys",
+            "import vmangos_loot"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 150,
+              "excerpt": "        return None if len(names) == len(CLASS_BITS) else \", \".join(names)\n\n    con.executescript(\"\"\"\n    DROP TABLE IF EXISTS quests; DROP TABLE IF EXISTS item_sources; DROP TABLE IF EXISTS npcs;\n    CREATE TABLE quests (id INTEGER PRIMARY KEY, name TEXT, quest_level INTEGER, required_level INTEGER,\n        faction TEXT, classes TEXT, zone TEXT, repeatable INTEGER, start_npc TEXT, end_npc TEXT, wowhead TEXT,\n        start_where TEXT, end_where TEXT);\n    CREATE TABLE npcs (id INTEGER PRIMARY KEY, name TEXT, title TEXT, min_level INTEGER, max_level INTEGER,\n        elite INTEGER, zone TEXT, friendly_to TEXT, faction TEXT);\n    CREATE TABLE item_sources (item_id INTEGER, kind TEXT, source_id INTEGER, name TEXT,\n        min_level INTEGER, max_level INTEGER, zone TEXT, extra TEXT, chance REAL);\n    \"\"\")\n\n    npc_rows = {}\n    for nid, n in npcs.items():\n        if not isinstance(n, dict) or not n.get(1):\n            continue\n        npc_rows[nid] = (nid, n.get(1), n.get(14), n.get(4), n.get(5), 1 if (n.get(6) or 0) in (1, 2, 3) else 0,"
+            },
+            {
+              "line": 152,
+              "excerpt": "    con.executescript(\"\"\"\n    DROP TABLE IF EXISTS quests; DROP TABLE IF EXISTS item_sources; DROP TABLE IF EXISTS npcs;\n    CREATE TABLE quests (id INTEGER PRIMARY KEY, name TEXT, quest_level INTEGER, required_level INTEGER,\n        faction TEXT, classes TEXT, zone TEXT, repeatable INTEGER, start_npc TEXT, end_npc TEXT, wowhead TEXT,\n        start_where TEXT, end_where TEXT);\n    CREATE TABLE npcs (id INTEGER PRIMARY KEY, name TEXT, title TEXT, min_level INTEGER, max_level INTEGER,\n        elite INTEGER, zone TEXT, friendly_to TEXT, faction TEXT);\n    CREATE TABLE item_sources (item_id INTEGER, kind TEXT, source_id INTEGER, name TEXT,\n        min_level INTEGER, max_level INTEGER, zone TEXT, extra TEXT, chance REAL);\n    \"\"\")\n\n    npc_rows = {}\n    for nid, n in npcs.items():\n        if not isinstance(n, dict) or not n.get(1):\n            continue\n        npc_rows[nid] = (nid, n.get(1), n.get(14), n.get(4), n.get(5), 1 if (n.get(6) or 0) in (1, 2, 3) else 0,\n                         zone_name(n.get(9)), n.get(13), template_faction.get(n.get(12)))\n    con.executemany(\"INSERT INTO npcs VALUES (?,?,?,?,?,?,?,?,?)\", npc_rows.values())"
+            },
+            {
+              "line": 155,
+              "excerpt": "        faction TEXT, classes TEXT, zone TEXT, repeatable INTEGER, start_npc TEXT, end_npc TEXT, wowhead TEXT,\n        start_where TEXT, end_where TEXT);\n    CREATE TABLE npcs (id INTEGER PRIMARY KEY, name TEXT, title TEXT, min_level INTEGER, max_level INTEGER,\n        elite INTEGER, zone TEXT, friendly_to TEXT, faction TEXT);\n    CREATE TABLE item_sources (item_id INTEGER, kind TEXT, source_id INTEGER, name TEXT,\n        min_level INTEGER, max_level INTEGER, zone TEXT, extra TEXT, chance REAL);\n    \"\"\")\n\n    npc_rows = {}\n    for nid, n in npcs.items():\n        if not isinstance(n, dict) or not n.get(1):\n            continue\n        npc_rows[nid] = (nid, n.get(1), n.get(14), n.get(4), n.get(5), 1 if (n.get(6) or 0) in (1, 2, 3) else 0,\n                         zone_name(n.get(9)), n.get(13), template_faction.get(n.get(12)))\n    con.executemany(\"INSERT INTO npcs VALUES (?,?,?,?,?,?,?,?,?)\", npc_rows.values())\n\n    def first_npc(t):\n        \"\"\"(name, zone) of the first creature or object that starts/ends a quest.\"\"\""
+            },
+            {
+              "line": 157,
+              "excerpt": "    CREATE TABLE npcs (id INTEGER PRIMARY KEY, name TEXT, title TEXT, min_level INTEGER, max_level INTEGER,\n        elite INTEGER, zone TEXT, friendly_to TEXT, faction TEXT);\n    CREATE TABLE item_sources (item_id INTEGER, kind TEXT, source_id INTEGER, name TEXT,\n        min_level INTEGER, max_level INTEGER, zone TEXT, extra TEXT, chance REAL);\n    \"\"\")\n\n    npc_rows = {}\n    for nid, n in npcs.items():\n        if not isinstance(n, dict) or not n.get(1):\n            continue\n        npc_rows[nid] = (nid, n.get(1), n.get(14), n.get(4), n.get(5), 1 if (n.get(6) or 0) in (1, 2, 3) else 0,\n                         zone_name(n.get(9)), n.get(13), template_faction.get(n.get(12)))\n    con.executemany(\"INSERT INTO npcs VALUES (?,?,?,?,?,?,?,?,?)\", npc_rows.values())\n\n    def first_npc(t):\n        \"\"\"(name, zone) of the first creature or object that starts/ends a quest.\"\"\"\n        if isinstance(t, dict):\n            lst = ids(t.get(1))"
+            },
+            {
+              "line": 237,
+              "excerpt": "    con.executemany(\"INSERT INTO item_sources (item_id, kind, source_id, name, min_level, max_level, zone, extra) \"\n                    \"VALUES (?,?,?,?,?,?,?,?)\", src)\n    con.execute(\"CREATE INDEX ix_src_item ON item_sources(item_id)\")\n    print(f\"Questie: {len(qrows)} quests, {len(npc_rows)} NPCs, {len(src)} item-source links\")\n\n\nRANK = {1: \"elite\", 2: \"rare elite\", 3: \"boss\", 4: \"rare\"}\n\n\ndef summarize(con):\n    \"\"\"Fill items.source_types / source_summary / level_hint from item_sources.\"\"\"\n    cols = {r[1] for r in con.execute(\"PRAGMA table_info(items)\")}\n    for c, t in ((\"source_types\", \"TEXT\"), (\"source_summary\", \"TEXT\"), (\"level_hint\", \"INTEGER\")):\n        if c not in cols:\n            con.execute(f\"ALTER TABLE items ADD COLUMN {c} {t}\")\n    quest_giver = {qid: (who, where) for qid, who, where in\n                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))"
+            },
+            {
+              "line": 246,
+              "excerpt": "def summarize(con):\n    \"\"\"Fill items.source_types / source_summary / level_hint from item_sources.\"\"\"\n    cols = {r[1] for r in con.execute(\"PRAGMA table_info(items)\")}\n    for c, t in ((\"source_types\", \"TEXT\"), (\"source_summary\", \"TEXT\"), (\"level_hint\", \"INTEGER\")):\n        if c not in cols:\n            con.execute(f\"ALTER TABLE items ADD COLUMN {c} {t}\")\n    quest_giver = {qid: (who, where) for qid, who, where in\n                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))\n    item_info = {r[0]: r[1:] for r in con.execute(\n        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:"
+            },
+            {
+              "line": 249,
+              "excerpt": "    for c, t in ((\"source_types\", \"TEXT\"), (\"source_summary\", \"TEXT\"), (\"level_hint\", \"INTEGER\")):\n        if c not in cols:\n            con.execute(f\"ALTER TABLE items ADD COLUMN {c} {t}\")\n    quest_giver = {qid: (who, where) for qid, who, where in\n                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))\n    item_info = {r[0]: r[1:] for r in con.execute(\n        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:\n            return \"\"\n        return f\"lvl {a}\" + (f\"-{b}\" if b and b != a else \"\")\n"
+            },
+            {
+              "line": 251,
+              "excerpt": "            con.execute(f\"ALTER TABLE items ADD COLUMN {c} {t}\")\n    quest_giver = {qid: (who, where) for qid, who, where in\n                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))\n    item_info = {r[0]: r[1:] for r in con.execute(\n        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:\n            return \"\"\n        return f\"lvl {a}\" + (f\"-{b}\" if b and b != a else \"\")\n\n    updates, rep_updates = [], []\n    for (iid, req, ilvl) in con.execute(\"SELECT id, required_level, item_level FROM items WHERE hidden = 0\").fetchall():"
+            },
+            {
+              "line": 252,
+              "excerpt": "    quest_giver = {qid: (who, where) for qid, who, where in\n                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))\n    item_info = {r[0]: r[1:] for r in con.execute(\n        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:\n            return \"\"\n        return f\"lvl {a}\" + (f\"-{b}\" if b and b != a else \"\")\n\n    updates, rep_updates = [], []\n    for (iid, req, ilvl) in con.execute(\"SELECT id, required_level, item_level FROM items WHERE hidden = 0\").fetchall():\n        rows = by_item.get(iid, [])"
+            },
+            {
+              "line": 253,
+              "excerpt": "                   con.execute(\"SELECT id, start_npc, start_where FROM quests\")}\n    npc_faction = dict(con.execute(\"SELECT id, faction FROM npcs\"))\n    item_info = {r[0]: r[1:] for r in con.execute(\n        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:\n            return \"\"\n        return f\"lvl {a}\" + (f\"-{b}\" if b and b != a else \"\")\n\n    updates, rep_updates = [], []\n    for (iid, req, ilvl) in con.execute(\"SELECT id, required_level, item_level FROM items WHERE hidden = 0\").fetchall():\n        rows = by_item.get(iid, [])\n        kinds = sorted({r[1] for r in rows})"
+            },
+            {
+              "line": 256,
+              "excerpt": "        \"SELECT id, buy_price_copper, rep_rank, required_reputation FROM items WHERE hidden = 0\")}\n    by_item = {}\n    for row in con.execute(\"SELECT item_id, kind, source_id, name, min_level, max_level, zone, extra, chance \"\n                           \"FROM item_sources\"):\n        by_item.setdefault(row[0], []).append(row)\n\n    def lvl(a, b):\n        if not a:\n            return \"\"\n        return f\"lvl {a}\" + (f\"-{b}\" if b and b != a else \"\")\n\n    updates, rep_updates = [], []\n    for (iid, req, ilvl) in con.execute(\"SELECT id, required_level, item_level FROM items WHERE hidden = 0\").fetchall():\n        rows = by_item.get(iid, [])\n        kinds = sorted({r[1] for r in rows})\n        parts = []\n        qs = sorted([r for r in rows if r[1] == \"quest\"], key=lambda r: r[5] or 0)\n        if qs:"
+            },
+            {
+              "line": 266,
+              "excerpt": "\n    updates, rep_updates = [], []\n    for (iid, req, ilvl) in con.execute(\"SELECT id, required_level, item_level FROM items WHERE hidden = 0\").fetchall():\n        rows = by_item.get(iid, [])\n        kinds = sorted({r[1] for r in rows})\n        parts = []\n        qs = sorted([r for r in rows if r[1] == \"quest\"], key=lambda r: r[5] or 0)\n        if qs:\n            def giver(qid):\n                who, where = quest_giver.get(qid, (None, None))\n                return f\"; from {who}{' in ' + where if where else ''}\" if who else \"\"\n            parts.append(\"Quest: \" + \"; \".join(\n                f\"{r[3]} (lvl {r[5]}{', ' + r[6] if r[6] else ''}, {r[7]}{giver(r[2])})\" for r in qs[:3])\n                + (f\" +{len(qs)-3} more\" if len(qs) > 3 else \"\"))\n        ds = sorted([r for r in rows if r[1] == \"drop\" and r[2]], key=lambda r: -(r[8] or 0))\n        world = [r for r in rows if r[1] == \"drop\" and not r[2]]\n        if ds:\n            parts.append(\"Drop: \" + \"; \".join("
+            },
+            {
+              "line": 336,
+              "excerpt": "    sys.path.insert(0, HERE)\n    import vmangos_loot\n    c = sqlite3.connect(os.path.join(HERE, \"wow_forever.db\"))\n    add_sources(c)\n    vmangos_loot.add_loot(c)\n    summarize(c)\n    c.commit()"
+            }
+          ],
+          "preview": "\"\"\"Add item sources (quest rewards, drops, vendors, objects, crafting) to wow_forever.db.\n\nCrafting comes from the client tables (SkillLineAbility + SpellEffect); everything else\ncomes from Questie, as described below.\n\nSource: the Questie addon's WoW Forever database (github.com/Questie/QuestieDB,\ndata/Forever/*.lua, GPLv3). It is Classic Era data with Forever map coordinates,\nso brand-new Forever items, NPCs and quests are not in it yet.\n\nCalled by build_db.py; can also run on its own:  python questie_sources.py\n\"\"\"\nimport csv\nimport os\nimport re\nimport sqlite3\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nDATA = os.path.join(HERE, \"data\")\nQDIR = os.path.join(DATA, \"questie\")\nCLASS_BITS = {1: \"Warrior\", 2: \"Paladin\", 3: \"Hunter\", 4: \"Rogue\", 5: \"Priest\",\n              7: \"Shaman\", 8: \"Mage\", 9: \"Warlock\", 11: \"Druid\"}\nALLIANCE, HORDE = 1 | 4 | 8 | 64, 2 | 16 | 32 | 128\n\n# ---------------------------------------------------------------- Lua literal parser\n_TOKEN = re.compile(r\"\"\"\n    (?P<ws>\\s+|--[^\\n]*)\n  | (?P<str>'(?:\\\\.|[^'\\\\])*'|\"(?:\\\\.|[^\"\\\\])*\")\n  | (?P<num>-?(?:0x[0-9a-fA-F]+|\\d+\\.?\\d*(?:[eE][-+]?\\d+)?|\\.\\d+))\n  | (?P<word>[A-Za-z_]\\w*)\n  | (?P<sym>[{}\\[\\]=,;])\n\"\"\", re.X)\n_ESC = {\"n\": \"\\n\", \"t\": \"\\t\", \"\\\\\": \"\\\\\", \"'\": \"'\", '\"': '\"'}\n\n\ndef _tokens(s):\n    pos = 0\n    for m in _TOKEN.finditer(s):\n        if m.start() != pos:\n            raise ValueError(f\"Unexpected text at {pos}: {s[pos:pos+40]!r}\")\n        pos = m.end()\n        kind = m.lastgroup\n        if kind == \"ws\":\n            continue\n        v = m.group()\n        if kind == \"str\":\n            v = re.sub(r\"\\\\(.)\", lambda e: _ESC.get(e.group(1), e.group(1)), v[1:-1])\n        elif kind == \"num\":\n            v = int(v, 16) if v.lower().startswith((\"0x\", \"-0x\")) else (float(v) if any(c in v for c in \".eE\") else int(v))\n        yield kind, v\n    if pos != len(s):\n        raise ValueError(f\"Unexpected text at {pos}\")\n\n\ndef parse_lua_table(text):\n    \"\"\"Parse a Lua table literal into nested dicts keyed 1..n (or explicit keys).\"\"\"\n    toks = list(_tokens(text))\n    i = 0\n\n    def value():\n        nonlocal i\n        kind, v = toks[i]\n        i += 1\n        if kind == \"sym\" and v == \"{\":\n            return table()\n        if kind == \"word\":\n            return {\"nil\": None, \"true\": True, \"false\": False}.get(v, v)\n        return v\n\n    def table():\n        nonlocal i\n        t, n = {}, 0\n        while True:\n            kind, v = toks[i]\n            if kind == \"sym\" and v == \"}\":\n                i "
+        },
+        {
+          "path": "wow-forever-kb-main/vmangos_loot.py",
+          "line_count": 149,
+          "functions": [
+            {
+              "name": "add_loot",
+              "line": 17
+            },
+            {
+              "name": "rows",
+              "line": 24
+            },
+            {
+              "name": "combine",
+              "line": 36
+            },
+            {
+              "name": "resolve",
+              "line": 39
+            },
+            {
+              "name": "place",
+              "line": 88
+            }
+          ],
+          "imports": [
+            "import os",
+            "import sqlite3"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 23,
+              "excerpt": "        print(\"vmangos database not found; skipping loot tables (run download_data.py)\")\n        return\n    vm = sqlite3.connect(f\"file:{VM_DB}?mode=ro\", uri=True)\n\n    def rows(table):\n        out = {}\n        for entry, item, chance, group, ref, maxc in vm.execute(\n                f\"SELECT entry, item, ChanceOrQuestChance, groupid, mincountOrRef, maxcount FROM {table} \"\n                f\"WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n            out.setdefault(entry, []).append((item, chance, group, ref, maxc))\n        return out\n\n    tables = {\"creature\": rows(\"creature_loot_template\"), \"gameobject\": rows(\"gameobject_loot_template\"),\n              \"reference\": rows(\"reference_loot_template\")}\n    memo = {}\n\n    def combine(acc, item, p):\n        acc[item] = 1 - (1 - acc.get(item, 0)) * (1 - p)"
+            },
+            {
+              "line": 27,
+              "excerpt": "    def rows(table):\n        out = {}\n        for entry, item, chance, group, ref, maxc in vm.execute(\n                f\"SELECT entry, item, ChanceOrQuestChance, groupid, mincountOrRef, maxcount FROM {table} \"\n                f\"WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n            out.setdefault(entry, []).append((item, chance, group, ref, maxc))\n        return out\n\n    tables = {\"creature\": rows(\"creature_loot_template\"), \"gameobject\": rows(\"gameobject_loot_template\"),\n              \"reference\": rows(\"reference_loot_template\")}\n    memo = {}\n\n    def combine(acc, item, p):\n        acc[item] = 1 - (1 - acc.get(item, 0)) * (1 - p)\n\n    def resolve(table, entry, depth=0):\n        \"\"\"Probability (0-1) that each item drops from one loot of this table entry.\"\"\"\n        key = (table, entry)"
+            },
+            {
+              "line": 76,
+              "excerpt": "    # Creatures (latest patch row of each template)\n    maps = {}\n    for entry, name, mtype in vm.execute(\"SELECT entry, map_name, map_type FROM map_template ORDER BY patch\"):\n        maps[entry] = (name, mtype)\n    spawn_map = {}\n    for cid, m in vm.execute(\"SELECT id, map FROM creature WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n        if cid not in spawn_map or (maps.get(m, (\"\", 0))[1] > 0):\n            spawn_map[cid] = m\n    questie_zone = dict(con.execute(\"SELECT id, zone FROM npcs\"))\n    creatures = {}\n    for entry, name, lo, hi, rank, loot_id in vm.execute(\n            \"SELECT entry, name, level_min, level_max, rank, loot_id FROM creature_template WHERE patch <= ? \"\n            \"ORDER BY patch\", (PATCH,)):\n        creatures[entry] = (name, lo, hi, rank, loot_id)\n\n    def place(cid):\n        m = spawn_map.get(cid)\n        inst = maps.get(m)"
+            },
+            {
+              "line": 79,
+              "excerpt": "        maps[entry] = (name, mtype)\n    spawn_map = {}\n    for cid, m in vm.execute(\"SELECT id, map FROM creature WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n        if cid not in spawn_map or (maps.get(m, (\"\", 0))[1] > 0):\n            spawn_map[cid] = m\n    questie_zone = dict(con.execute(\"SELECT id, zone FROM npcs\"))\n    creatures = {}\n    for entry, name, lo, hi, rank, loot_id in vm.execute(\n            \"SELECT entry, name, level_min, level_max, rank, loot_id FROM creature_template WHERE patch <= ? \"\n            \"ORDER BY patch\", (PATCH,)):\n        creatures[entry] = (name, lo, hi, rank, loot_id)\n\n    def place(cid):\n        m = spawn_map.get(cid)\n        inst = maps.get(m)\n        if inst and inst[1] > 0:\n            return inst[0] + (\" (raid)\" if inst[1] == 2 else \"\")\n        return questie_zone.get(cid) or (inst[0] if inst else None)"
+            },
+            {
+              "line": 82,
+              "excerpt": "        if cid not in spawn_map or (maps.get(m, (\"\", 0))[1] > 0):\n            spawn_map[cid] = m\n    questie_zone = dict(con.execute(\"SELECT id, zone FROM npcs\"))\n    creatures = {}\n    for entry, name, lo, hi, rank, loot_id in vm.execute(\n            \"SELECT entry, name, level_min, level_max, rank, loot_id FROM creature_template WHERE patch <= ? \"\n            \"ORDER BY patch\", (PATCH,)):\n        creatures[entry] = (name, lo, hi, rank, loot_id)\n\n    def place(cid):\n        m = spawn_map.get(cid)\n        inst = maps.get(m)\n        if inst and inst[1] > 0:\n            return inst[0] + (\" (raid)\" if inst[1] == 2 else \"\")\n        return questie_zone.get(cid) or (inst[0] if inst else None)\n\n    by_item = {}\n    for cid, (name, lo, hi, rank, loot_id) in creatures.items():"
+            },
+            {
+              "line": 84,
+              "excerpt": "    questie_zone = dict(con.execute(\"SELECT id, zone FROM npcs\"))\n    creatures = {}\n    for entry, name, lo, hi, rank, loot_id in vm.execute(\n            \"SELECT entry, name, level_min, level_max, rank, loot_id FROM creature_template WHERE patch <= ? \"\n            \"ORDER BY patch\", (PATCH,)):\n        creatures[entry] = (name, lo, hi, rank, loot_id)\n\n    def place(cid):\n        m = spawn_map.get(cid)\n        inst = maps.get(m)\n        if inst and inst[1] > 0:\n            return inst[0] + (\" (raid)\" if inst[1] == 2 else \"\")\n        return questie_zone.get(cid) or (inst[0] if inst else None)\n\n    by_item = {}\n    for cid, (name, lo, hi, rank, loot_id) in creatures.items():\n        if not loot_id:\n            continue"
+            },
+            {
+              "line": 104,
+              "excerpt": "                by_item.setdefault(item, []).append((cid, name, lo, hi, rank, p))\n\n    known = {r[0] for r in con.execute(\"SELECT id FROM items\")}\n    out = []\n    for item, lst in by_item.items():\n        if item not in known:\n            continue\n        lst.sort(key=lambda r: -r[5])\n        named = [r for r in lst if r[5] >= 0.01] if len(lst) > WORLD_DROP_MIN else lst\n        for cid, name, lo, hi, rank, p in named[:WORLD_DROP_MIN]:\n            out.append((item, \"drop\", cid, name, lo, hi, place(cid), RANK.get(rank), round(p * 100, 3)))\n        if len(lst) > WORLD_DROP_MIN:\n            rest = [r for r in lst if r not in named[:WORLD_DROP_MIN]] or lst\n            lv = [r[2] for r in rest if r[2]] + [r[3] for r in rest if r[3]]\n            out.append((item, \"drop\", 0, \"World drop\", min(lv) if lv else None, max(lv) if lv else None, None,\n                        f\"{len(rest)} {'other ' if len(rest) < len(lst) else ''}creatures\",\n                        round(max(r[5] for r in rest) * 100, 4)))\n"
+            },
+            {
+              "line": 122,
+              "excerpt": "    # Chests and other loot objects (gameobject type 3 = chest, data1 = loot id)\n    go_map = {}\n    for gid, m in vm.execute(\"SELECT id, map FROM gameobject WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n        if gid not in go_map or (maps.get(m, (\"\", 0))[1] > 0):\n            go_map[gid] = m\n    chests = {}\n    for entry, name, loot_id in vm.execute(\n            \"SELECT entry, name, data1 FROM gameobject_template WHERE type = 3 AND patch <= ? ORDER BY patch\", (PATCH,)):\n        chests[entry] = (name, loot_id)\n    go_by_item = {}\n    for gid, (name, loot_id) in chests.items():\n        if not loot_id or gid not in go_map:\n            continue\n        for item, p in resolve(\"gameobject\", loot_id).items():\n            if p >= 0.0001 and item in known:\n                go_by_item.setdefault(item, []).append((gid, name, p))\n    for item, lst in go_by_item.items():\n        lst.sort(key=lambda r: -r[2])"
+            },
+            {
+              "line": 126,
+              "excerpt": "            go_map[gid] = m\n    chests = {}\n    for entry, name, loot_id in vm.execute(\n            \"SELECT entry, name, data1 FROM gameobject_template WHERE type = 3 AND patch <= ? ORDER BY patch\", (PATCH,)):\n        chests[entry] = (name, loot_id)\n    go_by_item = {}\n    for gid, (name, loot_id) in chests.items():\n        if not loot_id or gid not in go_map:\n            continue\n        for item, p in resolve(\"gameobject\", loot_id).items():\n            if p >= 0.0001 and item in known:\n                go_by_item.setdefault(item, []).append((gid, name, p))\n    for item, lst in go_by_item.items():\n        lst.sort(key=lambda r: -r[2])\n        for gid, name, p in lst[:6]:\n            inst = maps.get(go_map[gid])\n            zone = inst[0] + (\" (raid)\" if inst[1] == 2 else \"\") if inst and inst[1] > 0 else None\n            out.append((item, \"object\", gid, name, None, None, zone, None, round(p * 100, 3)))"
+            },
+            {
+              "line": 143,
+              "excerpt": "            out.append((item, \"object\", gid, name, None, None, zone, None, round(p * 100, 3)))\n\n    con.execute(\"DELETE FROM item_sources WHERE kind = 'drop'\")\n    con.execute(\"DELETE FROM item_sources WHERE kind = 'object' AND source_id IN (%s)\" %\n                \",\".join(str(g) for g in chests) if chests else \"SELECT 1\")\n    con.executemany(\"INSERT INTO item_sources (item_id, kind, source_id, name, min_level, max_level, zone, extra, chance) \"\n                    \"VALUES (?,?,?,?,?,?,?,?,?)\", out)\n    print(f\"vmangos loot: {sum(1 for r in out if r[1] == 'drop')} drop links for {len(by_item)} items, \"\n          f\"{sum(1 for r in out if r[1] == 'object')} chest links\")"
+            },
+            {
+              "line": 144,
+              "excerpt": "\n    con.execute(\"DELETE FROM item_sources WHERE kind = 'drop'\")\n    con.execute(\"DELETE FROM item_sources WHERE kind = 'object' AND source_id IN (%s)\" %\n                \",\".join(str(g) for g in chests) if chests else \"SELECT 1\")\n    con.executemany(\"INSERT INTO item_sources (item_id, kind, source_id, name, min_level, max_level, zone, extra, chance) \"\n                    \"VALUES (?,?,?,?,?,?,?,?,?)\", out)\n    print(f\"vmangos loot: {sum(1 for r in out if r[1] == 'drop')} drop links for {len(by_item)} items, \"\n          f\"{sum(1 for r in out if r[1] == 'object')} chest links\")"
+            }
+          ],
+          "preview": "\"\"\"Add creature and chest loot (with drop chances) to wow_forever.db.\n\nSource: the vmangos project's Classic world database (github.com/vmangos/core,\nrelease \"db_latest\", SQLite snapshot, GPLv2). This is Classic 1.12 loot; WoW Forever\nreworked some gear, so new Forever items and changed drops are not in it.\n\nReplaces Questie's partial \"drop\" rows; quest, vendor and crafting rows stay.\n\"\"\"\nimport os\nimport sqlite3\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nVM_DB = os.path.join(HERE, \"data\", \"vmangos\", \"mangos.sqlite\")\nPATCH = 10            # vmangos patch index for 1.12 (latest)\nWORLD_DROP_MIN = 12   # an item dropped by more creatures than this is summarised as a world drop\nRANK = {1: \"elite\", 2: \"rare elite\", 3: \"boss\", 4: \"rare\"}\n\n\ndef add_loot(con):\n    if not os.path.exists(VM_DB):\n        print(\"vmangos database not found; skipping loot tables (run download_data.py)\")\n        return\n    vm = sqlite3.connect(f\"file:{VM_DB}?mode=ro\", uri=True)\n\n    def rows(table):\n        out = {}\n        for entry, item, chance, group, ref, maxc in vm.execute(\n                f\"SELECT entry, item, ChanceOrQuestChance, groupid, mincountOrRef, maxcount FROM {table} \"\n                f\"WHERE patch_min <= ? AND patch_max >= ?\", (PATCH, PATCH)):\n            out.setdefault(entry, []).append((item, chance, group, ref, maxc))\n        return out\n\n    tables = {\"creature\": rows(\"creature_loot_template\"), \"gameobject\": rows(\"gameobject_loot_template\"),\n              \"reference\": rows(\"reference_loot_template\")}\n    memo = {}\n\n    def combine(acc, item, p):\n        acc[item] = 1 - (1 - acc.get(item, 0)) * (1 - p)\n\n    def resolve(table, entry, depth=0):\n        \"\"\"Probability (0-1) that each item drops from one loot of this table entry.\"\"\"\n        key = (table, entry)\n        if key in memo:\n            return memo[key]\n        memo[key] = {}\n        lst = tables[table].get(entry, [])\n        # within a group exactly one entry drops: explicit chances first, the rest share equally\n        groups = {}\n        for r in lst:\n            if r[2] > 0:\n                groups.setdefault(r[2], []).append(r)\n        share = {}\n        for g, rs in groups.items():\n            explicit = sum(abs(r[1]) for r in rs if r[1] != 0)\n            zero = [r for r in rs if r[1] == 0]\n            share[g] = max(0.0, 100 - explicit) / len(zero) if zero else 0\n        acc = {}\n        for item, chance, group, ref, maxc in lst:\n            if chance < 0:\n                continue  # quest-only drop"
+        },
+        {
+          "path": "wow-forever-kb-main/download_data.py",
+          "line_count": 82,
+          "functions": [
+            {
+              "name": "get",
+              "line": 27
+            },
+            {
+              "name": "latest_build",
+              "line": 38
+            },
+            {
+              "name": "main",
+              "line": 46
+            }
+          ],
+          "imports": [
+            "import json",
+            "import os",
+            "import re",
+            "import sys",
+            "import time",
+            "import urllib.request",
+            "import io",
+            "import zipfile"
+          ],
+          "database_sql_excerpts": [],
+          "preview": "\"\"\"Download the WoW Forever client data tables (CSV) from wago.tools.\n\nUsage:\n  py download_data.py            # latest WoW Forever (wowf) build\n  py download_data.py 1.60.1.70938\n\"\"\"\nimport json\nimport os\nimport re\nimport sys\nimport time\nimport urllib.request\n\nTABLES = [\"ItemSparse\", \"Item\", \"ItemClass\", \"ItemSubClass\", \"ChrClasses\", \"ChrRaces\",\n          \"RandPropPoints\", \"ItemDamageOneHand\", \"ItemDamageOneHandCaster\",\n          \"ItemDamageTwoHand\", \"ItemDamageTwoHandCaster\", \"ItemDamageRanged\",\n          \"ItemDamageThrown\", \"ItemDamageWand\", \"ItemDamageAmmo\", \"ItemArmorQuality\",\n          \"ItemArmorTotal\", \"ArmorLocation\", \"ItemArmorShield\", \"ItemEffect\",\n          \"ItemXItemEffect\", \"SpellEffect\", \"Spell\", \"SpellName\", \"SpellMisc\",\n          \"SpellDuration\", \"ItemSet\", \"ItemSetSpell\", \"ItemSearchName\", \"Faction\",\n          \"AreaTable\", \"QuestSort\", \"SkillLineAbility\", \"SkillLine\", \"SpellAuraOptions\", \"SpellRadius\", \"FactionTemplate\"]\n# Quest, NPC, drop and vendor data from the Questie addon's WoW Forever database (GPLv3)\nQUESTIE = \"https://raw.githubusercontent.com/Questie/QuestieDB/master/data/Forever/\"\nQUESTIE_FILES = [\"foreverQuestDB.lua\", \"foreverItemDB.lua\", \"foreverNpcDB.lua\", \"foreverObjectDB.lua\"]\nDATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), \"data\")\nUA = {\"User-Agent\": \"wow-forever-kb/1.0 (personal use)\"}\n\n\ndef get(url):\n    headers = dict(UA)\n    # GitHub's API rate-limits anonymous calls per IP; shared CI machines hit it, so use the\n    # job's token when there is one (GitHub Actions sets GITHUB_TOKEN via the workflow).\n    if url.startswith(\"https://api.github.com/\") and os.environ.get(\"GITHUB_TOKEN\"):\n        headers[\"Authorization\"] = \"Bearer \" + os.environ[\"GITHUB_TOKEN\"]\n    req = urllib.request.Request(url, headers=headers)\n    with urllib.request.urlopen(req, timeout=120) as r:\n        return r.read()\n\n\ndef latest_build():\n    html = get(\"https://wago.tools/builds\").decode(\"utf-8\", \"replace\").replace(\"&quot;\", '\"')\n    m = re.search(r'\"product\":\"wowf\",\"version\":\"([\\d.]+)\"', html)\n    if not m:\n        sys.exit(\"Could not find a wowf build on wago.tools/builds\")\n    return m.group(1)\n\n\ndef main():\n    build = sys.argv[1] if len(sys.argv) > 1 else latest_build()\n    print(f\"WoW Forever build {build}\")\n    os.makedirs(DATA, exist_ok=True)\n    for t in TABLES:\n        body = get(f\"https://wago.tools/db2/{t}/csv?build={build}\")\n        with open(os.path.join(DATA, t + \".csv\"), \"wb\") as f:\n            f.write(body)\n       "
+        },
+        {
+          "path": "wow-forever-kb-main/export_ai.py",
+          "line_count": 620,
+          "functions": [
+            {
+              "name": "era",
+              "line": 29
+            },
+            {
+              "name": "slug",
+              "line": 67
+            },
+            {
+              "name": "stat_line",
+              "line": 71
+            },
+            {
+              "name": "effect_values",
+              "line": 80
+            },
+            {
+              "name": "score",
+              "line": 104
+            },
+            {
+              "name": "main",
+              "line": 132
+            },
+            {
+              "name": "giver_text",
+              "line": 153
+            },
+            {
+              "name": "quest_label",
+              "line": 161
+            },
+            {
+              "name": "item_url",
+              "line": 166
+            },
+            {
+              "name": "usable",
+              "line": 169
+            },
+            {
+              "name": "slot_group",
+              "line": 182
+            },
+            {
+              "name": "short_source",
+              "line": 204
+            },
+            {
+              "name": "item_line",
+              "line": 214
+            },
+            {
+              "name": "write",
+              "line": 240
+            },
+            {
+              "name": "name_page",
+              "line": 320
+            },
+            {
+              "name": "exp_line",
+              "line": 532
+            }
+          ],
+          "imports": [
+            "import os",
+            "import re",
+            "import sqlite3",
+            "import sys",
+            "from questie_sources import money  # noqa: E402",
+            "from collections import defaultdict"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 135,
+              "excerpt": "\ndef main():\n    con = sqlite3.connect(os.path.join(HERE, \"wow_forever.db\"))\n    con.row_factory = sqlite3.Row\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    items = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM visible_items\")}\n    prof = defaultdict(set)\n    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof[c].add(s)\n    armor = defaultdict(dict)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):"
+            },
+            {
+              "line": 137,
+              "excerpt": "    con = sqlite3.connect(os.path.join(HERE, \"wow_forever.db\"))\n    con.row_factory = sqlite3.Row\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    items = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM visible_items\")}\n    prof = defaultdict(set)\n    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof[c].add(s)\n    armor = defaultdict(dict)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])"
+            },
+            {
+              "line": 138,
+              "excerpt": "    con.row_factory = sqlite3.Row\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    items = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM visible_items\")}\n    prof = defaultdict(set)\n    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof[c].add(s)\n    armor = defaultdict(dict)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n"
+            },
+            {
+              "line": 140,
+              "excerpt": "    items = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM visible_items\")}\n    prof = defaultdict(set)\n    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof[c].add(s)\n    armor = defaultdict(dict)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n\n    def giver_text(q):\n        if not q.get(\"start_npc\"):"
+            },
+            {
+              "line": 143,
+              "excerpt": "        prof[c].add(s)\n    armor = defaultdict(dict)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n\n    def giver_text(q):\n        if not q.get(\"start_npc\"):\n            return \"\"\n        out = f\"; quest giver {q['start_npc']}{' in ' + q['start_where'] if q.get('start_where') else ''}\"\n        if q.get(\"end_npc\") and q[\"end_npc\"] != q[\"start_npc\"]:"
+            },
+            {
+              "line": 146,
+              "excerpt": "        armor[c][a] = lvl\n    sources = defaultdict(list)\n    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n\n    def giver_text(q):\n        if not q.get(\"start_npc\"):\n            return \"\"\n        out = f\"; quest giver {q['start_npc']}{' in ' + q['start_where'] if q.get('start_where') else ''}\"\n        if q.get(\"end_npc\") and q[\"end_npc\"] != q[\"start_npc\"]:\n            out += f\", turn in to {q['end_npc']}{' in ' + q['end_where'] if q.get('end_where') else ''}\"\n        return out\n"
+            },
+            {
+              "line": 148,
+              "excerpt": "    for r in con.execute(\"SELECT * FROM item_sources ORDER BY chance DESC\"):\n        sources[r[\"item_id\"]].append(dict(r))\n    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n\n    def giver_text(q):\n        if not q.get(\"start_npc\"):\n            return \"\"\n        out = f\"; quest giver {q['start_npc']}{' in ' + q['start_where'] if q.get('start_where') else ''}\"\n        if q.get(\"end_npc\") and q[\"end_npc\"] != q[\"start_npc\"]:\n            out += f\", turn in to {q['end_npc']}{' in ' + q['end_where'] if q.get('end_where') else ''}\"\n        return out\n\n    def quest_label(qid):\n        q = quests.get(qid)"
+            },
+            {
+              "line": 150,
+              "excerpt": "    quests = {r[\"id\"]: dict(r) for r in con.execute(\"SELECT * FROM quests\")}\n    quest_rewards = defaultdict(list)\n    for r in con.execute(\"SELECT source_id, item_id FROM item_sources WHERE kind = 'quest'\"):\n        if r[\"item_id\"] in items:\n            quest_rewards[r[\"source_id\"]].append(r[\"item_id\"])\n\n    def giver_text(q):\n        if not q.get(\"start_npc\"):\n            return \"\"\n        out = f\"; quest giver {q['start_npc']}{' in ' + q['start_where'] if q.get('start_where') else ''}\"\n        if q.get(\"end_npc\") and q[\"end_npc\"] != q[\"start_npc\"]:\n            out += f\", turn in to {q['end_npc']}{' in ' + q['end_where'] if q.get('end_where') else ''}\"\n        return out\n\n    def quest_label(qid):\n        q = quests.get(qid)\n        name = f\"quest \\\"{q['name']}\\\" ({q['zone'] or '?'}, level {q['quest_level']}, {q['faction']})\" if q else f\"quest {qid}\"\n        return f\"{name} https://www.wowhead.com/forever/quest={qid}\""
+            }
+          ],
+          "preview": "\"\"\"Write AI-friendly Markdown pages into site/ so anyone can point Claude (or another\nassistant) at one link and ask questions like \"best weapons for a level 40 hunter\".\n\nsite/llms.txt                   entry point: what this is, how to answer, links to everything\nsite/ai/<class>.md              class rules + links to every level page\nsite/ai/<class>/<level>.md      best items per slot at that level + quests with rewards\nsite/ai/item/<id>.md            one item: full stats and every way to get it\nsite/ai/zones.md                dungeons/raids/zones with notable loot\nsite/ai/zone/<slug>.md          bosses and rares in a zone and what they drop\nsite/ai/names/<letter>.md       item name index -> item pages\n\nEvery link is written out in full, because AI fetch tools only open URLs they have seen.\nRun after build_db.py (and after export_api.py, which recreates site/).\n\"\"\"\nimport os\nimport re\nimport sqlite3\nimport sys\n\nsys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))\nfrom questie_sources import money  # noqa: E402\nfrom collections import defaultdict\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nSITE = os.path.join(HERE, \"site\")\nBASE = \"https://gblaku.github.io/wow-forever-kb/\"\nWH = \"https://www.wowhead.com/forever/item=\"\nFOREVER_IDS = 240000  # item IDs from here on were added for WoW Forever; 200000+ are Season of Discovery era\n\n\ndef era(item_id):\n    if item_id >= FOREVER_IDS:\n        return \", new in WoW Forever\"\n    if item_id >= 200000:\n        return \", Season of Discovery era, may not be in WoW Forever\"\n    return \"\"\nCLASSES = {\"Warrior\": 1, \"Paladin\": 2, \"Hunter\": 3, \"Rogue\": 4, \"Priest\": 5,\n           \"Shaman\": 7, \"Mage\": 8, \"Warlock\": 9, \"Druid\": 11}\nALWAYS_OK = {\"Neck\", \"Finger\", \"Trinket\", \"Back\", \"Shirt\", \"Tabard\", \"Held In Off-hand\"}\nDUAL_WIELD = {\"Warrior\", \"Rogue\", \"Hunter\"}\nSHIELD = {\"Warrior\", \"Paladin\", \"Shaman\"}\nCASTER_OFFHAND = {\"Priest\", \"Mage\", \"Warlock\", \"Druid\", \"Shaman\", \"Paladin\"}\n\n# Rough per-point stat values for a typical damage/heal build of each class. They only\n# order the lists; the pages show every stat so the reader (or AI) can judge for a spec.\nW = {\n    \"Warrior\": dict(str=1.0, agi=0.7, sta=0.4, ap=0.5, crit=10, hit=10, exp=10, defense=0.3, melee=3.0, ranged=0.5),\n    \"Paladin\": dict(str=1.0, int=0.7, sta=0.4, spi=0.2, sp=0.8, heal=0.5, ap=0.5, crit=8, exp=6, mp5=1.0, melee=2.5),\n    \"Hunter\": dict(agi=1.0, ap=0.5, rap=0.5, int=0.3, sta=0.3, crit=10, hit=10, melee=0.3, ranged=3.0),\n    \"Rogue\": dict(agi=1.0"
+        },
+        {
+          "path": "wow-forever-kb-main/export_api.py",
+          "line_count": 119,
+          "functions": [
+            {
+              "name": "dump",
+              "line": 34
+            },
+            {
+              "name": "main",
+              "line": 45
+            },
+            {
+              "name": "table",
+              "line": 52
+            }
+          ],
+          "imports": [
+            "import csv",
+            "import datetime",
+            "import json",
+            "import os",
+            "import shutil",
+            "import sqlite3"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 51,
+              "excerpt": "        shutil.rmtree(SITE)\n    os.makedirs(API)\n    con = sqlite3.connect(os.path.join(HERE, \"wow_forever.db\"))\n\n    def table(sql):\n        cur = con.execute(sql)\n        return cur.fetchall(), [d[0] for d in cur.description]\n\n    items, icols = table(\"SELECT * FROM items WHERE hidden = 0 AND junk = 0 ORDER BY id\")\n    quests, qcols = table(\"SELECT * FROM quests ORDER BY id\")\n    # Wowhead uses the game's own IDs, so every source links straight to its page\n    sources, scols = table(\"\"\"SELECT s.*, CASE\n            WHEN s.source_id IS NULL OR s.source_id = 0 THEN NULL\n            WHEN s.kind = 'quest' THEN 'https://www.wowhead.com/forever/quest=' || s.source_id\n            WHEN s.kind IN ('drop', 'vendor') THEN 'https://www.wowhead.com/forever/npc=' || s.source_id\n            WHEN s.kind = 'object' THEN 'https://www.wowhead.com/forever/object=' || s.source_id\n            WHEN s.kind = 'crafted' THEN 'https://www.wowhead.com/forever/spell=' || s.source_id\n            WHEN s.kind = 'container' THEN 'https://www.wowhead.com/forever/item=' || s.source_id"
+            },
+            {
+              "line": 54,
+              "excerpt": "\n    def table(sql):\n        cur = con.execute(sql)\n        return cur.fetchall(), [d[0] for d in cur.description]\n\n    items, icols = table(\"SELECT * FROM items WHERE hidden = 0 AND junk = 0 ORDER BY id\")\n    quests, qcols = table(\"SELECT * FROM quests ORDER BY id\")\n    # Wowhead uses the game's own IDs, so every source links straight to its page\n    sources, scols = table(\"\"\"SELECT s.*, CASE\n            WHEN s.source_id IS NULL OR s.source_id = 0 THEN NULL\n            WHEN s.kind = 'quest' THEN 'https://www.wowhead.com/forever/quest=' || s.source_id\n            WHEN s.kind IN ('drop', 'vendor') THEN 'https://www.wowhead.com/forever/npc=' || s.source_id\n            WHEN s.kind = 'object' THEN 'https://www.wowhead.com/forever/object=' || s.source_id\n            WHEN s.kind = 'crafted' THEN 'https://www.wowhead.com/forever/spell=' || s.source_id\n            WHEN s.kind = 'container' THEN 'https://www.wowhead.com/forever/item=' || s.source_id\n        END AS wowhead\n        FROM item_sources s JOIN items i ON i.id = s.item_id\n        WHERE i.hidden = 0 AND i.junk = 0 ORDER BY s.item_id, s.kind, s.chance DESC\"\"\")"
+            },
+            {
+              "line": 75,
+              "excerpt": "\n    prof = {}\n    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof.setdefault(c, {\"weapons\": [], \"armor\": {}})[\"weapons\"].append(s)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        prof[c][\"armor\"][a] = lvl\n    with open(os.path.join(API, \"proficiency.json\"), \"w\", encoding=\"utf-8\") as f:\n        json.dump(prof, f, indent=1)\n\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\").fetchone()[0]\n    estimated = con.execute(\"SELECT COUNT(*) FROM items WHERE estimated = 1 AND junk = 0\").fetchone()[0]\n    con.close()\n\n    meta = {\n        \"game\": \"World of Warcraft: Forever\",\n        \"client_build\": build,\n        \"generated_utc\": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + \"Z\","
+            },
+            {
+              "line": 77,
+              "excerpt": "    for c, s in con.execute(\"SELECT class, subclass FROM proficiency\"):\n        prof.setdefault(c, {\"weapons\": [], \"armor\": {}})[\"weapons\"].append(s)\n    for c, a, lvl in con.execute(\"SELECT class, armor, from_level FROM armor_proficiency\"):\n        prof[c][\"armor\"][a] = lvl\n    with open(os.path.join(API, \"proficiency.json\"), \"w\", encoding=\"utf-8\") as f:\n        json.dump(prof, f, indent=1)\n\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\").fetchone()[0]\n    estimated = con.execute(\"SELECT COUNT(*) FROM items WHERE estimated = 1 AND junk = 0\").fetchone()[0]\n    con.close()\n\n    meta = {\n        \"game\": \"World of Warcraft: Forever\",\n        \"client_build\": build,\n        \"generated_utc\": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + \"Z\",\n        \"counts\": {\"items\": len(items), \"items_from_classic_data\": estimated,\n                   \"items_still_hidden\": hidden, \"quests\": len(quests), \"item_sources\": len(sources)},"
+            },
+            {
+              "line": 82,
+              "excerpt": "        json.dump(prof, f, indent=1)\n\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\").fetchone()[0]\n    estimated = con.execute(\"SELECT COUNT(*) FROM items WHERE estimated = 1 AND junk = 0\").fetchone()[0]\n    con.close()\n\n    meta = {\n        \"game\": \"World of Warcraft: Forever\",\n        \"client_build\": build,\n        \"generated_utc\": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + \"Z\",\n        \"counts\": {\"items\": len(items), \"items_from_classic_data\": estimated,\n                   \"items_still_hidden\": hidden, \"quests\": len(quests), \"item_sources\": len(sources)},\n        \"files\": {n: f\"api/{n}.json\" for n in (\"items\", \"quests\", \"item_sources\", \"proficiency\")}\n        | {\"items_csv\": \"api/items.csv\", \"quests_csv\": \"api/quests.csv\",\n           \"item_sources_csv\": \"api/item_sources.csv\", \"sqlite\": \"wow_forever.db\"},\n        \"sources\": {\n            \"items\": \"WoW Forever client tables (DB2) via wago.tools\","
+            },
+            {
+              "line": 83,
+              "excerpt": "\n    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\").fetchone()[0]\n    estimated = con.execute(\"SELECT COUNT(*) FROM items WHERE estimated = 1 AND junk = 0\").fetchone()[0]\n    con.close()\n\n    meta = {\n        \"game\": \"World of Warcraft: Forever\",\n        \"client_build\": build,\n        \"generated_utc\": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + \"Z\",\n        \"counts\": {\"items\": len(items), \"items_from_classic_data\": estimated,\n                   \"items_still_hidden\": hidden, \"quests\": len(quests), \"item_sources\": len(sources)},\n        \"files\": {n: f\"api/{n}.json\" for n in (\"items\", \"quests\", \"item_sources\", \"proficiency\")}\n        | {\"items_csv\": \"api/items.csv\", \"quests_csv\": \"api/quests.csv\",\n           \"item_sources_csv\": \"api/item_sources.csv\", \"sqlite\": \"wow_forever.db\"},\n        \"sources\": {\n            \"items\": \"WoW Forever client tables (DB2) via wago.tools\",\n            \"quests_vendors\": \"Questie addon WoW Forever database (github.com/Questie/QuestieDB, GPLv3)\","
+            },
+            {
+              "line": 84,
+              "excerpt": "    build = con.execute(\"SELECT value FROM meta WHERE key='build'\").fetchone()[0]\n    hidden = con.execute(\"SELECT COUNT(*) FROM items WHERE hidden = 1\").fetchone()[0]\n    estimated = con.execute(\"SELECT COUNT(*) FROM items WHERE estimated = 1 AND junk = 0\").fetchone()[0]\n    con.close()\n\n    meta = {\n        \"game\": \"World of Warcraft: Forever\",\n        \"client_build\": build,\n        \"generated_utc\": datetime.datetime.utcnow().replace(microsecond=0).isoformat() + \"Z\",\n        \"counts\": {\"items\": len(items), \"items_from_classic_data\": estimated,\n                   \"items_still_hidden\": hidden, \"quests\": len(quests), \"item_sources\": len(sources)},\n        \"files\": {n: f\"api/{n}.json\" for n in (\"items\", \"quests\", \"item_sources\", \"proficiency\")}\n        | {\"items_csv\": \"api/items.csv\", \"quests_csv\": \"api/quests.csv\",\n           \"item_sources_csv\": \"api/item_sources.csv\", \"sqlite\": \"wow_forever.db\"},\n        \"sources\": {\n            \"items\": \"WoW Forever client tables (DB2) via wago.tools\",\n            \"quests_vendors\": \"Questie addon WoW Forever database (github.com/Questie/QuestieDB, GPLv3)\",\n            \"loot_and_classic_items\": \"vmangos Classic world database (github.com/vmangos/core, GPLv2)\","
+            }
+          ],
+          "preview": "\"\"\"Build the static website + data API into ./site (deployed to GitHub Pages).\n\nsite/\n  index.html             the Armory page\n  items.json             compact data the page loads\n  wow_forever.db         full SQLite database\n  api/meta.json          build, counts, sources, file list\n  api/items.json|.csv    every known item, one object/row per item\n  api/quests.json|.csv   every quest\n  api/item_sources.json|.csv   how to get each item (quest, drop + chance, vendor, chest, crafted)\n  api/proficiency.json   class weapon/armor rules used by the filters\n\nRun after build_db.py and export_web.py.\n\"\"\"\nimport csv\nimport datetime\nimport json\nimport os\nimport shutil\nimport sqlite3\n\nHERE = os.path.dirname(os.path.abspath(__file__))\nSITE = os.path.join(HERE, \"site\")\nAPI = os.path.join(SITE, \"api\")\nREPO = \"https://github.com/gBlaku/wow-forever-kb\"\n\n# Wraps web/index.html (written for claude.ai artifacts, which add the document shell) as a full page\nSHELL_HEAD = \"\"\"<!doctype html>\n<html lang=\"en\">\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>\n\"\"\"\n\n\ndef dump(name, rows, cols):\n    with open(os.path.join(API, name + \".json\"), \"w\", encoding=\"utf-8\") as f:\n        # empty fields are left out to keep the files small\n        json.dump([{k: v for k, v in zip(cols, r) if v is not None and v != \"\"} for r in rows],\n                  f, ensure_ascii=False, separators=(\",\", \":\"))\n    with open(os.path.join(API, name + \".csv\"), \"w\", encoding=\"utf-8-sig\", newline=\"\") as f:\n        w = csv.writer(f)\n        w.writerow(cols)\n        w.writerows(rows)\n\n\ndef main():\n    if os.path.exists(SITE):\n        shutil.rmtree(SITE)\n    os.makedirs(API)\n    con = sqlite3.connect(os.path.join(HERE, \"wow_forever.db\"))\n\n    def table(sql):\n        cur = con.execute(sql)\n        return cur.fetchall(), [d[0] for d in cur.description]\n\n    items, icols = table(\"SELECT * FROM items WHERE hidden = 0 AND junk = 0 ORDER BY id\")\n    quests, qcols = table(\"SELECT * FROM quests ORDER BY id\")\n    # Wowhead uses the game's own IDs, so every source links straight to its page\n    sources, scols = table(\"\"\"SELECT s.*, CASE\n            WHEN s.source_id IS NULL OR s.source_id = 0 THEN NULL\n            WHEN s.kind = 'quest' THEN 'https://www.wowhead.com/forever/quest=' || s.source_id\n            WHEN s.kind IN ('drop', 'vendor') THEN"
+        }
+      ],
+      "json_data": [
+        {
+          "path": "wow-forever-kb-main/forever_overrides.json",
+          "root_type": "dict",
+          "record_count": 2,
+          "top_level_keys": [
+            "_about",
+            "14551"
+          ],
+          "field_frequency_sample": [
+            [
+              "_name",
+              1
+            ],
+            [
+              "_checked",
+              1
+            ],
+            [
+              "expertise",
+              1
+            ],
+            [
+              "other_stats",
+              1
+            ],
+            [
+              "effects",
+              1
+            ],
+            [
+              "estimated",
+              1
+            ]
+          ],
+          "sample_records": [
+            "Hand-checked WoW Forever tooltips for items Blizzard still hides in the game files. Fields replace the Classic stand-in values. Add an item only after checking its Forever tooltip (Wowhead or in game).",
+            {
+              "_name": "Edgemaster's Handguards",
+              "_checked": "2026-12-02, Wowhead and foreverchanges.pro Forever tooltip",
+              "expertise": 10,
+              "other_stats": "+1 Weapon Damage | Increased Axes +1 | Increased Daggers +1 | Increased Swords +1",
+              "effects": null,
+              "estimated": 0
+            }
+          ]
+        }
+      ],
+      "norgannon_lua_files": []
+    },
+    {
+      "archive": "forever_quests.zip",
+      "file_count": 22,
+      "target_scripts": [
+        {
+          "path": "forever-quests-main/README.md",
+          "line_count": 177,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "# forever-quests\n\nQuest data for World of Warcraft Forever, kept separate from any addon that\nuses it, so the data and the addon can each be updated without touching the\nother. The companion app (Tyler's WoW Tools) downloads updates from here.\n\n## Status\n\n- **Version 1.3.0** — 4,630 quests across 96 zones: the full\n  confirmed-Forever set is now in (the 108 Zephras Isle quests from\n  v1.2.0 plus the other 219 confirmed quests), along with 58 further\n  quests that confirmed quests reference, imported from NorgannonDB\n  alone so no chain or prerequisite link dangles.\n- **Not yet verified against the live Forever client.** The source data is\n  QuestieDB's Forever dataset plus TrinityCore's Forever world database\n  and NorgannonDB (see Provenance), but no in-game cross-check has run\n  yet — Forever launches November 4, 2026. Treat quest contents as\n  curated, not as confirmed live data, until that check happens.\n\n## What is in here\n\n- `data/quests.json` — the canonical database. One object keyed by quest ID\n  (as a string, e.g. `\"7\"`).\n- `data/zones.json` — zones that contain quests: area ID, UI map ID, and\n  quest count. Zone *names* are intentionally not stored here; the addon\n  resolves them at runtime with `C_Map.GetMapInfo(uiMapId).name`, which is\n  always locale-correct.\n- `data/QuestDB.lua` — the same data as a Lua table\n  (`ForeverQuestsDB = { version, quests, zones }`), ready to drop into an\n  addon folder and load from its `.toc`. This is the file the companion\n  app installs.\n- `manifest.json` — the consumption contract: version, source, counts,\n  and SHA-256 checksums for every data file.\n- `tools/convert.lua` — the converter that builds the data files from\n  QuestieDB sources, so a refresh is a re-run, not a hand edit.\n\n## ForeverDB-only dataset (separate)\n\n`foreverdb/` holds a second dataset built only from ForeverDB's API\n(`https://foreverdb.net/api/v1`) — it is **not** merged with the database\nabove, it is not part of `manifest.json`, and it is not part of the\ncompanion app's download contract. It exists so ForeverDB's observed\nnames, locations, and chain links can be compared against the main data\nwithout mixing sources. See `foreverdb/README.md` for its contents and\ncoverage notes. Credit, required by ForeverDB wherever this data is\nshown: <a href=\"https://foreverdb.net\">Data from ForeverDB.net</a>.\n\n## Quest record format\n\n| Field | Meaning |\n| --- | --- |\n| `id`, `name` | Quest ID and title |\n| `areaId` | AreaTable zone ID, when the quest b"
+        },
+        {
+          "path": "forever-quests-main/foreverdb/README.md",
+          "line_count": 47,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "# ForeverDB-only quest dataset\n\nA dataset built **only** from ForeverDB's API. It is kept entirely separate\nfrom the main database in `data/` (QuestieDB / TrinityCore TDB /\nNorgannonDB) — nothing here is merged with that data, it is not part of\n`manifest.json`, and it is not part of the companion app's download\ncontract. It exists so ForeverDB's observed names, locations, and chain\nlinks can be compared against the main data without mixing sources.\n\n- Source: ForeverDB API (`https://foreverdb.net/api/v1`)\n- Docs: `https://foreverdb.net/developers`\n- Auth: `X-API-Key` header (read from the `FOREVERDB_API_KEY` environment\n  variable; the key is never stored in this repo)\n- Limits: 60 requests/min, 10,000/day per key (the puller stays under both)\n\n## Contents\n\n- `pull.py` — the puller: full quest list (100 per page) plus one detail\n  call per quest, resumable from cached responses, then builds `data/`\n- `data/quests.json` — 3,862 quests keyed by ID, ForeverDB fields only:\n  name, level, required level, side, zone (with UI map ID), starts/ends\n  (NPC / object / item names with map locations, labeled seen-in-Forever\n  vs Classic data), and chain links\n- `data/meta.json` — source, credit, counts, and the API meta response\n\nPulled 2026-11-02 from client build 1.60.1.70707.\n\n## Coverage note\n\nForeverDB's `/meta` endpoint counts 6,614 quests, but its quest-list\nendpoint returns 3,862. This dataset covers everything the list endpoint\nreturns; the remaining records counted in meta are not reachable through\nthat endpoint (at least with no filters). All 3,862 listed quests carry\n`knownInForever: true`; 1,071 have Forever as their data source and\n2,791 are Classic-sourced records.\n\n## Raw cache\n\nPer-quest raw responses are cached locally while pulling so an\ninterrupted run resumes without re-spending API budget. The cache is\n**not** committed; re-running `pull.py` from a fresh checkout re-fetches\neverything (about 3,900 calls, inside one day's limit).\n\n## Credit\n\n<a href=\"https://foreverdb.net\">Data from ForeverDB.net</a> — required by\nForeverDB wherever this data is shown.\n"
+        },
+        {
+          "path": "forever-quests-main/tools/import_confirmed.py",
+          "line_count": 265,
+          "functions": [
+            {
+              "name": "load_map",
+              "line": 42
+            },
+            {
+              "name": "main",
+              "line": 47
+            }
+          ],
+          "imports": [
+            "import json",
+            "import re",
+            "import sys",
+            "from merge_tdb_rewards import extract_tdb_rewards, TUPLE_RE, FIELD_RE, to_int",
+            "from import_zephras import parse_norgannon, parse_addon_rows, as_int_list"
+          ],
+          "database_sql_excerpts": [],
+          "preview": "#!/usr/bin/env python3\n\"\"\"Import the remaining confirmed-Forever quests (TDB + NorgannonDB,\nExpansion = -2, minus the Zephras Isle group already imported) into\nforever-quests as v1.3.0.\n\nSame source rules as tools/import_zephras.py:\n  - NorgannonDB: name, level, starters, finishers, objectives,\n    prerequisites, chains, races, classes, reputation, fallback items.\n  - TDB: item, choice, XP, money rewards (reputation NOT used).\n  - TDB quest_template_addon: gap-fill only (max level, skill, rep\n    thresholds, prev/next chain links, breadcrumb).\n\nZone handling (generalized from the Zephras importer):\n  - zoneOrSort comes from the NorgannonDB record body, falling back to\n    the TDB QuestSortID passed via the optional sorts file.\n  - Positive zoneOrSort = areaId; uiMapId from QuestieDB's Forever zone\n    mapping, else the generic mapping, else areaId-only (no uiMapId key),\n    matching the existing unmapped areas 25 and 1417.\n  - Negative zoneOrSort = sortId (category, like the existing sort quests).\n  - zones.json quest counts are recomputed from quests.json for every\n    area; new areas are appended.\n\nUsage: python3 tools/import_confirmed.py <norgannon_quests.lua>\n    <TDB_world.sql> <ids.json> [sorts.json] [forever_map.lua] [generic_map.lua]\n    [--norgannon-only]\nWrites: data/quests.json, data/zones.json (QuestDB.lua is rebuilt\nseparately by tools/build_lua.py). Prints import statistics as JSON.\n\nWith --norgannon-only, quests are built purely from NorgannonDB records\n(no TDB rewards, no TDB addon-table gap-fill). Use it for quests that\nare referenced by confirmed quests but are not themselves TDB-confirmed\n(the 94493 precedent): a single Forever source, no retail data mixed in.\n\"\"\"\n\nimport json\nimport re\nimport sys\n\nsys.path.insert(0, __file__.rsplit(\"/\", 1)[0])\nfrom merge_tdb_rewards import extract_tdb_rewards, TUPLE_RE, FIELD_RE, to_int\nfrom import_zephras import parse_norgannon, parse_addon_rows, as_int_list\n\n\ndef load_map(path):\n    txt = open(path, encoding=\"utf-8\", errors=\"replace\").read()\n    return {int(a): int(u) for a, u in re.findall(r\"\\[(\\d+)\\]\\s*=\\s*(\\d+)\", txt)}\n\n\ndef main():\n    norg_path, world_sql, ids_path = sys.argv[1:4]\n    sorts_path = sys.argv[4] if len(sys.argv) > 4 else None\n    forever_map_path = sys.argv[5] if len(sys.argv) > 5 else None\n    generic_map_path = sys.argv[6] if len(sys.argv) > 6 else None\n    repo = __file__.rsplit(\"/tools/\", 1)[0]\n    ids = json.load(open(ids_path))\n    sorts = {}\n    if sorts_path:\n        raw = j"
+        },
+        {
+          "path": "forever-quests-main/tools/import_zephras.py",
+          "line_count": 402,
+          "functions": [
+            {
+              "name": "__init__",
+              "line": 36
+            },
+            {
+              "name": "skip",
+              "line": 38
+            },
+            {
+              "name": "parse",
+              "line": 49
+            },
+            {
+              "name": "value",
+              "line": 53
+            },
+            {
+              "name": "string",
+              "line": 91
+            },
+            {
+              "name": "table",
+              "line": 109
+            },
+            {
+              "name": "parse_norgannon",
+              "line": 150
+            },
+            {
+              "name": "parse_addon_rows",
+              "line": 184
+            },
+            {
+              "name": "as_int_list",
+              "line": 208
+            },
+            {
+              "name": "main",
+              "line": 216
+            }
+          ],
+          "imports": [
+            "import json",
+            "import re",
+            "import sys",
+            "from merge_tdb_rewards import extract_tdb_rewards, TUPLE_RE, FIELD_RE, to_int"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 187,
+              "excerpt": "\ndef parse_addon_rows(sql, want_ids):\n    m = re.search(r\"CREATE TABLE `quest_template_addon` \\((.*?)\\)\\s*ENGINE\", sql, re.S)\n    cols = []\n    for ln in m.group(1).splitlines():\n        s = ln.strip()\n        if s.startswith(\"PRIMARY KEY\") or s.startswith(\"UNIQUE KEY\") or s.startswith(\"KEY \"):\n            break\n        mm = re.match(r\"`([^`]+)`\", s)\n        if mm:\n            cols.append(mm.group(1))\n    start = sql.find(\"INSERT INTO `quest_template_addon` VALUES\")\n    end = sql.find(\"UNLOCK TABLES\", start)\n    region = sql[start:end if end != -1 else len(sql)]\n    rows = {}\n    for tup in TUPLE_RE.finditer(region):\n        fields = FIELD_RE.findall(tup.group(0)[1:-1])\n        if len(fields) != len(cols):"
+            }
+          ],
+          "preview": "#!/usr/bin/env python3\n\"\"\"Import the 108 confirmed Zephras Isle quests (TDB sort 16593) into\nforever-quests as v1.2.0.\n\nSources, in priority order:\n  - NorgannonDB (zmarotrix/NorgannonDB, GPL-3.0, snapshot 2026-10-20):\n    name, level, minLevel, starters, finishers, objectives text and\n    structured objectives, prerequisites, next-in-chain, exclusivity,\n    races, classes, source item, reputation rewards, fallback item rewards.\n  - TrinityCore Forever TDB (release forever-tdb-2026-10-14):\n    item, choice, XP and money rewards (same split as v1.1.0: TDB for\n    items/money/XP). TDB reputation columns are NOT used.\n  - TDB quest_template_addon: fills gaps only (max level, skill, rep\n    thresholds, prev/next chain links, breadcrumb) where NorgannonDB\n    has nothing.\n\nZone: areaId 16593 maps to uiMapId 2521 in QuestieDB's Forever zone\ntables (reviewed against Forever DBC data).\n\nUsage: python3 tools/import_zephras.py <norgannon_quests.lua>\n    <TDB_world.sql> <ids.json>\nWrites: data/quests.json, data/zones.json (QuestDB.lua is rebuilt\nseparately by tools/build_lua.py). Prints import statistics as JSON.\n\"\"\"\n\nimport json\nimport re\nimport sys\n\nsys.path.insert(0, __file__.rsplit(\"/\", 1)[0])\nfrom merge_tdb_rewards import extract_tdb_rewards, TUPLE_RE, FIELD_RE, to_int\n\n\n# --- Minimal Lua table parser (subset used by NorgannonDB's packed file) ---\nclass LuaParser:\n    def __init__(self, text):\n        self.s, self.i = text, 0\n\n    def skip(self):\n        while self.i < len(self.s):\n            c = self.s[self.i]\n            if c in \" \\t\\r\\n\":\n                self.i += 1\n            elif self.s.startswith(\"--\", self.i):\n                while self.i < len(self.s) and self.s[self.i] != \"\\n\":\n                    self.i += 1\n            else:\n                break\n\n    def parse(self):\n        self.skip()\n        return self.value()\n\n    def value(self):\n        self.skip()\n        c = self.s[self.i]\n        if c == \"{\":\n            return self.table()\n        if c == '\"':\n            return self.string()\n        if c == \"'\":\n            return self.string(\"'\")\n        if c == \"[\":\n            if self.s.startswith(\"[[\", self.i):\n                end = self.s.find(\"]]\", self.i + 2)\n                v = self.s[self.i + 2:end]\n                self.i = end + 2\n                return v\n            self.i += 1\n            v = self.value()\n            self.skip()\n            assert self.s[self.i] == \"]\", \"expected ]\"\n            self.i += 1\n            return (\"__bracket__\", "
+        },
+        {
+          "path": "forever-quests-main/tools/merge_tdb_rewards.py",
+          "line_count": 249,
+          "functions": [
+            {
+              "name": "parse_create_columns",
+              "line": 34
+            },
+            {
+              "name": "unquote",
+              "line": 49
+            },
+            {
+              "name": "to_int",
+              "line": 57
+            },
+            {
+              "name": "extract_tdb_rewards",
+              "line": 64
+            },
+            {
+              "name": "num",
+              "line": 86
+            },
+            {
+              "name": "lua_escape",
+              "line": 112
+            },
+            {
+              "name": "to_lua",
+              "line": 132
+            },
+            {
+              "name": "main",
+              "line": 163
+            }
+          ],
+          "imports": [
+            "import json",
+            "import re",
+            "import sys"
+          ],
+          "database_sql_excerpts": [
+            {
+              "line": 37,
+              "excerpt": "\ndef parse_create_columns(sql):\n    m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*ENGINE\", sql, re.S)\n    if not m:\n        m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*;\", sql, re.S)\n    cols = []\n    for ln in m.group(1).splitlines():\n        s = ln.strip()\n        if s.startswith(\"PRIMARY KEY\") or s.startswith(\"UNIQUE KEY\") or s.startswith(\"KEY \"):\n            break\n        mm = re.match(r\"`([^`]+)`\", s)\n        if mm:\n            cols.append(mm.group(1))\n    return cols\n\n\ndef unquote(field):\n    field = field.strip()"
+            },
+            {
+              "line": 39,
+              "excerpt": "    m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*ENGINE\", sql, re.S)\n    if not m:\n        m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*;\", sql, re.S)\n    cols = []\n    for ln in m.group(1).splitlines():\n        s = ln.strip()\n        if s.startswith(\"PRIMARY KEY\") or s.startswith(\"UNIQUE KEY\") or s.startswith(\"KEY \"):\n            break\n        mm = re.match(r\"`([^`]+)`\", s)\n        if mm:\n            cols.append(mm.group(1))\n    return cols\n\n\ndef unquote(field):\n    field = field.strip()\n    if len(field) >= 2 and field.startswith(\"'\") and field.endswith(\"'\"):\n        body = field[1:-1]"
+            }
+          ],
+          "preview": "#!/usr/bin/env python3\n\"\"\"Merge TrinityCore Forever TDB quest rewards into forever-quests.\n\nSource split (per project decision 2026-11-01):\n  - reputation rewards: QuestieDB (already in quests.json) -- TDB reputation\n    columns are intentionally IGNORED, even for quests that lack a QuestieDB\n    reputation entry.\n  - item, money and XP rewards: TDB quest_template (advocaite/TrinityCore\n    forever branch, release forever-tdb-2026-10-14).\n\nOnly quests already present in quests.json are modified. TDB rows for other\nquest IDs are counted and reported, not added: the TDB holds every expansion's\nquests, so importing all of them would flood a Forever database with\nnon-Forever quests.\n\nMoney/XP representation: the TDB stores XP and money as difficulty columns\nplus multipliers (RewardXPDifficulty/RewardMoneyDifficulty), resolved to\nfinal numbers through the client's QuestXP / QuestMoneyReward tables, plus a\nflat copper bonus (RewardBonusMoney). Those raw values are stored as-is;\nresolving them to exact XP/copper numbers is a future step that needs the\nclient tables.\n\nUsage: python3 tools/merge_tdb_rewards.py <world-sql> <repo-dir>\nWrites: <repo-dir>/data/quests.json, <repo-dir>/data/QuestDB.lua\nPrints: merge statistics as JSON.\n\"\"\"\n\nimport json\nimport re\nimport sys\n\nTUPLE_RE = re.compile(r\"\\((?:[^'()]|'(?:\\\\.|[^'\\\\])*')*\\)\")\nFIELD_RE = re.compile(r\"'(?:\\\\.|[^'\\\\])*'|[^,]+\")\n\n\ndef parse_create_columns(sql):\n    m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*ENGINE\", sql, re.S)\n    if not m:\n        m = re.search(r\"CREATE TABLE `quest_template` \\((.*?)\\)\\s*;\", sql, re.S)\n    cols = []\n    for ln in m.group(1).splitlines():\n        s = ln.strip()\n        if s.startswith(\"PRIMARY KEY\") or s.startswith(\"UNIQUE KEY\") or s.startswith(\"KEY \"):\n            break\n        mm = re.match(r\"`([^`]+)`\", s)\n        if mm:\n            cols.append(mm.group(1))\n    return cols\n\n\ndef unquote(field):\n    field = field.strip()\n    if len(field) >= 2 and field.startswith(\"'\") and field.endswith(\"'\"):\n        body = field[1:-1]\n        return body.replace(\"\\\\'\", \"'\").replace(\"\\\\\\\\\", \"\\\\\")\n    return field\n\n\ndef to_int(value):\n    try:\n        return int(value)\n    except (TypeError, ValueError):\n        return 0\n\n\ndef extract_tdb_rewards(sql):\n    cols = parse_create_columns(sql)\n    rewards = {}\n    total_rows = 0\n    # Slice to the quest_template data region only: from the first INSERT to\n    # the UNLOCK TABLES that ends the table's dump. Scanning tuples across\n    # the w"
+        },
+        {
+          "path": "forever-quests-main/tools/build_lua.py",
+          "line_count": 75,
+          "functions": [
+            {
+              "name": "lua_escape",
+              "line": 7
+            },
+            {
+              "name": "to_lua",
+              "line": 27
+            },
+            {
+              "name": "main",
+              "line": 58
+            }
+          ],
+          "imports": [
+            "import json",
+            "import sys"
+          ],
+          "database_sql_excerpts": [],
+          "preview": "#!/usr/bin/env python3\n\"\"\"Regenerate data/QuestDB.lua from data/quests.json + data/zones.json.\nUsage: python3 tools/build_lua.py [version]\n\"\"\"\nimport json\nimport sys\n\n\ndef lua_escape(s):\n    out = []\n    for ch in s:\n        if ch == '\"':\n            out.append('\\\\\"')\n        elif ch == \"\\\\\":\n            out.append(\"\\\\\\\\\")\n        elif ch == \"\\n\":\n            out.append(\"\\\\n\")\n        elif ch == \"\\r\":\n            out.append(\"\\\\r\")\n        elif ch == \"\\t\":\n            out.append(\"\\\\t\")\n        elif ord(ch) < 32:\n            out.append(\"\\\\%03d\" % ord(ch))\n        else:\n            out.append(ch)\n    return '\"' + \"\".join(out) + '\"'\n\n\ndef to_lua(v, depth):\n    pad = \"  \" * (depth + 1)\n    close = \"  \" * depth\n    if v is None:\n        return \"nil\"\n    if v is True:\n        return \"true\"\n    if v is False:\n        return \"false\"\n    if isinstance(v, int):\n        return str(v)\n    if isinstance(v, float):\n        return repr(v)\n    if isinstance(v, str):\n        return lua_escape(v)\n    if isinstance(v, list):\n        if not v:\n            return \"{}\"\n        parts = [pad + to_lua(x, depth + 1) + \",\" for x in v]\n        return \"{\\n\" + \"\\n\".join(parts) + \"\\n\" + close + \"}\"\n    if isinstance(v, dict):\n        if not v:\n            return \"{}\"\n        parts = []\n        for k in sorted(v, key=str):\n            ks = \"[%d]\" % k if isinstance(k, int) else \"[\" + lua_escape(str(k)) + \"]\"\n            parts.append(pad + ks + \" = \" + to_lua(v[k], depth + 1) + \",\")\n        return \"{\\n\" + \"\\n\".join(parts) + \"\\n\" + close + \"}\"\n    raise TypeError(type(v))\n\n\ndef main():\n    repo = __file__.rsplit(\"/tools/\", 1)[0]\n    version = sys.argv[1] if len(sys.argv) > 1 else \"1.2.0\"\n    quests = json.load(open(repo + \"/data/quests.json\"))\n    zones = json.load(open(repo + \"/data/zones.json\"))\n    lua_data = {\"version\": version,\n                \"quests\": {int(k): v for k, v in quests.items()},\n                \"zones\": zones}\n    with open(repo + \"/data/QuestDB.lua\", \"w\") as f:\n        f.write(\"-- Generated from data/quests.json by tools/build_lua.py. \"\n                \"Do not edit by hand.\\n\")\n        f.write(\"ForeverQuestsDB = \" + to_lua(lua_data, 0) + \"\\n\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      ],
+      "json_data": [
+        {
+          "path": "forever-quests-main/data/quests.json",
+          "root_type": "dict",
+          "record_count": 4630,
+          "top_level_keys": null,
+          "field_frequency_sample": [
+            [
+              "id",
+              4630
+            ],
+            [
+              "name",
+              4630
+            ],
+            [
+              "questLevel",
+              4630
+            ],
+            [
+              "zoneOrSort",
+              4629
+            ],
+            [
+              "requiredLevel",
+              4628
+            ],
+            [
+              "requiredRaces",
+              4546
+            ],
+            [
+              "startedBy",
+              4543
+            ],
+            [
+              "finishedBy",
+              4534
+            ],
+            [
+              "rewardSources",
+              4455
+            ],
+            [
+              "rewards",
+              4455
+            ],
+            [
+              "objectivesText",
+              4031
+            ],
+            [
+              "areaId",
+              3483
+            ],
+            [
+              "questFlags",
+              3046
+            ],
+            [
+              "objectives",
+              2772
+            ],
+            [
+              "preQuestSingle",
+              2407
+            ],
+            [
+              "nextQuestInChain",
+              1517
+            ],
+            [
+              "sortId",
+              1146
+            ],
+            [
+              "sourceItemId",
+              1090
+            ],
+            [
+              "requiredClasses",
+              874
+            ],
+            [
+              "specialFlags",
+              816
+            ],
+            [
+              "exclusiveTo",
+              354
+            ],
+            [
+              "preQuestGroup",
+              258
+            ],
+            [
+              "requiredMinRep",
+              256
+            ],
+            [
+              "requiredSkill",
+              153
+            ],
+            [
+              "inGroupWith",
+              111
+            ],
+            [
+              "requiredSourceItems",
+              54
+            ],
+            [
+              "parentQuest",
+              42
+            ],
+            [
+              "requiredMaxRep",
+              41
+            ],
+            [
+              "triggerEnd",
+              37
+            ],
+            [
+              "childQuests",
+              30
+            ],
+            [
+              "availableUntilCompleted",
+              2
+            ],
+            [
+              "availableStartingWith",
+              2
+            ]
+          ],
+          "sample_records": [
+            {
+              "areaId": 440,
+              "finishedBy": {
+                "npcs": [
+                  7724
+                ]
+              },
+              "id": 10,
+              "name": "The Scrimshank Redemption",
+              "nextQuestInChain": 110,
+              "objectives": {
+                "items": [
+                  [
+                    8593
+                  ]
+                ]
+              },
+              "objectivesText": [
+                "Discover the fate of Junior Surveyor Scrimshank, and bring either him or his surveying equipment to Senior Surveyor Fizzledowser in Gadgetzan."
+              ],
+              "preQuestSingle": [
+                82
+              ],
+              "questFlags": 8,
+              "questLevel": 48,
+              "requiredLevel": 39,
+              "requiredRaces": 0,
+              "rewardSources": {
+                "reputation": "questiedb",
+                "xp": "tdb"
+              },
+              "rewards": {
+                "reputation": [
+                  {
+                    "amount": 250,
+                    "factionId": 369
+                  }
+                ],
+                "xp": {
+                  "difficulty": 5,
+                  "multiplier": 1
+                }
+              },
+              "startedBy": {
+                "npcs": [
+                  7724
+                ]
+              },
+              "zoneOrSort": 440
+            },
+            {
+              "finishedBy": {
+                "npcs": [
+                  5895
+                ]
+              },
+              "id": 100,
+              "name": "Call of Water",
+              "nextQuestInChain": 96,
+              "objectivesText": [
+                "Speak to the Minor Manifestation of Water in Silverpine Forest."
+              ],
+              "preQuestSingle": [
+                63
+              ],
+              "questLevel": 23,
+              "requiredClasses": 64,
+              "requiredLevel": 20,
+              "requiredRaces": 8589934770,
+              "sortId": 82,
+              "startedBy": {
+                "objects": [
+                  113791
+                ]
+              },
+              "zoneOrSort": -82
+            }
+          ]
+        },
+        {
+          "path": "forever-quests-main/data/zones.json",
+          "root_type": "list",
+          "record_count": 96,
+          "top_level_keys": null,
+          "field_frequency_sample": [
+            [
+              "areaId",
+              96
+            ],
+            [
+              "questCount",
+              96
+            ],
+            [
+              "uiMapId",
+              91
+            ]
+          ],
+          "sample_records": [
+            {
+              "areaId": 1,
+              "questCount": 49,
+              "uiMapId": 1426
+            },
+            {
+              "areaId": 3,
+              "questCount": 42,
+              "uiMapId": 1418
+            }
+          ]
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/meta.json",
+          "root_type": "dict",
+          "record_count": 8,
+          "top_level_keys": [
+            "source",
+            "source_url",
+            "credit",
+            "api",
+            "api_meta",
+            "quest_count",
+            "fetched_at_utc",
+            "note"
+          ],
+          "field_frequency_sample": [
+            [
+              "build",
+              1
+            ],
+            [
+              "levelCap",
+              1
+            ],
+            [
+              "items",
+              1
+            ],
+            [
+              "spells",
+              1
+            ],
+            [
+              "quests",
+              1
+            ],
+            [
+              "vendors",
+              1
+            ],
+            [
+              "dungeons",
+              1
+            ],
+            [
+              "itemSets",
+              1
+            ],
+            [
+              "articles",
+              1
+            ],
+            [
+              "attribution",
+              1
+            ],
+            [
+              "notAffiliated",
+              1
+            ],
+            [
+              "sources",
+              1
+            ]
+          ],
+          "sample_records": [
+            "ForeverDB",
+            "https://foreverdb.net"
+          ]
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/quests.json",
+          "root_type": "dict",
+          "record_count": 3862,
+          "top_level_keys": null,
+          "field_frequency_sample": [
+            [
+              "id",
+              3862
+            ],
+            [
+              "name",
+              3862
+            ],
+            [
+              "level",
+              3862
+            ],
+            [
+              "requiredLevel",
+              3862
+            ],
+            [
+              "side",
+              3862
+            ],
+            [
+              "category",
+              3862
+            ],
+            [
+              "zone",
+              3862
+            ],
+            [
+              "knownInForever",
+              3862
+            ],
+            [
+              "source",
+              3862
+            ],
+            [
+              "starts",
+              3862
+            ],
+            [
+              "ends",
+              3862
+            ],
+            [
+              "chain",
+              3862
+            ],
+            [
+              "updated",
+              3862
+            ],
+            [
+              "url",
+              3862
+            ]
+          ],
+          "sample_records": [
+            {
+              "id": 10,
+              "name": "The Scrimshank Redemption",
+              "level": 48,
+              "requiredLevel": 39,
+              "side": "both",
+              "category": "Tanaris",
+              "zone": {
+                "n": "Tanaris",
+                "slug": "tanaris",
+                "m": 1446
+              },
+              "knownInForever": true,
+              "source": "classic",
+              "starts": {
+                "type": "npc",
+                "id": 7724,
+                "name": "Senior Surveyor Fizzledowser",
+                "location": {
+                  "uiMapId": 1446,
+                  "zone": "Tanaris",
+                  "x": 50.2,
+                  "y": 27.5,
+                  "source": "Classic data (CMaNGOS)"
+                },
+                "instance": null,
+                "source": "Classic data (CMaNGOS)",
+                "others": []
+              },
+              "ends": {
+                "type": "npc",
+                "id": 7724,
+                "name": "Senior Surveyor Fizzledowser",
+                "location": {
+                  "uiMapId": 1446,
+                  "zone": "Tanaris",
+                  "x": 50.2,
+                  "y": 27.5,
+                  "source": "Classic data (CMaNGOS)"
+                },
+                "instance": null,
+                "source": "Classic data (CMaNGOS)",
+                "others": []
+              },
+              "chain": {
+                "previous": [
+                  {
+                    "questId": 82,
+                    "name": "Noxious Lair Investigation",
+                    "relation": "Complete first",
+                    "source": "Classic data (CMaNGOS)",
+                    "url": "https://foreverdb.net/quest/82"
+                  }
+                ],
+                "next": [
+                  {
+                    "questId": 110,
+                    "name": "Insect Part Analysis",
+                    "relation": "Complete first",
+                    "source": "Classic data (CMaNGOS)",
+                    "url": "https://foreverdb.net/quest/110"
+                  }
+                ],
+                "questLine": null
+              },
+              "updated": "2026-09-28",
+              "url": "https://foreverdb.net/quest/10-the-scrimshank-redemption"
+            },
+            {
+              "id": 100,
+              "name": "Call of Water",
+              "level": 23,
+              "requiredLevel": 20,
+              "side": "h",
+              "category": "Shaman",
+              "zone": {
+                "n": "Shaman",
+                "slug": "shaman",
+                "m": null
+              },
+              "knownInForever": true,
+              "source": "classic",
+              "starts": {
+                "type": "object",
+                "id": 113791,
+                "name": "Brazier of Everfount",
+                "location": {
+                  "uiMapId": 1421,
+                  "zone": "Silverpine Forest",
+                  "x": 38.3,
+                  "y": 44.6,
+                  "source": "Classic data (CMaNGOS)"
+                },
+                "instance": null,
+                "source": "Classic data (CMaNGOS)",
+                "others": []
+              },
+              "ends": {
+                "type": "npc",
+                "id": 5895,
+                "name": "Minor Manifestation of Water",
+                "location": null,
+                "instance": null,
+                "source": "Classic data (CMaNGOS)",
+                "others": []
+              },
+              "chain": {
+                "previous": [
+                  {
+                    "questId": 63,
+                    "name": "Call of Water",
+                    "relation": "Complete first",
+                    "source": "Classic data (CMaNGOS)",
+                    "url": "https://foreverdb.net/quest/63"
+                  }
+                ],
+                "next": [
+                  {
+                    "questId": 96,
+                    "name": "Call of Water",
+                    "relation": "Complete first",
+                    "source": "Classic data (CMaNGOS)",
+                    "url": "https://foreverdb.net/quest/96"
+                  }
+                ],
+                "questLine": null
+              },
+              "updated": "2026-09-28",
+              "url": "https://foreverdb.net/quest/100-call-of-water"
+            }
+          ]
+        },
+        {
+          "path": "forever-quests-main/manifest.json",
+          "root_type": "dict",
+          "record_count": 20,
+          "top_level_keys": [
+            "formatVersion",
+            "dataVersion",
+            "generatedAt",
+            "sources",
+            "note",
+            "questCount",
+            "zoneCount",
+            "questsWithArea",
+            "questsWithSort",
+            "questsWithoutZoneOrSort",
+            "questsWithTdbRewards",
+            "questsWithItems",
+            "questsWithChoice",
+            "questsWithXp",
+            "questsWithMoney",
+            "zephrasQuests",
+            "confirmedForeverQuests",
+            "referencedOnlyQuests",
+            "unmappedAreaIds",
+            "files"
+          ],
+          "field_frequency_sample": [],
+          "sample_records": [
+            1,
+            "1.3.0"
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/referenced_ids.json",
+          "root_type": "list",
+          "record_count": 58,
+          "top_level_keys": null,
+          "field_frequency_sample": [],
+          "sample_records": [
+            91724,
+            96031
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_ids.json",
+          "root_type": "list",
+          "record_count": 219,
+          "top_level_keys": null,
+          "field_frequency_sample": [],
+          "sample_records": [
+            90902,
+            91208
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_sorts.json",
+          "root_type": "dict",
+          "record_count": 327,
+          "top_level_keys": null,
+          "field_frequency_sample": [],
+          "sample_records": [
+            -141,
+            -141
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/zephras_ids.json",
+          "root_type": "list",
+          "record_count": 109,
+          "top_level_keys": null,
+          "field_frequency_sample": [],
+          "sample_records": [
+            92460,
+            92461
+          ]
+        }
+      ],
+      "norgannon_lua_files": []
+    },
+    {
+      "archive": "norgannondb.zip",
+      "file_count": 29,
+      "target_scripts": [
+        {
+          "path": "NorgannonDB-main/README.md",
+          "line_count": 97,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "<p align=\"center\">\n  <img src=\".github/banner.png\" alt=\"NorgannonDB: the open game database for WoW Forever.\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/WoW%20Forever-1.60.1-e7c66c?style=flat-square\" alt=\"WoW Forever 1.60.1\">\n  <img src=\"https://img.shields.io/badge/schema-1.4-e7c66c?style=flat-square\" alt=\"Schema 1.4\">\n  <img src=\"https://img.shields.io/badge/licence-GPL--3.0-6b5a2e?style=flat-square\" alt=\"Licence: GPL-3.0\">\n  <img src=\"https://img.shields.io/badge/status-early%20development-b0913f?style=flat-square\" alt=\"Status: early development\">\n</p>\n\n> [!WARNING]\n> **Very much a work in progress.** This is an early build for WoW Forever (client 1.60.1), in\n> active development and testing. Expect missing features, rough edges, bugs, and changes that\n> break things between versions. Bug reports and feedback are welcome in\n> [Issues](../../issues).\n\n**NorgannonDB is an open, crowd-sourced game database for WoW Forever**, packaged as an add-on any\nother add-on can load. It's the record behind the NorgannonDB suite, and it's free for anyone to\nbuild on.\n\n## What's inside\n\n- **Quests**: givers, turn-ins, objectives, requirements, chains and rewards.\n- **Creatures and objects**: where they spawn, what they drop and how often, what vendors sell,\n  and the town services they offer.\n- **Items**: where every item comes from, whether dropped, sold, rewarded or crafted.\n- **Dungeons and raids**: wings, bosses in order, each boss's own loot, keys and attunements.\n- **Professions**: every recipe with its skill-up colours, reagents, and where to learn it, using\n  WoW Forever's own recipes and numbers.\n- **Zones, maps and tracking lists**: flight masters, innkeepers, herbs, ore, rares and more.\n- **Nine languages** besides English.\n\n### Built for WoW Forever, and getting better as you play\n\nNorgannonDB starts from the best community data, QuestieDB and pfQuest, and reads WoW Forever's own\ngame tables where Forever changed things. What's still missing or different on Forever, players\nfill in by playing with the **[NorgannonDB Collector](https://github.com/zmarotrix/NorgannonDBCollector)**.\n\n## The NorgannonDB suite\n\n|   | Add-on | |\n|:-:|---|---|\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/clairvoyance.png\" width=\"36\"> | **[Clairvoyance](https://github.com/zmarotrix/Clairvoyance)** | Quest helper: your objectives on the map, minimap and compass, and a modern tracker |\n| <img src=\"htt"
+        },
+        {
+          "path": "NorgannonDB-main/SPEC.md",
+          "line_count": 347,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "# NorgannonDB data specification — schema 1.9\n\nNorgannonDB is an addon-neutral game database: quests, NPCs, objects, items, loot, vendors,\nspawns, area triggers, zones, maps, factions and tracking categories. Any addon may read it.\nIt ships no UI and needs no other addon.\n\nThis document is the contract. Field names, units and meanings below are stable within a\nschema **major** version. Additive changes (new optional fields, new tables) bump the\n**minor** version. Anything that changes or removes the meaning of an existing field bumps the\nmajor version.\n\n## 1. Loading and versioning\n\n```lua\n-- in your TOC:  ## OptionalDeps: NorgannonDB   (or ## Dependencies: NorgannonDB)\nlocal DB = NorgannonDB\nif not DB or not DB:RequireSchema(1, 1) then return end   -- major 1, at least minor 1\n```\n\n| Field | Meaning |\n|---|---|\n| `NorgannonDB.schema` | `{ major = 1, minor = 9 }` |\n| `NorgannonDB.info` | `{ flavor, interface, build, generated, sources = { {name, version, commit, license} } }` |\n| `NorgannonDB:RequireSchema(major, minMinor)` | `true` if this data can serve a consumer written for that version; otherwise `false, message` |\n| `NorgannonDB:Get(kind, id)` | *(1.1)* the record with every field decoded; same table as `NorgannonDB[kind][id]` |\n| `NorgannonDB:Peek(kind, id)` | *(1.1)* read-only view for bulk scans: a record not decoded yet comes back as a temporary copy and stays packed |\n| `NorgannonDB:PeekLocale(kind, id)` | *(1.1)* the same for the active locale's entry (§4) |\n\nSchema history: **1.9** quest `rewards.xpConfirmed`, and `rewards.xp` is WoW Forever's figure where the game has given it (see Rewards in §3.1). **1.8** item `pvpRank`, `repFaction`, `repStanding` and `side` (what an item needs: an honor rank, a reputation standing, one side) and `index.rewards`. **1.7** recipe `spec` (the crafting specialization a recipe needs) and `index.recipes.specs`. **1.6** quest `leadIn` and `shareable` (DungeonJournal's research on dungeon quests). **1.5** `training` (what each class learns, at which level, for how much and from whom) and `index.training`. **1.4** `recipes` (every crafting recipe: skill-up colours, product, reagents, where it is learned) and `index.recipes`. **1.3** `instances` (dungeons and raids, with wings, bosses in order, each boss's own loot and the quests for them), reference loot table chances filled into `drops`. **1.2** quest `hidden` / `hiddenReason`, the `index` tables (hidden quests are left out of them). **1.1** packed records (§2 \"Pa"
+        },
+        {
+          "path": "NorgannonDB-main/NOTICE.md",
+          "line_count": 15,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "# NorgannonDB notice\n\nNorgannonDB is free software under the **GNU General Public License v3.0** (see `LICENSE`),\nbecause it contains data from QuestieDB, which is GPL-3.0.\n\n| Source | What | License |\n|---|---|---|\n| QuestieDB / Questie (https://github.com/Questie/Questie) | quests, NPCs, objects, items and their corrections; the source of truth | GPL-3.0 |\n| pfQuest by Shagu (https://github.com/shagu/pfQuest) | data that fills QuestieDB's gaps (drop chances, extra objectives, locales) | MIT, Copyright (c) 2017-2021 Eric Mauser (Shagu) |\n| DungeonJournal by Exehn (ForeverDungeonJournal 1.7.4) | WoW Forever's own instances (bosses, loot, quests, level ranges, entrances) and the loot of the classic dungeons, including what WoW Forever added | used with the author's permission (2026-10-19), on condition of this credit |\n| cmangos classic-db (https://github.com/cmangos/classic-db) | which recipe each recipe item teaches; the trainers' recipes, costs and skill needed; the recipes quests teach | GPL-3.0 |\n| NorgannonDB Collector contributors | sightings and corrections recorded in game | contributed under the Collector's terms |\n\nCompiled and maintained by **Maro**. The generator (tools/norgannondb) lives in the suite\nworkspace; every generated file names its schema version and date.\n"
+        },
+        {
+          "path": "NorgannonDB-main/core/api.lua",
+          "line_count": 282,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "-- NorgannonDB public API. The data contract is documented in SPEC.md.\n-- This file loads first; data files fill the tables it creates, core/finalize.lua runs last.\n\nlocal SCHEMA_MAJOR, SCHEMA_MINOR = 1, 9\n\nlocal DB = _G.NorgannonDB or {}\n_G.NorgannonDB = DB\n\nDB.schema = { major = SCHEMA_MAJOR, minor = SCHEMA_MINOR }\nDB.REMOVED = DB.REMOVED or setmetatable({}, { __tostring = function() return \"NorgannonDB.REMOVED\" end })\n\nDB.quests, DB.npcs, DB.objects, DB.items = DB.quests or {}, DB.npcs or {}, DB.objects or {}, DB.items or {}\nDB.training = DB.training or {}   -- 1.5: empty until players confirm a class (data/recipes.lua fills it)\nDB.locales = DB.locales or {}\n\n-------------------------------------------------------------------------------------------\n-- Packed records (SPEC.md section 2): quests, npcs, objects and items are stored as `name`\n-- plus their other fields as Lua table-constructor text, decoded on first access.\n-------------------------------------------------------------------------------------------\n\nlocal loadstring, setmetatable, rawget, rawset, pairs = loadstring, setmetatable, rawget, rawset, pairs\nlocal pending = {}   -- record -> packed text, until the record is decoded\n\n-- Decoded fields of a packed record as a new table (name excluded).\nlocal function unpackFields(packed)\n  local fields = assert(loadstring(\"return {\" .. packed .. \"}\"))()\n  -- spawn points leave out a respawn equal to the record's and write an unknown one as 0\n  local respawn = fields.respawn\n  if respawn and fields.spawns then\n    for _, points in pairs(fields.spawns) do\n      for _, p in pairs(points) do\n        local r = p[3]\n        if r == nil then p[3] = respawn elseif r == 0 then p[3] = nil end\n      end\n    end\n  end\n  return fields\nend\n\nlocal function decode(record)\n  local packed = pending[record]\n  if not packed then return end\n  pending[record] = nil\n  for field, value in pairs(unpackFields(packed)) do rawset(record, field, value) end\nend\n\nlocal PACKED = {\n  __index = function(record, field)\n    if pending[record] then\n      decode(record)\n      return rawget(record, field)\n    end\n  end,\n}\n\n---Used by the generated data files: returns R(id, name, packed) that registers one record\n---in NorgannonDB[kind] (or in `kind` itself when it is a table, for locale quest entries).\nfunction DB:_PackedLoader(kind)\n  local target = type(kind) == \"table\" and kind or self[kind]\n  return function(id, name, packed)\n    local record = { name = name }\n    if packed then\n    "
+        },
+        {
+          "path": "NorgannonDB-main/data/info.lua",
+          "line_count": 2,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nNorgannonDB.info = {build=\"1.60.1\",flavor=\"Forever\",generated=\"2026-11-22\",interface=16001,sources={{commit=\"8b8df2dc12a34e2eb82bc7105b40405dce1c01f7\",license=\"GPL-3.0\",name=\"QuestieDB\",version=\"1.1.3\"},{license=\"MIT\",name=\"pfQuest\",version=\"8.0.0\"},{author=\"Exehn\",license=\"used with permission, credited\",name=\"DungeonJournal\",version=\"1.7.4\"},{license=\"GPL-3.0\",name=\"cmangos classic-db\"}},stats={areaTriggers=281,instances=43,items=26575,[\"lootChances.exact\"]=258,[\"lootChances.linked\"]=5698,[\"lootChances.share\"]=8362,lootTables=601,npcs=15830,objects=10791,quests=6163,recipes=2338,training=184,zones=2764}}\n"
+        },
+        {
+          "path": "NorgannonDB-main/data/variants.lua",
+          "line_count": 2,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nNorgannonDB.variants = {base={class=\"WARRIOR\",faction=\"Alliance\"},class={DRUID={quests={[8315]={nextQuestInChain=8382},[8977]={nextQuestInChain=8926},[8997]={nextQuestInChain=8999},[9015]={nextQuestInChain=8951}}},HUNTER={quests={[8315]={nextQuestInChain=8377},[8977]={nextQuestInChain=8931},[8997]={nextQuestInChain=9000},[9015]={nextQuestInChain=8952}}},MAGE={quests={[8315]={nextQuestInChain=8381},[8977]={nextQuestInChain=8932},[8997]={nextQuestInChain=9001},[9015]={nextQuestInChain=8953}}},PALADIN={quests={[8315]={nextQuestInChain=8376},[8977]={nextQuestInChain=8933},[8997]={nextQuestInChain=9002},[9015]={nextQuestInChain=8954}}},PRIEST={quests={[8315]={nextQuestInChain=8379},[8977]={nextQuestInChain=8934},[8997]={nextQuestInChain=9003},[9015]={nextQuestInChain=8955}}},ROGUE={quests={[8315]={nextQuestInChain=8378},[8977]={nextQuestInChain=8935},[8997]={nextQuestInChain=9004},[9015]={nextQuestInChain=8956}}},SHAMAN={quests={[8315]={nextQuestInChain=8380},[8977]={nextQuestInChain=NorgannonDB.REMOVED},[8997]={nextQuestInChain=NorgannonDB.REMOVED},[9015]={nextQuestInChain=NorgannonDB.REMOVED}}},WARLOCK={quests={[8315]={nextQuestInChain=8381},[8977]={nextQuestInChain=8936},[8997]={nextQuestInChain=9005},[9015]={nextQuestInChain=8958}}}},faction={Horde={items={[3713]={drops={npcs={[2397]=0,[8307]=0}},relatedQuests={1218,7321}},[15882]={drops={objects={[177844]=100}}},[15883]={drops={objects={[177794]=100}}},[17126]={drops={npcs={[3327]=0,[3328]=0,[3401]=0,[4582]=0,[4583]=0,[4584]=0}}},[20810]={drops={npcs={[15612]=0}}}},npcs={[5676]={spawns={[1497]={{86.62,27.05}},[1637]={{49.43,50.04}}},zone=1637},[5677]={spawns={[1497]={{86.62,27.05}},[1637]={{49.43,50.04}}},zone=1637},[6492]={respawn=60,spawns={[1497]={{53.29,74.56,60},{53.67,76.81,60},{52.01,75.96,60},{53.2,71.44,60}}},zone=1497},[12138]={drops=NorgannonDB.REMOVED,spawns={[17]={{41.96,60.79}}},zone=17},[12144]={spawns={[17]={{41.96,60.79}}},zone=17},[13778]={spawns={[2597]={{52.8,44},{50.8,30.8},{45.2,14.6},{44,18.1}}}},[15898]={drops=NorgannonDB.REMOVED,sells=NorgannonDB.REMOVED,spawns={[493]={{36.58,58.1,120},{36.3,58.53,120}},[1497]={{66.45,36.02,120}},[1637]={{41.27,32.36,120}},[1638]={{70.56,27.83,120}}},zone=493},[16788]={spawns={[1497]={{65.6,35.99,120}},[1637]={{42.61,34.21,120}},[1638]={{21.55,26.18,120}}},zone=1637},[185335]={spawns={[1497]={{86.62,27.05}},[1637]={{49.43,50.04}}},zone=1637}},objec"
+        },
+        {
+          "path": "NorgannonDB-main/data/provenance.lua",
+          "line_count": 2,
+          "functions": [],
+          "imports": [],
+          "database_sql_excerpts": [],
+          "preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nNorgannonDB.packedProvenance = {default={items=3,npcs=3,objects=3,quests=3},except={items={[1]=\"(*HT(+)X(,A8(,A9(,A=(,\\\\X(,g_(0.*(0<M(0<N(0<O(0?=(0?>(0@7(2d+(38>(3<B(4*G(40[(:5Z(:5[(@+^(HWF(HWG(HWH(I->(I-J(I-d(I-e(I-f(JZO(JZP(K*[(NQa(Q3;(Q3@(Q3A(U1Q(U1R(VCK(VCL(VCM(VCR(VCS(VD@(VEK(VEL(VEM(VSL(VT9(VTK(VTL(VTP(VTX(VT`(VTd(VU9(VV^(VWK(VW](VW`(VZP(VZT(VZU(Y@3(Y@8(YA4(YF9(YW3(YW6(YWI(YWJ(YWK(YWL(YWM(YWN(YWO(YWP(YWQ(YWR(YWS(YWT(YX0(YX1(YX2(YX3(YZ`(YZa(YZb(Y[>(Y[?(Y[@(Y[A(Y[B(Y^6(YbA(Ybd(Ybe(Ybf(Yf8(Yf9(Yf:(YfG(YfT(Ygc(Z(.(Z(1(Z)((Z)Q(Z)R(Z)S(Z)V(Z)X(Z+C(Z+D(Z+F(Z-e(Z-f(Z-g(Z.((Z.G(Z.J(Z.T(Z.V(Z0\\\\(Z1T(Z5[(Z5](Z8O(Z8P(Z91(Z99(Z9T(Z9\\\\(Z9^(Z9_(Z9`(Z9a(Z9b(Z9c(Z9d(Z9e(Z9f(Z9g(Z:((Z:)(Z:1(Z:C(Z:S(Z;8(Z=3(Z=5(Z=7(Z=@(Z=A(Z=B(Z=G(Z=H(Z=I(Z>`(Z@0(Z@1(Z@P(Z@U(Z@V(Z@W(Z@X(Z@Y(Z@Z(Z@[(Z@\\\\(Z@](Z@^(Z@_(ZB*(ZB-(ZIR(ZI[(ZI^(ZIb(ZIg(ZJ1(ZJ5(ZJ8(ZJ:(ZJ;(ZK>(ZKb(ZL*(ZL+(ZL,(ZL-(ZL.(ZSN(ZT7(ZU[(ZU\\\\(ZU](ZYL(ZYM(ZYN(ZYO(ZZ-(ZZ/(ZZJ(ZZK(ZZL(ZZM(ZZN(Z[=(Z[>(Z\\\\3(Z\\\\4(Z\\\\F(Z\\\\G(Z\\\\H(Z\\\\\\\\(Z\\\\_(Z\\\\a(Z]((Z]5(Z]=(Z]?(Z]B(Z]C(Z]D(Z]F(Z]G(Z]H(Z`0(Z`F(Z`P(ZcA(ZcB(ZcC(ZcD(ZcE(ZcG(ZcH(ZcI(ZcJ(ZcK(ZcL(ZdR(ZdW(ZdY(Zde(ZeK(ZeM(ZeO(ZeP(ZeU(ZeV(ZeY(ZeZ(Ze^(Ze`(Zed(Zee(Zef(Zeg(Zf((Zf+(Zf,(Zf-(Zf1(Zf2(ZfG(ZfH(Zf_(Zfd(Zg)(Zg.(Zg3(Zg7(Zg8(Zg9(Zg;(Zg=(Zg>(Zg?(ZgD([*+([*,([*-([*.([*/([*9([*:([*;([*=([*?([*H([*I([*J([*K([30([5<([5Z([5[([60([6C([6T([6V([6X([6Y([6[([6\\\\([6]([6^([6_([6`([6a([6b([6c([6d([78([79([7:([9G([9R([9c([9d([9e([:-([:/([:0([:H([;A([;B([;J([;K([<)([<*([<+([</([<2([<3([<4([<;([<I([<J([<L([<M([<]([=2([=3([=4([=5([>:([>;([>A([>B([?R([A+([A,([AN([B0([B1([B5([BE([BL([CE([CF([CG([CQ([CS([CT([D<([D=([D@([DA([DL([Db([E3([E5([E;([E<([EC([EE([Ec([F)([F*([F,([F.([F/([F0([F1([H1([H3([H;([H>([H?([H@([HK([HL([L-([LW([M-([M0([M1([ME([MM([M[([M\\\\([M]([M^([M_([M`([Ma([Mb([Mc([Md([Me([Mf([Mg([N(([N)([N*([N+([N,([NM([NO([NP([Na([Nb([Nc([Nf([Ng([O(([O)([OC([OK([O_([O`([P7([P8([P<([P=([PB([PG([PH([PJ([PR([PS([PT([Pb([Q/([Q0([Q2([Q3([Q6([SS([U)([U+([U,([U0([U1([U2([U3([U?([U@([UI([UM([UN([UO([UP([US([UT([UU([UV([UW([UX([UY([UZ([U[([U\\\\([U]([U^([U_([U`([Ua([Ub([Uc([Ud([Ue([Uf([Ug([V(([V)([V-([V5([V6([V7([V8([V9([WE([WF([WG([WL([WM([WY([WZ([W[([W\\\\([W]([[(([\\\\)([\\\\.([]c([a,([a-([a/([a0([a7([a8([a9([a:([a@([aL([aM([aN([aO([aP([aQ([aR([aS([c[([c\\\\([c^([d4([d`([g^(\\\\):(\\\\)F(\\\\)J(\\\\)M(\\\\)N(\\\\)P(\\\\)R(\\\\)T(\\\\)U(\\\\)V(\\\\)W(\\\\)X(\\\\)Y(\\\\)](\\\\)^(\\\\)_(\\\\)`(\\\\)e(\\\\)f(\\\\)g(\\\\*((\\\\**(\\\\*+(\\\\*,(\\\\*-(\\\\*.(\\\\*/(\\\\*0(\\\\*1(\\\\*"
+        }
+      ],
+      "json_data": [],
+      "norgannon_lua_files": [
+        {
+          "path": "NorgannonDB-main/core/api.lua",
+          "bytes": 10245
+        },
+        {
+          "path": "NorgannonDB-main/core/finalize.lua",
+          "bytes": 665
+        },
+        {
+          "path": "NorgannonDB-main/data/index.lua",
+          "bytes": 303094
+        },
+        {
+          "path": "NorgannonDB-main/data/info.lua",
+          "bytes": 716
+        },
+        {
+          "path": "NorgannonDB-main/data/items.lua",
+          "bytes": 5515429
+        },
+        {
+          "path": "NorgannonDB-main/data/npcs.lua",
+          "bytes": 6503231
+        },
+        {
+          "path": "NorgannonDB-main/data/objects.lua",
+          "bytes": 1740743
+        },
+        {
+          "path": "NorgannonDB-main/data/provenance.lua",
+          "bytes": 99119
+        },
+        {
+          "path": "NorgannonDB-main/data/quests.lua",
+          "bytes": 3837061
+        },
+        {
+          "path": "NorgannonDB-main/data/recipes.lua",
+          "bytes": 541273
+        },
+        {
+          "path": "NorgannonDB-main/data/variants.lua",
+          "bytes": 16902
+        },
+        {
+          "path": "NorgannonDB-main/data/world.lua",
+          "bytes": 449865
+        },
+        {
+          "path": "NorgannonDB-main/locales/deDE.lua",
+          "bytes": 4284378
+        },
+        {
+          "path": "NorgannonDB-main/locales/esES.lua",
+          "bytes": 4110447
+        },
+        {
+          "path": "NorgannonDB-main/locales/esMX.lua",
+          "bytes": 4116980
+        },
+        {
+          "path": "NorgannonDB-main/locales/frFR.lua",
+          "bytes": 4313113
+        },
+        {
+          "path": "NorgannonDB-main/locales/koKR.lua",
+          "bytes": 4552452
+        },
+        {
+          "path": "NorgannonDB-main/locales/ptBR.lua",
+          "bytes": 4049265
+        },
+        {
+          "path": "NorgannonDB-main/locales/ruRU.lua",
+          "bytes": 6177807
+        },
+        {
+          "path": "NorgannonDB-main/locales/zhCN.lua",
+          "bytes": 3726506
+        },
+        {
+          "path": "NorgannonDB-main/locales/zhTW.lua",
+          "bytes": 3729862
+        }
+      ]
+    }
+  ]
+}
