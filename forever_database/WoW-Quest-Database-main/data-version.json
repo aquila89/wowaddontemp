@@ -1,0 +1,11 @@
+{
+  "questie": {
+    "commit": "5c094f6e9a264f0dc54e2fde9731a37a97ed197c",
+    "date": "2026-10-25",
+    "subject": "Quest fixes"
+  },
+  "vmangos": {
+    "snapshot": "db-sqlite-4641790",
+    "published": "2026-09-28"
+  }
+}

@@ -1,0 +1,3684 @@
+{
+ "_comment": "Quest texts read from wowhead.com by scripts/wowhead-texts.sh. Used by etl/build.py only where QuestieDB, VMangos and the client cache have no text.",
+ "quests": {
+  "16": {
+   "name": "Dale de beber a Gerard",
+   "progress": "El trabajo en la granja es agotador, por eso intento siempre tener una buena reserva de agua de manantial que ayude a soportarlo.$B$BSi tienes algo de agua, podríamos hacer un intercambio.$BAgua de manantial refrescante (1)",
+   "completion": "¡Gracias, $N! Y vuelve si quieres hacer otro intercambio.",
+   "fetched": "2026-10-01",
+   "v": 2
+  },
+  "247": {
+   "name": "El fin de la Caza",
+   "completion": "$N, has dado muerte a las tres bestias que comprenden la caza de Vallefresno. Me has traído prueba suficiente de su derrota; no cabe la menor duda acerca de tu fuerza y tenacidad. Por tus venas corre la sangre de un cazador ¡y mereces los más elevados elogios!$B$BTe ruego aceptes este adorno como muestra de reconocimiento a tus descomunales esfuerzos realizados en Vallefresno para la Horda hoy. ¡Que tus ancestros estén contigo!",
+   "fetched": "2026-10-01",
+   "v": 2
+  },
+  "254": {
+   "name": "Excavar la tierra",
+   "completion": "Excavas entre la tierra suelta que hay sobre la tumba... y encuentras los restos de un féretro.$B$BEn el interior del féretro puedes sentir la vibración de unos dedos arañando y el rechinar de unos dientes podridos...$B$B¿Abrirás el féretro y extraerás el corazón del embalsamador?",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "308": {
+   "name": "Distraer a Jarven",
+   "progress": "¡Vaya! Con toda la bebida que hay aquí abajo... ¡Y tengo órdenes estrictas de no tocarla! Si tan solo pudiera probar un poco de nuestra Cerveza del Trueno... ¡agudiza el ingenio, y no es broma!$BCerveza del Trueno (1)",
+   "completion": "¿Es para mí? ¡Eres un héroe, $N!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "403": {
+   "name": "El barril de Cebatruenos custodiado",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "410": {
+   "name": "Sombra durmiente",
+   "progress": "Esta vieja mesa está hecha polvo.$BVela de señalización (1)",
+   "completion": "Colocas la vela de señalización sobre la mesa y la enciendes...",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "431": {
+   "name": "Velas de señalización",
+   "completion": "Coges una de las velas y la colocas en tu talega.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "579": {
+   "name": "La biblioteca de Ventormenta",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "593": {
+   "name": "Gema de alma",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "619": {
+   "name": "La tentación de Negolash",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "779": {
+   "name": "El Sello de la Tierra",
+   "progress": "El Sello de la Tierra se encuentra aquí, con tres hornacinas en las que se alojan la piedra rúnica de amatista, la de ópalo y la de diamante.$BPiedra rúnica de diamante (1)$BPiedra rúnica de ópalo (1)$BPiedra rúnica de amatista (1)",
+   "completion": "Al colocar las piedras rúnicas en las muescas correspondientes, un violento estruendo sacude la tierra y se rompe el Sello.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "795": {
+   "name": "El Sello de la Tierra",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "889": {
+   "name": "El espíritu del viento",
+   "progress": "Tráele a Quebrantadientes 10 esquirlas de sangre y te bendeciré con gran velocidad. Correrás con la zhebra y hasta el viento tendrá celos de ti.$B$BNo durará mucho pero debería ser lo suficiente para ayudarte a viajar por Los Baldíos.$BEsquirla de sangre (10)",
+   "completion": "Bien. Que el espíritu de Agamaggan te guíe, $R. Vuelve aquí si deseas dominar aún más magia de Agamaggan.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "926": {
+   "name": "La piedra de energía con imperfecciones",
+   "completion": "Estas piedras están imbuidas de energía mágica pero dañada a propósito. Son muy inestables y una vez las movamos de la mesa, se autoconsumirán rápidamente.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "960": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "961": {
+   "name": "Onus lo está meditando",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "972": {
+   "name": "La sapta de agua",
+   "completion": "Lleva la sapta del agua y encuentra la poza de agua corrupta del Bosque de Argénteos, $N. Tengo mucha fe en tus facultades.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "996": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "998": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1185": {
+   "name": "Debajo de la quitina había...",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1191": {
+   "name": "La distracción de Zamek",
+   "completion": "¡Vamos!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1192": {
+   "name": "Mena de indurio",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1193": {
+   "name": "Una trampa rota",
+   "progress": "Tienes ante ti una gran trampa rota. Parece que los ogros han intentado reparar la trampa, pero sin éxito. Al lado de la trampa hay una nota escrita a toda prisa. Lo curioso es que describe exactamente lo que se necesita para reparar la trampa: 1 trasto de torio y un poco de aceite de Escarcha. Si se reparara la trampa, cualquier ogro que pasara por aquí podría caer en ella... uno menos.$B$BEvidentemente, el hecho de que sean pocos los ogros que saben leer, podría parecer un hecho fortuito.$B$BPodría parecerlo...$BTrasto de torio (1)$BAceite de Escarcha (1)",
+   "completion": "El trasto de torio se desliza a su sitio sin esfuerzo, creando un conducto para verter el aceite de Escarcha. Cuando se ha vertido la última gota de aceite, la trampa se coloca en posición.$B$B¡Pobre del ogro despistado que pase por aquí!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1267": {
+   "name": "El diplomático desaparecido",
+   "objectivesText": [
+    "Habla con Jaina Valiente en el Pantano Revolcafango."
+   ],
+   "completion": "Primero, quiero darte las gracias por todo lo que has hecho, $N. Has sido una increíble bendición para todos los míos y para todo el pueblo de Ventormenta. Siento no haber podido conocerte en mejores circunstancias.$B$BEspero que comprendas que no puedo darte las gracias abiertamente, pero te aseguro, que lo aprecio mucho.$B$BCuando vengas a Theramore en el futuro, búscame e intentaré compensarte.$B$BGracias de nuevo, $N.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1271": {
+   "name": "¡Una fiesta en tu honor!",
+   "completion": "Mi sobrino me dijo que le habías ayudado en su investigación en Revolcafango y que sacaste a su socio de un buen apuro. ¡Pues los Stern estamos muy unidos y atendemos a nuestros amigos!$B$BAsí que lávate las manos, $N, ¡porque estamos a punto de montar una fiesta en tu honor!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1462": {
+   "name": "Sapta de tierra",
+   "objectivesText": [
+    "Pide otra sapta de tierra a la vidente Pluma de Cuervo."
+   ],
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1463": {
+   "name": "Sapta de tierra",
+   "objectivesText": [
+    "Pide a Canaga Clamatierras otra sapta de tierra."
+   ],
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1464": {
+   "name": "La sapta de fuego",
+   "objectivesText": [
+    "Habla con Telf Joolam para conseguir otra sapta de fuego."
+   ],
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1514": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1559": {
+   "name": "Receta de bomba cegadora",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1641": {
+   "name": "Escrito sobre divinidad",
+   "completion": "Aquí, en Ventormenta, yo me encargo de poner en el camino de la virtud a los paladines que se consagran a la Luz y defienden Azeroth de la Plaga y otras amenazas.$B$BY ha llegado el momento de que tú des tus primeros pasos hacia la virtud verdadera. Si aceptas, te daré un escrito sobre divinidad. Estudiándolo, aprenderás algo sobre la Luz y sobre lo que se espera de ti. Si lo entiendes y tienes capacidad para ello, conseguirás mayores habilidades.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1645": {
+   "name": "Escrito sobre divinidad",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1682": {
+   "name": "Armas de hierro gris",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1693": {
+   "name": "Armas de Elunita",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1706": {
+   "name": "La armadura de Grimand",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1709": {
+   "name": "La creación de Klockmort",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1711": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1714": {
+   "name": "Esencia del exilio",
+   "progress": "La caldera burbujea. Los vapores se elevan como una señal...$BTalismán del trueno (8)$BTalismán ardiente (8)$BTalismán blasonado (8)",
+   "completion": "Los talismanes se hunden lentamente en la caldera...$B$BUna gran burbuja se eleva hasta la superficie del líquido y estalla...$B$B...Y aparece un grumo de roca de magma.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1782": {
+   "name": "La armadura de Furen",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1789": {
+   "name": "El Símbolo de la Vida",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1790": {
+   "name": "El Símbolo de la Vida",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1792": {
+   "name": "Arma torbellino",
+   "completion": "Tengo el corazón de torbellino y ya puedo colocarlo en el recipiente que elijas.$B$BElige tu arma, $N, y no olvides que su poder será el poder del Ciclonio.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1793": {
+   "name": "Escrito sobre valor",
+   "completion": "Se ha demostrado que la Luz camina a tu lado, $N, pero el peligro nos acecha cada día y es importante saber qué fuerza se esconde en el interior de cada uno. Tu temple se pondrá a prueba cuando demonios, dragones, o cualquier otro ser malvado entre en tus tierras. ¿Serás lo suficientemente fuerte?$B$BEl coraje, sin tener en cuenta en qué situación, es tan necesario para los paladines como la Luz, tu armadura y tu arma. Proteger a los débiles y no perder la fe, son dos lecciones más que tendrás que aprender cuando estudies en la Catedral de la Luz.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1794": {
+   "name": "Escrito sobre valor",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1822": {
+   "name": "Arma reliquia",
+   "completion": "Conservaré tres de las armas que me has devuelto, como recuerdos de mi sufrimiento y de mi pérdida. Pero por favor, $N, elige tu favorita entre las reliquias y quédatela.$B$BQue te sea de más ayuda que a sus antiguos y malditos propietarios.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1843": {
+   "name": "Guanteletes brutales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1845": {
+   "name": "Yelmo brutal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1847": {
+   "name": "Musleras brutales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1848": {
+   "name": "Camisote brutal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1878": {
+   "name": "Cazador de faltriqueras de agua",
+   "progress": "¿Ya has vuelto, $N? Si tienes cinco faltriqueras más de agua te puedo dar ya mismo tu recompensa.$BFaltriquera de agua de Vagayermos (5)",
+   "completion": "Excelente, ¡cuantas más faltriqueras de agua consigamos, más nos alejaremos del desastre! Consigue tantas como puedas y te daré una recompensa por cada 5 faltriqueras de agua que me traigas.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1941": {
+   "name": "Toga Tejemaná",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1942": {
+   "name": "Prendas de nudo astral",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1946": {
+   "name": "Prendas de encaje Abisal",
+   "completion": "Aquí tienes tu encaje Abisal, $N. Es cómodo y duradero y alberga la magia del cabello de la hermana sonriente.$B$BDisfrútalo y si lo encuentras adecuado menciónaselo a Deino, la maga. Me gustaría estar de su lado...",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1958": {
+   "name": "Poder celestial",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "1962": {
+   "name": "Toga de fuego de hechizo",
+   "completion": "Aquí tienes tu toga, $N. Utilízala bien.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2358": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "2361": {
+   "name": "Restaurar el collar",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2399": {
+   "name": "Flora en brote",
+   "completion": "Las hojas que Denalan plantó en su jardín han retoñado y crecido. Esperan con impaciencia a que alguien las coja...",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2523": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2741": {
+   "name": "El Superhuevomático",
+   "progress": "El Superhuevomático es uno de los últimos inventos de Curgle Saltamanivela. Se trata de una máquina impresionante.$B$BEl Superhuevomático chisporrotea cuando te acercas al panel de control.$BHuevo de hipogrifo (1)",
+   "completion": "Colocas el huevo de hipogrifo en la máquina. Se oyen una serie de pitidos y de ruidos mecánicos extraños.$B$BParece que el Superhuevomático ha pesado, medido y empaquetado el huevo. ¡Eso sí que es un servicio rápido!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2747": {
+   "name": "Un huevo muy especial",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2748": {
+   "name": "Un huevo de primera",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2749": {
+   "name": "Un huevo normal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2750": {
+   "name": "Un huevo pasado",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2878": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2881": {
+   "name": "Los collares de trols",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2952": {
+   "name": "¡El Destellamatic 5200!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "2953": {
+   "name": "El Destellamatic en acción",
+   "progress": "El Destellamatic 5200 parece estar esperando un objeto con mugre incrustada que limpiar y 3 monedas de plata para activarse.$BObjeto con mugre incrustada (1)$BDinero necesario: 3 (1)",
+   "completion": "El Destellamatic 5200 se pone en marcha con sacudidas. En su interior, el agente limpiador gnómico está pulverizando la indefensa mugre incrustada en el objeto que hay dentro de la máquina.$B$BEl Destellamatic 5200 se para con un \"¡ding!\" familiar y el receptáculo de objetos se abre para revelar una cajita muy bien envuelta.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3363": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3421": {
+   "name": "El viaje de vuelta",
+   "completion": "Te haré volver al campamento de Sanath ahora.$B$BNo hagas caso de su mala educación, es así con todos a excepción del maestro. Quizás algún día le den una lección.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3483": {
+   "name": "Una señal para el envío",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3503": {
+   "name": "Encuentro con el maestro",
+   "completion": "Hubo un tiempo en que podía pedirles lo que fuera a los que buscaban a mi maestro. Pero ahora, solo tienes que pedirlo y te haré llegar hasta él.$B$BMe molesta pero no cuestiono sus órdenes. Solo puedo disfrutar de hacer bromas sobre tu ridículo atuendo o esa estúpida mirada que luces. Hasta eso me aburre...$B$B¡Hasta esta divagación me aburre! Bueno, ¿quieres ver a mi maestro o no?",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3567": {
+   "name": "A la cima",
+   "completion": "¿Quieres ver la vista desde uno de Los Dos Colosos? Porque puedo mandarte allí arriba, $R.$B$BPero tendrás que pensar tú en cómo harás para bajar. Yo te ofrezco solo el viaje de ida.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3570": {
+   "name": "La filtración de la corrupción",
+   "completion": "Nunca hubiera imaginado que el elixir hiciera efecto tan rápido. Gracias, $N. Ahora me pondré manos a la obra con las demás muestras. Seguro que muy pronto les resultan de utilidad a Lady Sylvanas y a los Renegados.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3644": {
+   "name": "Renovación de la tarjeta de miembro",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3645": {
+   "name": "Renovación de la tarjeta de miembro",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3647": {
+   "name": "Renovación de la tarjeta de miembro",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3721": {
+   "name": "Tu propio OOX",
+   "completion": "¡Has recuperado tres de mis robots mensajeros OOX! Has hecho mucho más de lo que tenías que hacer, así que te daré algo especial por toda tu ayuda. Es una versión miniatura del robot que tan bien conoces, ¡el OOX!$B$BNormalmente, no dejaría que nadie tuviese un dispositivo tan potencialmente letal, pero tú has sido de gran ayuda. Además, el mecanismo de combate y las funciones de búsqueda de este robot están desactivados.$B$BPor todo lo demás, ¡es un OOX auténtico!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3792": {
+   "name": "Mañagrana a Bastión Plumaluna",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3803": {
+   "name": "Mañagrana para Darnassus",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "3804": {
+   "name": "Mañagrana para Cima del Trueno",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4041": {
+   "name": "El Elixir de Videre",
+   "progress": "Tráeme una raíz del mal y te haré ese Elixir Videre.$B$BSé mucho sobre hierbas y alquimia... ¡Podría contarte una de historias! Por ejemplo, un día transformé el queso que iba a desayunar en oro... ¡Eh! ¿Adónde vas?$BRaíz del mal (1)",
+   "completion": "Así que se la has jugado al viejo Miblon, ¿eh?",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4083": {
+   "name": "El cáliz espectral",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4103": {
+   "name": "Bálsamo por caza",
+   "progress": "Una antorcha Cenarion te permite ver un fragmento de alma corrupto en esas bestias corruptas que deben ser sacrificadas por un bien mayor. Yo pulverizo los fragmentos y los convierto en un componente con el que se crea el bálsamo de planta Cenarion. Y es lo que utilizaremos para sanar a las plantas corruptas.$B$BA cambio de esos fragmentos, te daré algunos bálsamos de planta Cenarion que ya tengo preparados.$BFragmento de alma corrupto (6)",
+   "completion": "Muy bien. Aquí están tus bálsamos de planta Cenarion. ¡Explora Frondavil y busca plantas corruptas, $N! Estén donde estén, utiliza el bálsamo que te he dado para purificarlas.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4104": {
+   "name": "Bálsamo por minería",
+   "progress": "Si llevas una antorcha Cenarion mientras trabajas en los yacimientos de Frondavil, podrás ver el vitriolo contaminado que corrompe una veta de metal. Yo sé cómo purificar ese vitriolo y cómo convertirlo en un componente del bálsamo de planta Cenarion. Un bálsamo que podrás utilizar para salvar las plantas que encuentres en el bosque.$B$BSi me traes algo de vitriolo contaminado, te daré un bálsamo de planta Cenarion que tengo preparado.$BVitriolo corrupto (4)",
+   "completion": "Muy bien. Aquí tienes algunos bálsamos de planta Cenarion. Si encuentras más vitriolo cuando extraigas minerales en Frondavil, ¡acuérdate de reservármelo! Cuanto más encuentres, más bálsamo podré preparar.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4105": {
+   "name": "Bálsamo por recolección",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4106": {
+   "name": "Bálsamo por desuello",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4107": {
+   "name": "Bálsamo por desencantamiento",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4108": {
+   "name": "Bálsamo por caza",
+   "progress": "Una antorcha Cenarion te permite ver un fragmento de alma corrupto en esas bestias corruptas que deben ser sacrificadas por un bien mayor. Yo pulverizo los fragmentos y los convierto en un componente con el que se crea el bálsamo de planta Cenarion. Y es lo que utilizaremos para sanar a las plantas corruptas.$B$BA cambio de esos fragmentos, te daré algunos bálsamos de planta Cenarion que ya tengo preparados.$BFragmento de alma corrupto (6)",
+   "completion": "Muy bien. Aquí están tus bálsamos de planta Cenarion. ¡Explora Frondavil y busca plantas corruptas, $N! Estén donde estén, utiliza el bálsamo que te he dado para purificarlas.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4109": {
+   "name": "Bálsamo por minería",
+   "progress": "Si llevas una antorcha Cenarion mientras trabajas en los yacimientos de Frondavil, podrás ver el vitriolo contaminado que corrompe una veta de metal. Yo sé cómo purificar ese vitriolo y cómo convertirlo en un componente del bálsamo de planta Cenarion. Un bálsamo que podrás utilizar para salvar las plantas que encuentres en el bosque.$B$BSi me traes algo de vitriolo contaminado, te daré un bálsamo de planta Cenarion que tengo preparado.$BVitriolo corrupto (4)",
+   "completion": "Muy bien. Aquí tienes algunos bálsamos de planta Cenarion. Si encuentras más vitriolo cuando extraigas minerales en Frondavil, ¡acuérdate de reservármelo! Cuanto más encuentres, más bálsamo podré preparar.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4110": {
+   "name": "Bálsamo por recolección",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4111": {
+   "name": "Bálsamo por desuello",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4112": {
+   "name": "Bálsamo por desencantamiento",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4113": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4114": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4115": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4116": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4117": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4118": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4119": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4144": {
+   "name": "Brotes Sangrepétalo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4148": {
+   "name": "Liquidador de pétalos de sangre",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4221": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4222": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4295": {
+   "progress": "¡Oh, cerveza! ¡¡Mataría por algo de cerveza Hierro Negro!! ¡Rápido, que me estoy poniendo sobrio! Lo sé porque la sobriedad me nubla la vista... ¡y eso hace que te parezcas al $R que maté la semana pasada!$BJarra de cerveza Hierro Negro (2)",
+   "completion": "¿Qué es esto? ¡Ah! ¡Es el aroma de la cerveza Hierro Negro! La bebida me nubla la vista pero puedo decirte algo, señor, ¡tú sí que eres un amigo!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4343": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4381": {
+   "name": "El cristal de restauración",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4382": {
+   "name": "La fuerza de cristal",
+   "progress": "La tabla de la Torre te permite combinar cristales de poder verdes y azules.$B$BDe acuerdo con el manual de J.D. puedes utilizar esta combinación para aumentar tu espíritu.$BCristal de poder verde (10)$BCristal de poder azul (10)",
+   "completion": "Colocas los cristales según la tabla y alineas con cuidado los colores. Cuando colocas el último un estallido de luz funde todos los cristales.$B$BLa combinación resultante es tuya.|n",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4383": {
+   "name": "Resguardo de cristal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4384": {
+   "name": "Reducción de cristal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4385": {
+   "name": "Carga de cristal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4386": {
+   "name": "Aguja de cristal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4401": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4403": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4443": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4444": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4445": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4446": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4447": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4448": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4461": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4462": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4463": {
+   "name": "Tratado sobre Reflexión",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4464": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4465": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4466": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4467": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4481": {
+   "name": "Tratado sobre Constitución",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4482": {
+   "name": "Tratado sobre Tenacidad",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4483": {
+   "name": "Tratado sobre Resistencia",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4484": {
+   "name": "Tratado sobre Voracidad",
+   "progress": "No me hagas perder el tiempo, $R. Dame lo que necesito. 30 piezas de oro y los componentes.$BDiamante negro (1)$BTratado sobre voracidad (1)$BTubérculo de blancoria (4)$BFuerza de cristal (4)$BDinero necesario: 30 (1)",
+   "completion": "La cabeza me va a estallar... Las energías de la inmensidad que compone nuestro universo... ¡ARGH!$B$B<Mathredis parece sufrir.>$B$B¡Toma lo que desees y márchate!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4561": {
+   "name": "Pruebas de impureza: Cráter de Un'Goro",
+   "progress": "Coges una muestra de babosa del Cráter de Un'Goro y colocas un poco en los diversos tubos y vasos de precipitados que se encuentran sobre la mesa. A medida que todo empieza a hervir, la babosa cambia de color. Cuando el proceso comienza a detenerse y los líquidos dejan de bullir, ves una placa de Petri que contiene tus muestras de babosa de Un'Goro purificadas y algunos restos.$BMuestra de babosa de Un'Goro (1)",
+   "completion": "Coges la placa de Petri, que contiene la muestra de babosa. El único modo de saber si la muestra es lo suficientemente pura es examinando su contenido. Con suerte, podrás encontrar una muestra que le sirva al químico Fuely.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4603": {
+   "progress": "El Destellamatic 5200 parece estar esperando un objeto con mugre incrustada que limpiar y 3 monedas de plata para activarse.$BObjeto con mugre incrustada (1)$BDinero necesario: 3 (1)",
+   "completion": "El Destellamatic 5200 se pone en marcha con sacudidas. En su interior, el agente limpiador gnómico está pulverizando la indefensa mugre del interior de la máquina.$B$BEl Destellamatic 5200 se para con un \"¡ping!\" familiar y el receptáculo de objetos se abre para revelar una cajita muy bien envuelta.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4604": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4605": {
+   "name": "¡El Destellamatic 5200!",
+   "completion": "El Destellamatic 5200 se para tan bruscamente como había arrancado. Se oye un simple \"ping\" y se abre la boca de la máquina. Dentro del Destellamatic 5200 hay una cajita con un lazo. Parece que la máquina envuelve los objetos después de limpiarlos. Incluso si la máquina no ha funcionado, al menos ahora el objeto está envuelto en una linda cajita.$B$BBueno, solo hay una forma de saber si el objeto está bien limpio...",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4606": {
+   "name": "¡El Destellamatic 5200!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4661": {
+   "name": "Pruebas de Corrupción: Frondavil",
+   "progress": "Coges una muestra de babosa de Frondavil y colocas un poco en los diversos tubos y vasos de precipitados que se encuentran sobre la mesa. A medida que todo empieza a hervir, la babosa cambia de color. Cuando el proceso comienza a detenerse y los líquidos dejan de bullir, ves una placa de Petri que contiene tus muestras de babosa de Frondavil modificadas y algunos restos.$BMuestra de babosa de Frondavil (1)",
+   "completion": "Tomas la placa de Petri, que contiene la muestra de babosa. El único modo de saber si la muestra es lo suficientemente pura es examinando su contenido. Con suerte, podrás encontrar una muestra que le sirva al químico Fuely.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4785": {
+   "name": "Hilo de oro refinado",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4801": {
+   "name": "E'ko de sable de hielo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4802": {
+   "name": "E'ko Nevada",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4803": {
+   "name": "E'ko Dentoesquirla",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4804": {
+   "name": "E'ko Orvallo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4805": {
+   "name": "E'ko de los Cardo Nevado",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4806": {
+   "name": "E'ko de los Machacahielo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "4807": {
+   "name": "E'ko de lechúcico salvaje",
+   "progress": "En Cuna del Invierno, combatirás con unas criaturas que parecen tener una habilidad mágica innata. Los lechúcicos salvajes pueden utilizar magia muy poderosa. Si quieres aumentar tu intelecto tráeme el E'ko que encontrarás en las lechubestias.$B$BRecuerda, debes tener el Alijo de Mau'ari en tu inventario si quieres obtener E'ko.|n$BE'ko de lechúcico salvaje (3)",
+   "completion": "Mau'ari puede crear el Juju para $N... Utiliza el Alijo de Mau'ari para lanzarlo sobre ti o sobre tus aliados.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5042": {
+   "name": "La fuerza de Agamaggan",
+   "progress": "Necesitaré 4 esquirlas de sangre si quieres tener la fuerza de Agamaggan, no-muerto.$B$BSi se te concediera esta bendición, tus enemigos se encogerán ante tu fuerza. <Gruñe>$B$B¡Los más gloriosos guerreros Crines de Acero están imbuidos de tal poder!$BEsquirla de sangre (4)",
+   "completion": "¡Ojalá Quebrantadientes estuviera libre para ver cómo diezmas a los que lo traicionaron! <Gruñe>$B$BTe agradezco que destruyeras a más Erizapúas al reunir estos fragmentos. Te lo ruego, sigue haciéndolo, y yo volveré a ayudarte. <Gruñe>",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5043": {
+   "name": "La agilidad de Agamaggan",
+   "progress": "Se dice que la precisión de los mejores exploradores de mis tribus no tiene parangón y ningún granuja <gruñe> estaría a la altura de su rapidez en el combate.$B$BTráeme 4 esquirlas de sangre y haré que seas aún más ágil que cualquier jabaespín.$BEsquirla de sangre (4)",
+   "completion": "Que no falle tu disparo y la marca de tu arma sea verdadera, $R.$B$BEl espíritu de Agamaggan está contigo. Vuelve aquí si quieres. Quebrantadientes volverá a bendecirte si el gran dios jabalí me considera digno.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5044": {
+   "name": "La sabiduría de Agamaggan",
+   "progress": "El chamán y los geománticos de las tribus jabaespín <gruñe> recurren a la fuerza de Agamaggan para que les ayude en la batalla y en sus rituales, $R.$B$BSi quieres el poder adicional de la bendición de Agamaggan con tus hechizos, tráeme 4 esquirlas de sangre y Quebrantadientes te ayudará.$BEsquirla de sangre (4)",
+   "completion": "Tus enemigos deberían temerte aún más, $R.$B$BCuéntale a Quebrantadientes los relatos de tu astucia en la batalla la próxima vez que nos veamos, ya sea en esta vida o en la otra.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5045": {
+   "name": "Fortaleza de espíritu",
+   "progress": "Todos los tipos de guerrero <gruñe> necesitan fortaleza de espíritu. Te empuja a mayores proezas cuando se ha perdido toda esperanza. Es algo a lo que están acostumbrados los <gruñe> Crines de Acero. Somos una tribu espiritual, estamos más orgullosos de nuestra conexión con Agamaggan que de nuestras proezas <gruñe> en la batalla.$B$BTráeme 4 esquirlas de sangre y bendeciré tu espíritu para el combate. <Gruñe>$BEsquirla de sangre (4)",
+   "completion": "Nuestros más gloriosos guerreros y <gruñe> chamanes envidiarían tu determinación, $R.$B$B¡Derrota a más Erizapúas sabiendo que no pueden detenerte!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5046": {
+   "name": "Ocultafilo",
+   "progress": "Todos los que <gruñe> entran en combate necesitan protección. Sus huesos han de ser resistentes. Su piel, curtida <Gruñe> Mi tribu sabe esto muy bien y para reforzar la protección natural de nuestras púas y piel, <gruñe> con frecuencia recurrimos a Agamaggan para que nos proteja de los daños antes de entrar en combate.$B$BTráeme 4 esquirlas de sangre <gruñe> y te otorgaré la misma protección.$BEsquirla de sangre (4)",
+   "completion": "Ve a la guerra, $R.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5058": {
+   "name": "El diario de la señorita Dalson",
+   "completion": "Un diario con páginas que comienzan a amarillear descansa abierto por la última entrada:$B$B\"No sé lo que va a ocurrir ahora que Harold se ha transformado. Gasté todas mis fuerzas en arrastrarlo hasta el único lugar que pude encontrar y en el que pudiera quedar encerrado. Escondí en mí la llave y ruego porque funcione...$B$BEspero poder salir de aquí, pero necesito dinero para hacerlo. Creo que todas nuestras cosas están en el armario... y ahora que lo pienso, ¿no tiene Harold la llave con él?$B$BDescansaré, estoy terriblemente cansada.\"",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5059": {
+   "name": "Encierro",
+   "progress": "La puerta de la letrina ha comenzado a astillarse en los bordes del marco, como si hubieran intentado forzarla varias veces y con insistencia. En este momento está cerrada desde fuera.$B$B¡Cuando mueves la puerta oyes un gemido gutural en el interior! Sea lo que sea, no parece muy amistoso.$BLlave de la letrina de Dalson (1)",
+   "completion": "Con la llave que encontraste en el esqueleto de la que fue la señora Dalson abres la puerta de la letrina. Un necrófago sanguinario salta fuera de la letrina, debe de haber estado ahí atrapado desde hace mucho tiempo.$B$BEl desgarrador grito del necrófago al advertir tu presencia deja claro que el antiguo granjero Dalson ya no puede ser salvado.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5060": {
+   "progress": "Tienes ante ti un armario extremadamente fuerte y robusto, cerrado con un candado. La parte delantera del armario tiene marcas y arañazos muy profundos. Podría pensarse que son el resultado de numerosos y violentos intentos fallidos por desvelar los secretos que encierra el armario.$B$BSi quieres abrirlo tendrás que encontrar la llave.$BLlave del armario de Dalson (1)",
+   "completion": "La llave que has cogido de los restos del necrófago que fue el granjero Dalson encaja a la perfección en el candado. Las puertas del armario se abren y muestran varios objetos que siguen intactos y que parecen bastante valiosos.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5122": {
+   "name": "El medallón de Fe",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5125": {
+   "name": "La estimación de Aurius",
+   "completion": "$N, me estoy muriendo... pero mi alma está salvada. Por eso, te debo más de lo que jamás podré expresar. Por favor, acepta esto, ¡y sigue luchando... valiente $C!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5150": {
+   "name": "¡Dadanga tiene hambre!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5218": {
+   "name": "La caldera del Campo de Piedramácula",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5221": {
+   "name": "La caldera del Llanto de Dalson",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5224": {
+   "name": "La caldera de El Tormento",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5227": {
+   "name": "La caldera de la Gangrena de Gahrron",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5237": {
+   "name": "¡Misión cumplida!",
+   "completion": "¡$N, tu éxito cambiando la estructura de las calderas es una enorme victoria para nosotros!$B$BQue todos los que están en mi presencia lo oigan: por los servicios prestados al Reino de Ventormenta y a la Alianza muy por encima de lo que le obligaba el sentido del deber y, añado, por haber superado todos los pronósticos y un peligro inenarrable, concedo esto a $N, y le hago llegar nuestra eterna gratitud como un auténtico héroe de la Alianza. ¡Viva!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5238": {
+   "completion": "¡$N, tu éxito cambiando la estructura de las calderas es una enorme victoria para nosotros!$B$BQue todos los que están en mi presencia lo oigan: por los servicios prestados a los Renegados y a toda la Horda muy por encima de lo que era de esperar y, añado, por haber superado todos los pronósticos y un peligro inenarrable, concedo esto a $N, y le hago llegar nuestra eterna gratitud como un auténtico héroe de la Horda. ¡Lancemos nuestros vítores!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5401": {
+   "completion": "Todos los que combaten el mal en nombre de El Alba Argenta deben vestir nuestra Comisión. Al hacerlo obtendrás el derecho de reclamar recompensas a nuestros intendentes.$B$BMientras estés bajo nuestra comisión podrás adquirir piedras de la Plaga de sus miembros caídos ya que esas piedras son insignias que a veces llevan consigo. Hazte con esas insignias y tráemelas. Por cada juego que traigas recibirás nuestras señales de heroísmo: las muestras de valor de El Alba Argenta.$B$BSigue tu destino, $C, ¡únete hoy mismo a la lucha!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5402": {
+   "name": "Piedras de la Plaga del esbirro",
+   "progress": "Una piedra de la Plaga del esbirro es la insignia de las filas de la Plaga. A veces pueden encontrarse en los miembros más débiles de las tropas destacadas en las Tierras de la Peste, aunque la palabra \"débil\" es muy relativa. La Plaga, da igual de quién se trate, nunca debe ser subestimada.$B$BEn este momento El Alba Argenta ofrece una muestra de valor a cambio de veinte de esas insignias... un intercambio que me encantaría hacer, ¡siempre y cuando tengas suficientes piedras de la Plaga!$BPiedra de la Plaga del esbirro (20)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BLas muestras tienen dos propósitos. En primer lugar, pueden utilizarse para aumentar tu reputación con El Alba Argenta, de ese modo tendrás a tu disposición oportunidades y recompensas reservadas a nuestros aliados honorables y venerados. En segundo lugar, puedes entregarlas a nuestros intendentes, junto con algunas monedas, como pago por algunos de los objetos más valiosos de El Alba.$B$BDecidas lo que decidas, te estás ganando tu comisión. ¡Bien hecho!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5403": {
+   "name": "Piedras de la Plaga del invasor",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5404": {
+   "name": "Piedras de la Plaga del corruptor",
+   "progress": "Una piedra de la Plaga del corruptor es la insignia de los Señores Supremos de la Plaga. Todo ser poderoso y con autoridad sobre la Plaga posee una de esas piedras. Acabar con una criatura tan malévola sería un gran paso adelante para la causa de El Alba Argenta y para todas las causas justas.$B$BEn nombre de El Alba Argenta te daré una muestra de valor a cambio de una sola de esas insignias. Ten cuidado al obtenerlas, $N... no hay que andar jugando con criaturas tan poderosas.$BPiedra de la Plaga del corruptor (1)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BAdquirir una muestra de valor de esta forma indica que eres un auténtico héroe de la causa del bien. Valoramos todo esfuerzo hecho contra la Plaga, ¡pero acabar con uno de sus líderes es un auténtico avance hacia su derrota!$B$B¡Por El Alba, hermano!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5405": {
+   "name": "Comisión de El Alba Argenta",
+   "completion": "Todos los que combaten el mal en nombre de El Alba Argenta deben vestir nuestra Comisión. Al hacerlo obtendrás el derecho de reclamar recompensas a nuestros intendentes.$B$BMientras estés bajo nuestra comisión podrás adquirir piedras de la Plaga de sus miembros caídos ya que esas piedras son insignias que a veces llevan consigo. Hazte con esas insignias y tráemelas. Por cada juego que traigas recibirás nuestras señales de heroísmo: las muestras de valor de El Alba Argenta.$B$BSigue tu destino, $C, ¡únete hoy mismo a la lucha!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5406": {
+   "name": "Piedras de la Plaga del corruptor",
+   "progress": "Una piedra de la Plaga del corruptor es la insignia de los Señores Supremos de la Plaga. Todo ser poderoso y con autoridad sobre la Plaga posee una de esas piedras. Acabar con una criatura tan malévola sería un gran paso adelante para la causa de El Alba Argenta y para todas las causas justas.$B$BEn nombre de El Alba Argenta te daré una muestra de valor a cambio de una sola de esas insignias. Ten cuidado al obtenerlas, $N... no hay que andar jugando con criaturas tan poderosas.$BPiedra de la Plaga del corruptor (1)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BAdquirir una muestra de valor de esta forma indica que eres un auténtico héroe de la causa del bien. Valoramos todo esfuerzo hecho contra la Plaga, ¡pero acabar con uno de sus líderes es un auténtico avance hacia su derrota!$B$B¡Por El Alba, hermano!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5407": {
+   "name": "Piedras de la Plaga del invasor",
+   "progress": "Una piedra de la Plaga del invasor es la insignia de las tropas de élite de la Plaga. A veces pueden encontrarse entre los más fuertes de las tropas destacadas en las Tierras de la Peste. Derrotar una criatura así es, sin duda, todo un reto, pero uno del que se disfruta cuando se está comprometido con la aniquilación del mal.$B$BEn este momento, El Alba Argenta ofrece una muestra de valor a cambio de diez de esas insignias. Tráemelas y me aseguraré de que recibas tu recompensa.$BPiedra de la Plaga del invasor (10)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BCada muestra de valor entregada a alguien digno de ella es un símbolo de la oleada que se está abriendo contra la Plaga. Cada vez son más los héroes que combaten a la Plaga en nuestras tierras, lo que asegura que El Alba Argenta ocupará un puesto destacado cuando llegue el momento de hacer frente al mal último de la Plaga. ¡Espero que el valor que has demostrado y que te permitió conseguir una de estas muestras también esté presente ese día!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5408": {
+   "name": "Piedras de la Plaga del esbirro",
+   "progress": "Una piedra de la Plaga del esbirro es la insignia de las filas de la Plaga. A veces pueden encontrarse en los miembros más débiles de las tropas destacadas en las Tierras de la Peste, aunque la palabra \"débil\" es muy relativa. La Plaga, da igual de quién se trate, nunca debe ser subestimada.$B$BEn este momento El Alba Argenta ofrece una muestra de valor a cambio de veinte de esas insignias... un intercambio que me encantaría hacer, ¡siempre y cuando tengas suficientes piedras de la Plaga!$BPiedra de la Plaga del esbirro (20)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BLas muestras tienen dos propósitos. En primer lugar, pueden utilizarse para aumentar tu reputación con El Alba Argenta, de ese modo tendrás a tu disposición oportunidades y recompensas reservadas a nuestros aliados honorables y venerados. En segundo lugar, puedes entregarlas a nuestros intendentes, junto con algunas monedas, como pago por algunos de los objetos más valiosos de El Alba.$B$BDecidas lo que decidas, te estás ganando tu comisión. ¡Bien hecho!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5421": {
+   "name": "Pescado en un balde",
+   "progress": "Recompensaré a cualquiera que haga mi vida un poco más fácil... ¡Mi vida se rige por la ley del mínimo esfuerzo, colega!$B$BBajo el embarcadero, aquí en la Aldea Cazasombras, tengo muchas trampas para mariscos. Si fueras tan amable... podrías hacer mi trabajo y recoger mis mariscos... Y luego yo te daría algo que quieras, ¿entiendes el sistema, colega? ¡Por cada cinco mariscos que me traigas te daré un delicioso panzasangre!$BMarisco (5)",
+   "completion": "Genial. Nada mejor que un trabajo bien hecho... sobre todo si lo hace otro, ¿eh?",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5503": {
+   "name": "Comisión de El Alba Argenta",
+   "completion": "Todos los que combaten el mal en nombre de El Alba Argenta deben vestir nuestra Comisión. Al hacerlo obtendrás el derecho de reclamar recompensas a nuestros intendentes.$B$BMientras estés bajo nuestra comisión podrás adquirir piedras de la Plaga de sus miembros caídos ya que esas piedras son insignias que a veces llevan consigo. Hazte con esas insignias y tráemelas. Por cada juego que traigas recibirás nuestras señales de heroísmo: las muestras de valor de El Alba Argenta.$B$BSigue tu destino, $C, ¡únete hoy mismo a la lucha!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5505": {
+   "name": "La llave de Scholomance",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5508": {
+   "name": "Piedras de la Plaga del corruptor",
+   "progress": "La piedra de la Plaga del corruptor es la insignia de los Señores Supremos de la Plaga. Unos seres poderosos que disfrutan de una posición de autoridad en la Plaga. Siempre llevan una. Matar a esas criaturas tan malévolas ayudaría sin duda a la causa de El Alba Argenta... ¡y a todas las buenas causas del mundo!$B$BDe parte de El Alba Argenta, te daré una muestra de valor a cambio de una sola de estas insignias. Sé prudente cuando quieras hacerte con una, $N, los seres que las poseen son poderosos.$BPiedra de la Plaga del corruptor (1)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BAdquirir una muestra de valor de esta forma indica que eres un auténtico héroe de la causa del bien. Valoramos todo esfuerzo hecho contra la Plaga, ¡pero acabar con uno de sus líderes es un auténtico avance hacia su derrota!$B$B¡Por El Alba, hermano!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5509": {
+   "name": "Piedras de la Plaga del invasor",
+   "progress": "Una piedra de la Plaga del invasor es la insignia de las tropas de élite de la Plaga. A veces pueden encontrarse entre los más fuertes de las tropas destacadas en las Tierras de la Peste. Derrotar una criatura así es, sin duda, todo un reto, pero uno del que se disfruta cuando se está comprometido con la aniquilación del mal.$B$BEn este momento, El Alba Argenta ofrece una muestra de valor a cambio de diez de esas insignias. Tráemelas y me aseguraré de que recibas tu recompensa.$BPiedra de la Plaga del invasor (10)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BCada muestra de valor entregada a alguien digno de ella es un símbolo de la oleada que se está abriendo contra la Plaga. Cada vez son más los héroes que combaten a la Plaga en nuestras tierras, lo que asegura que El Alba Argenta ocupará un puesto destacado cuando llegue el momento de hacer frente al mal último de la Plaga. ¡Espero que el valor que has demostrado y que te permitió conseguir una de estas muestras también esté presente ese día!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5510": {
+   "name": "Piedras de la Plaga del esbirro",
+   "progress": "Una piedra de la Plaga del esbirro es la insignia de las filas de la Plaga. A veces pueden encontrarse en los miembros más débiles de las tropas destacadas en las Tierras de la Peste, aunque la palabra \"débil\" es muy relativa. La Plaga, da igual de quién se trate, nunca debe ser subestimada.$B$BEn este momento El Alba Argenta ofrece una muestra de valor a cambio de veinte de esas insignias... un intercambio que me encantaría hacer, ¡siempre y cuando tengas suficientes piedras de la Plaga!$BPiedra de la Plaga del esbirro (20)",
+   "completion": "Felicidades, $N. ¡Es un placer recompensarte con una muestra de valor de El Alba Argenta!$B$BLas muestras tienen dos propósitos. En primer lugar, pueden utilizarse para aumentar tu reputación con El Alba Argenta, de ese modo tendrás a tu disposición oportunidades y recompensas reservadas a nuestros aliados honorables y venerados. En segundo lugar, puedes entregarlas a nuestros intendentes, junto con algunas monedas, como pago por algunos de los objetos más valiosos de El Alba.$B$BDecidas lo que decidas, te estás ganando tu comisión. ¡Bien hecho!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5511": {
+   "name": "La llave de Scholomance",
+   "completion": "Bien, aquí estás, $N. Y has completado la llave esqueleto. No tengo dudas de que esta llave te permitirá acceder a los confines de Scholomance. Solo hay una forma de asegurarse por completo de que funcione. Yo diría que no pierdas tiempo en probarla.$B$BBuena suerte, poderoso héroe. ¡Que tus victorias continúen otorgándote fama y poder mientras destruyes Scholomance!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5519": {
+   "name": "El disfraz de ogro Gordok",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5525": {
+   "name": "¡Libera a Knot!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5528": {
+   "name": "La cata de los Gordok",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5627": {
+   "name": "Estrellas de Elune",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5634": {
+   "name": "Oración desesperada",
+   "objectivesText": [
+    "[Speak to High Priest Rohan in Ironforge.]"
+   ],
+   "details": "[A priest recently visited our halls seeking you out, young $R. He said that he was on a mission to find you and that you should return to the Hall of Mysteries in Ironforge as soon as possible. When you arrive, seek out High Priest Rohan--he will tell you more.$B$BThe Light be with you, $N.]",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5640": {
+   "objectivesText": [
+    "[Speak to High Priest Rohan in Stormwind.]"
+   ],
+   "details": "[Praise be to Elune, and to your Light, $N.$B$BAbout this time, many of our order learn abilities reflecting their faith in Elune. If knowledge serves me, I believe the same holds true for your order also.$B$BWhen your business in Darnassus is complete, I would seek out one of your High Priests for further training.]",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5641": {
+   "name": "Sin miedo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5652": {
+   "name": "Maleficio de Debilidad",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5658": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5672": {
+   "name": "La Gracia de Elune",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5676": {
+   "name": "La reacción Arcana",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5678": {
+   "objectivesText": [
+    "[Speak to High Priestess Laurena in Stormwind.]"
+   ],
+   "details": "[It is time for you to return to Stormwind, young one. Your superiors there have called you back for more training. And although it disturbs me some, your race and mine are allies and I would not betray that.$B$BI do not mean to be so coy with you--my distrust of arcane magics, be they divine inspired or not, is still strong within me.$B$BYou will know of what I speak after you return to your Cathedral of Light. Speak to High Priestess Laurena when you arrive.]",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5679": {
+   "name": "Peste devoradora",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5680": {
+   "name": "Guardia de las Sombras",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5882": {
+   "name": "Bálsamo por caza",
+   "progress": "Una antorcha Cenarion te permite ver un fragmento de alma corrupto en esas bestias corruptas que deben ser sacrificadas por un bien mayor. Yo pulverizo los fragmentos y los convierto en un componente con el que se crea el bálsamo de planta Cenarion. Y es lo que utilizaremos para sanar a las plantas corruptas.$B$BA cambio de esos fragmentos, te daré algunos bálsamos de planta Cenarion que ya tengo preparados.$BFragmento de alma corrupto (6)",
+   "completion": "Muy bien. Aquí están tus bálsamos de planta Cenarion. ¡Explora Frondavil y busca plantas corruptas, $N! Estén donde estén, utiliza el bálsamo que te he dado para purificarlas.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5883": {
+   "name": "Bálsamo por minería",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5884": {
+   "name": "Bálsamo por recolección",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5885": {
+   "name": "Bálsamo por desuello",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5886": {
+   "name": "Bálsamo por desencantamiento",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5887": {
+   "name": "Bálsamo por caza",
+   "progress": "Una antorcha Cenarion te permite ver un fragmento de alma corrupto en esas bestias corruptas que deben ser sacrificadas por un bien mayor. Yo pulverizo los fragmentos y los convierto en un componente con el que se crea el bálsamo de planta Cenarion. Y es lo que utilizaremos para sanar a las plantas corruptas.$B$BA cambio de esos fragmentos, te daré algunos bálsamos de planta Cenarion que ya tengo preparados.$BFragmento de alma corrupto (6)",
+   "completion": "Muy bien. Aquí están tus bálsamos de planta Cenarion. ¡Explora Frondavil y busca plantas corruptas, $N! Estén donde estén, utiliza el bálsamo que te he dado para purificarlas.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5888": {
+   "name": "Bálsamo por minería",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5889": {
+   "name": "Bálsamo por recolección",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5890": {
+   "name": "Bálsamo por desuello",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "5891": {
+   "name": "Bálsamo por desencantamiento",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6383": {
+   "name": "La Caza de Vallefresno",
+   "completion": "Tres legendarias criaturas componen la Caza de Vallefresno; puedes buscarlas y ponerte a prueba frente a su astucia y fuerza. En ese proceso, espero que aprendas algo sobre ti mismo. Estas criaturas son: el oso Ursangous, el felino sable de la noche Shadumbra y el hipogrifo Garrafilada.$B$BLas criaturas de la Caza de Vallefresno son poderosas y es posible que necesites ayuda para derrotarlas. Si llegas a hacerlo, tráeme la prueba de tu caza.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6545": {
+   "name": "Novedades de corredor Grito de Guerra",
+   "progress": "¿Has vuelto con mis órdenes? Siempre es bueno ver a nuevos reclutas con una naturaleza desbordante y resueltos.$B$BMás vale que aprendas rápido si esperas seguir a la altura aquí. Aumenta la amenaza de los nagas, $N. He estado observando y hemos reforzado las defensas frente a varios ataques sobre esta avanzada desde que llegué.$B$BPero si te apetece arrimar el hombro en esta guerra, habla con alguien de la avanzada.$BInforme Grito de Guerra (1)",
+   "completion": "Bueno, mi información hará que Kadrak lo entienda todo. Debes llevarle esto cuanto antes.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6546": {
+   "name": "Novedades de escolta Grito de Guerra",
+   "progress": "El camino está sembrado de peligros, $N. Tenlo bien presente cuando viajes por estas tierras. La amenaza de la Alianza está bastante cerca.$B$BEl enemigo nos rodea por todas partes. Los sátiros son la formidable fuerza predominante al este de Vallefresno. Asimismo, he descubierto que los nagas se han hecho con una vasta extensión de tierra en Azshara.$B$BEs bueno que seguimos incrementando nuestros efectivos, prepárate para lo que se avecina, $N.$BInforme Grito de Guerra (1)",
+   "completion": "Llévale mi informe a Kadrak. ¡Y apúrate, $N!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6547": {
+   "name": "Novedades de explorador Grito de Guerra",
+   "progress": "Mantén los ojos bien abiertos, $R. Los elfos suelen ocultarse en las sombras...$B$BSiempre debemos estar vigilantes. Hemos trabajado mucho para conseguir esta tierra y los elfos buscan la más mínima oportunidad para arrebatárnosla.$B$BSupongo que tienes mis siguientes órdenes de Kadrak.$BInforme Grito de Guerra (1)",
+   "completion": "Que Kadrak se entere del éxito que hemos tenido en mantener a raya a los elfos de la noche. Nuestro planes van muy bien.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6581": {
+   "name": "Espadas dentadas Grito de Guerra",
+   "progress": "¡Directamente desde Trinquete, las espadas dentadas Grito de Guerra! Sí, las tengo aquí mismo.$B$B¿Pero cómo piensas pagarme? No te las puedes quedar y ya está, ¿sabes? ¡Mi tiempo no es barato!$B$BLo que de verdad necesito es una buena arma para llevar en mis viajes. Una chica tiene que protegerse, ¿sabes? Hay una escopeta que me gusta mucho y que estoy segura que un ingeniero podría hacer sin problema.$B$BAsí que si me traes un trabuco mortal, te entregaré el cargamento de espadas dentadas Grito de Guerra. ¿Trato?$BTrabuco mortal (1)",
+   "completion": "Esto es perfecto, ¡como anillo al dedo! Bien, aquí tienes el envío.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6642": {
+   "name": "El favor de la Hermandad, mena de hierro negro",
+   "progress": "El hierro negro, aunque abundante en las Profundidades de Roca Negra, sigue siendo un valioso bien para la Hermandad. Para el armamento sagrado de Ragnaros se prefiere el hierro negro.$B$BPor cada 10 piezas de mena de hierro negro que tengas para mí, ganarás el favor de la Hermandad.$BMena de hierro negro (10)",
+   "completion": "Tu ofrenda ha sido aceptada. El favor has obtenido. Sigue así y se te permitirá el acceso a los negocios ancestrales.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6643": {
+   "name": "El favor de la Hermandad, núcleos ardientes",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6644": {
+   "name": "El favor de la Hermandad, núcleo de lava",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6645": {
+   "name": "El favor de la Hermandad, cuero del núcleo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6646": {
+   "name": "El favor de la Hermandad, gota de sangre de la montaña",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6701": {
+   "name": "Emblemas de la Hermandad",
+   "progress": "Hace años que luchamos contra la Hermandad. Lo que les falta en habilidad lo compensan con cantidad; ¡no llegamos a matar los suficientes para reducir su población!$B$BHemos descubierto que el mejor método es robar sus emblemas. Cuando algún miembro pierde el suyo, digamos que el propio sistema lo elimina.$B$BRóbales los emblemas y dámelos a mí o a uno de los guardias.$B$BEmpieza por Durnholde, al sur de aquí.$BEmblema de la Hermandad (1)",
+   "completion": "¡Buen trabajo! Sigue así y a lo mejor los demás hasta te respetan un poco.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6741": {
+   "name": "¡Más botines!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6781": {
+   "name": "Más restos de armadura",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6801": {
+   "name": "Lokholar, el Señor del Hielo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6825": {
+   "name": "La llamada del aire: flota de Guse",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6826": {
+   "name": "La llamada del aire: flota de Jeztor",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6827": {
+   "name": "La llamada del aire: flota de Mulverick",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6846": {
+   "name": "¡Al ataque!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6881": {
+   "name": "Ivus, el Señor del Bosque",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6901": {
+   "name": "Lanzar el ataque",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6941": {
+   "name": "La llamada del aire: la flota de Vipore",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6942": {
+   "name": "La llamada del aire: la flota de Slidore",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "6943": {
+   "name": "La llamada del aire: la flota de Ichman",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7002": {
+   "name": "Arneses de pellejo de carnero",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7026": {
+   "name": "Arneses de pellejo de carnero",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7163": {
+   "name": "Ascender y darse a conocer",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7164": {
+   "name": "Honorable con el clan",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7165": {
+   "name": "Ganarse una reverencia",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7166": {
+   "name": "Héroes legendarios",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7167": {
+   "name": "El ojo del orden",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7168": {
+   "name": "Ascender y darse a conocer",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7169": {
+   "name": "Honorable con la guardia",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7170": {
+   "name": "Ganarse una reverencia",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7171": {
+   "name": "Héroes legendarios",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7172": {
+   "name": "El ojo del orden",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7221": {
+   "objectivesText": [
+    "[Speak with Prospector Stonehewer in the Dun Baldar garrison.]"
+   ],
+   "details": "[Ah, $N, reporting for duty are you? Great, the Stormpikes can use everyone we can muster!$B$BSpeak with Prospector Stonehewer in Dun Baldar. She's recruiting for a vital mission into enemy territory. You'll find Stonehewer in the bottom of the Dun Baldar garrison.$B$BAnd keep an eye out as you go through Dun Baldar. There's plenty to do for a hardworking $C who's not afraid to get <his/her> hands dirty.]",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7222": {
+   "objectivesText": [
+    "[Speak with Voggah in Frostwolf Keep.]"
+   ],
+   "details": "[A $C? Good! We are glad to see you in Alterac, $N. Interloping dwarves and their allies invade our valley, and we welcome all in the Horde to join us in righteous slaughter!$B$BSpeak with Voggah Deathgrip. He is looking for agents for an important mission into the Alliance's stronghold in Alterac Valley!$B$BYou will find Voggah in Frostwolf Keep.]",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7341": {
+   "name": "Un trato justo",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7342": {
+   "name": "Las flechas no valen para nada",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7361": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7362": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7363": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7364": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7365": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7366": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7381": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7382": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7385": {
+   "name": "Un galón de sangre",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7386": {
+   "name": "Recogida de cristal",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7401": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7402": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7421": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7422": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7423": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7424": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7425": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7426": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7427": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7428": {
+   "notFound": true,
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7429": {
+   "name": "¡Libera a Knot!",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7493": {
+   "name": "El viaje acaba de empezar",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7497": {
+   "name": "El viaje acaba de empezar",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7541": {
+   "name": "Un servicio para la Horda",
+   "completion": "Nuestros estudiosos tardarán un tiempo en analizar el colgante que nos trajiste. Pero quiero ofrecerte una pequeña recompensa por el trabajo que has hecho para la Horda.$B$BGracias, $N. Tus actos te honran a ti, y también a nosotros.",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7621": {
+   "name": "Un aviso",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7633": {
+   "name": "Una presentación",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7652": {
+   "name": "Una ganga azulada",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7653": {
+   "name": "Cinturón de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7654": {
+   "name": "Botas de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7655": {
+   "name": "Brazales de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7656": {
+   "name": "Peto de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7657": {
+   "name": "Yelmo de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7658": {
+   "name": "Leotardos de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7659": {
+   "name": "Sobrehombros de placas imperiales",
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7660": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7661": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7662": {
+   "fetched": "2026-10-02",
+   "v": 2
+  },
+  "7663": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7664": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7665": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7666": {
+   "name": "El regreso a El Gran Osario",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7668": {
+   "objectivesText": [
+    "[Use the Divination Scryer in the heart of the Great Ossuary's basement in the Scholomance. Doing so will bring forth spirits you must fight. Defeating these spirits will summon forth Death Knight Darkreaver; defeat him.$B$BBring Darkreaver's Head to Sagorne Creststrider in the Valley of Wisdom, Orgrimmar.]"
+   ],
+   "details": "[Death Knight Darkreaver lords over the Great Ossuary in the Scholomance. He threatens to twist the spirit realm to do his own bidding, and he must be stopped! This is where the scryer you helped make comes into play.$B$BUse the divination scryer in the heart of the Great Ossuary's basement to call forth Darkreaver's spirit minions. Defeat the spirits and the death knight himself will appear. $N, bring me his head! Only his demise will reverse the damage dome to the spirit realm!]",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7669": {
+   "name": "El regreso a El Gran Osario",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7670": {
+   "name": "Lord Grisillo Quiebrasombras",
+   "objectivesText": [
+    "Habla con Lord Grisillo Quiebrasombras en el Distrito de la Catedral de Ventormenta."
+   ],
+   "details": "$N, voy a explicarte lo que debes hacer para conseguir una montura.$B$BHabla con Lord Grisillo Quiebrasombras en el Distrito de la Catedral de Ventormenta. Te enseñará a cuidar de tu montura y te dirá qué tareas debes completar para conseguir una.$B$BTe deseo lo mejor. ¡Por la Luz, mi noble <hermano/hermana>!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7671": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7672": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7673": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7674": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7675": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7676": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7677": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7678": {
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7704": {
+   "objectivesText": [
+    "[Take Chambermaid Pillaclencher's Pillow to Evonice Sootsmoker in the Searing Gorge.]"
+   ],
+   "details": "[Well, well, well... Isn't this a surprise. The Chambermaid had a gigantic ornate pillow and now it's yours. Evonice Sootsmoker will definitely want to get her grubby little hands all over this item. Take it to her and see if she'll offer you any goodies for your trouble.]",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7736": {
+   "name": "Fabricar flujo ígneo con sangrerregia",
+   "progress": "Mi tiempo es demasiado valioso para perderlo con charlas, no-muerto. Quiero fabricar más flujo ígneo.$B$BPara eso, necesito que me traigas lo siguiente:$B$B*Escamas de incendosaurio.$B$B*Sangrerregia.$B$B*Carbón.$B$B¡Tráeme tanto como puedas!$B$BY tan rápido como puedas, si es que quieres ganarte el favor de la Hermandad.$BEscama de incendosaurio (2)$BSangrerregia (4)$BCarbón (1)",
+   "completion": "Siempre hay sitio para el flujo ígneo. Tú sigue trayendo hasta que yo te diga.",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7737": {
+   "name": "Conseguir aceptación",
+   "progress": "Has subido los peldaños de la jerarquía de la Hermandad, no-muerto. Te estás ganando nuestro favor, ¡lo que es todo un logro!$B$BSi quieres más trabajo y lograr aún más respeto, escucha.$B$BPodemos refinar el flujo ígneo añadiendo un poco de residuo de hierro negro a la mezcla.$B$BVe a las Profundidades de Roca Negra y tráeme todo el residuo de hierro negro que encuentres.$BResiduo de hierro negro (4)",
+   "completion": "Sigue vertiendo el residuo.",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7791": {
+   "name": "Un donativo de lana",
+   "progress": "Estamos recogiendo donaciones de paño de lana. Una donación de 60 paños de lana te hará ganar el reconocimiento de Ventormenta por tu generosidad. Con nuestros suministros de lana, solo necesitaríamos sesenta piezas por tu parte. Deberíamos poder conseguir más paños en el reino para llegar a un buen número.$B$BSi tienes los 60 paños de lana y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de lana (60)",
+   "completion": "¡Estupendo! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7792": {
+   "name": "Un donativo de lana",
+   "progress": "Estamos recogiendo donaciones de paño de lana. Una donación de 60 paños de lana te hará ganar el reconocimiento de Darnassus por tu generosidad. Necesitaríamos tan solo 60 paños, seguro que podemos conseguir el resto de otros para ayudarnos a conseguir nuestro objetivo.$B$BSi tienes los 60 paños de lana y estás dispuesto a donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de lana (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7793": {
+   "name": "Un donativo de seda",
+   "progress": "Nuestras reservas de seda, como las de los demás tejidos, están en su nivel mínimo. Si tú pudieras donarnos 60 paños de seda y consiguiéramos más de otras gentes, lograríamos cumplir nuestro objetivo.$B$BSi me permites, un regalo tan generoso como la seda aumentaría sin duda tu reputación en la comunidad... Si tienes los 60 paños de seda y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de seda (60)",
+   "completion": "¡Estupendo! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7794": {
+   "name": "Un donativo de tejido mágico",
+   "progress": "Nos estamos quedando sin tejido mágico, nos vendría bien tu ayuda para reabastecer nuestro almacén. Si contamos a toda la comunidad, solo necesitaríamos que nos donaras 60 paños de tejido mágico para alcanzar nuestro objetivo. ¡Y te aseguro que Ventormenta no podrá menos que notar tu generosidad!$B$BSi tienes los 60 paños de tejido mágico y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de tejido mágico (60)",
+   "completion": "¡Estupendo! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7795": {
+   "name": "Un donativo de paño rúnico",
+   "progress": "$N, has contribuido generosamente a nuestra campaña de abastecimiento de telas. Nosotros también estamos trabajando duro, pero aún tenemos escasez de paño rúnico. ¡Y lo necesitamos urgentemente! ¡Espero que puedas ayudarnos, tal y como has hecho otras veces!$B$BSi deseas ayudar, tráeme todo el paño rúnico que puedas reunir. Empezaremos por aceptar una única donación de 60 retales y luego ya iremos viendo.$BPaño rúnico (60)",
+   "completion": "Fantástico. Utilizaremos estos retales ahora mismo. ¡Gracias de nuevo por tu ayuda! Estaríamos perdidos sin ti.$B$BCon todas las donaciones que has hecho, puedo asegurarte que, si en el futuro deseas hacer más, las aceptaré gustosamente. Ven a hablar conmigo y me aseguraré personalmente de que tus buenas obras reciban su reconocimiento.",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7796": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7798": {
+   "name": "Un donativo de seda",
+   "progress": "Nuestras reservas de seda, como las de los demás tejidos, están en su nivel mínimo. Si tú pudieras donarnos 60 paños de seda y consiguiéramos más de otras gentes, lograríamos cumplir nuestro objetivo.$B$BSi me permites, un regalo tan generoso como la seda aumentaría sin duda tu reputación en la comunidad... Si tienes los 60 paños de seda y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de seda (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7799": {
+   "name": "Un donativo de tejido mágico",
+   "progress": "Nos estamos quedando sin tejido mágico, nos vendría bien tu ayuda para reabastecer nuestro almacén. Si contamos a toda la comunidad, solo necesitaríamos que nos donaras 60 paños de tejido mágico para alcanzar nuestro objetivo. ¡Y te aseguro que Darnassus no podrá menos que notar tu generosidad!$B$BSi tienes los 60 paños de tejido mágico y estás dispuesta a donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de tejido mágico (60)",
+   "completion": "¡Estupendo! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7800": {
+   "name": "Un donativo de paño rúnico",
+   "progress": "$N, has contribuido generosamente a nuestra campaña de abastecimiento de telas. Nosotros también estamos trabajando duro, pero aún tenemos escasez de paño rúnico. ¡Y lo necesitamos urgentemente! ¡Espero que puedas ayudarnos, tal y como has hecho otras veces!$B$BSi deseas ayudar, tráeme todo el paño rúnico que puedas reunir. Empezaremos por aceptar una única donación de 60 retales y luego ya iremos viendo.$BPaño rúnico (60)",
+   "completion": "Fantástico. Utilizaremos estos retales ahora mismo. ¡Gracias de nuevo por tu ayuda! Estaríamos perdidos sin ti.$B$BCon todas las donaciones que has hecho, puedo asegurarte que, si en el futuro deseas hacer más, las aceptaré gustosamente. Ven a hablar conmigo y me aseguraré personalmente de que tus buenas obras reciban su reconocimiento.",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7801": {
+   "name": "Un donativo extra de paño rúnico",
+   "progress": "Saludos, una vez más, $N. Seguimos necesitando paño rúnico y aceptamos cualquier donativo, si es que deseas colaborar. Si me traes un nuevo donativo de 20 paños rúnicos, me aseguraré de que Darnassus reconozca tus esfuerzos.$B$BCuando desees entregarme el donativo de paño rúnico, lo aceptaré.$BPaño rúnico (20)",
+   "completion": "$N, sin heroínas como tú trabajando para Darnassus, sufriríamos mucho. ¡Gracias por tus continuos esfuerzos!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7802": {
+   "name": "Un donativo de lana",
+   "progress": "Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de Forjaz por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.$B$BSi tienes las 60 piezas de paño de lana y las quieres donar, puedo cogerlas ahora.$BPaño de lana (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7803": {
+   "name": "Un donativo de seda",
+   "progress": "Nuestras reservas de seda, como las de los demás tejidos, están en su nivel mínimo. Si tú pudieras donarnos 60 paños de seda y consiguiéramos más de otras gentes, lograríamos cumplir nuestro objetivo.$B$BSi me permites, un regalo tan generoso como la seda aumentaría sin duda tu reputación en la comunidad... Si tienes los 60 paños de seda y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de seda (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7804": {
+   "name": "Un donativo de tejido mágico",
+   "progress": "¡Nos estamos quedando sin tejido mágico y tú podrías ayudarnos! Teniendo en cuenta la comunidad en total, necesitaríamos una donación de 60 piezas de tejido mágico. Tanta generosidad no pasaría desapercibida en Forjaz, ¡te lo aseguro!$B$BSi tienes las 60 piezas de tejido mágico y las quieres donar, puedo cogerlas ahora.$BPaño de tejido mágico (60)",
+   "completion": "¡Estupendo! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-03",
+   "v": 2
+  },
+  "7805": {
+   "name": "Un donativo de paño rúnico",
+   "progress": "$N, has contribuido generosamente a nuestra campaña de abastecimiento de telas. Nosotros también estamos trabajando duro, pero aún tenemos escasez de paño rúnico. ¡Y lo necesitamos urgentemente! ¡Espero que puedas ayudarnos, tal y como has hecho otras veces!$B$BSi deseas ayudar, tráeme todo el paño rúnico que puedas reunir. Empezaremos por aceptar una única donación de 60 retales y luego ya iremos viendo.$BPaño rúnico (60)",
+   "completion": "Fantástico. Utilizaremos estos retales ahora mismo. ¡Gracias de nuevo por tu ayuda! Estaríamos perdidos sin ti.$B$BCon todas las donaciones que has hecho, puedo asegurarte que, si en el futuro deseas hacer más, las aceptaré gustosamente. Ven a hablar conmigo y me aseguraré personalmente de que tus buenas obras reciban su reconocimiento.",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7806": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7807": {
+   "name": "Un donativo de lana",
+   "progress": "Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de los Exiliados de Gnomeregan por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.$B$BSi tienes las 60 piezas de paño de lana y las quieres donar, puedo cogerlas ahora.$BPaño de lana (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7808": {
+   "name": "Un donativo de seda",
+   "progress": "Nuestras reservas de seda, como las de los demás tejidos, están en su nivel mínimo. Si tú pudieras donarnos 60 paños de seda y consiguiéramos más de otras gentes, lograríamos cumplir nuestro objetivo.$B$BSi me permites, un regalo tan generoso como la seda aumentaría sin duda tu reputación en la comunidad... Si tienes los 60 paños de seda y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de seda (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7809": {
+   "name": "Un donativo de tejido mágico",
+   "progress": "¡Nos estamos quedando sin tejido mágico! Si nos donaras 60 piezas de tejido mágico, tu generosidad te valdría la admiración de todos los Exiliados de Gnomeregan.$B$BSi tienes las 60 piezas de tejido mágico y las quieres donar, puedo cogerlas ahora.$BPaño de tejido mágico (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7811": {
+   "name": "Un donativo de paño rúnico",
+   "progress": "$N, has contribuido generosamente a nuestra campaña de abastecimiento de telas. Nosotros también estamos trabajando duro, pero aún tenemos escasez de paño rúnico. ¡Y lo necesitamos urgentemente! ¡Espero que puedas ayudarnos, tal y como has hecho otras veces!$B$BSi deseas ayudar, tráeme todo el paño rúnico que puedas reunir. Empezaremos por aceptar una única donación de 60 retales y luego ya iremos viendo.$BPaño rúnico (60)",
+   "completion": "Fantástico. Utilizaremos estos retales ahora mismo. ¡Gracias de nuevo por tu ayuda! Estaríamos perdidos sin ti.$B$BCon todas las donaciones que has hecho, puedo asegurarte que, si en el futuro deseas hacer más, las aceptaré gustosamente. Ven a hablar conmigo y me aseguraré personalmente de que tus buenas obras reciban su reconocimiento.",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7812": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7813": {
+   "name": "Un donativo de lana",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7814": {
+   "name": "Un donativo de seda",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7817": {
+   "name": "Un donativo de tejido mágico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7818": {
+   "name": "Un donativo de paño rúnico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7819": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7820": {
+   "name": "Un donativo de lana",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7821": {
+   "name": "Un donativo de seda",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7822": {
+   "name": "Un donativo de tejido mágico",
+   "fetched": "2026-10-04",
+   "v": 2
+  },
+  "7823": {
+   "name": "Un donativo de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7824": {
+   "name": "Un donativo de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7825": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7826": {
+   "name": "Un donativo de lana",
+   "progress": "Estamos haciendo una colecta de paño de lana. Si nos das 60 piezas de paño de lana, ganarás el reconocimiento de Orgrimmar por tu generosidad. Con 60 piezas por tu parte es suficiente; conseguiremos más por otros medios.$B$BSi tienes las 60 piezas de paño de lana y las quieres donar, puedo cogerlas ahora.$BPaño de lana (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7827": {
+   "name": "Un donativo de seda",
+   "progress": "Nuestras reservas de seda, como las de los demás tejidos, están en su nivel mínimo. Si tú pudieras donarnos 60 paños de seda y consiguiéramos más de otras gentes, lograríamos cumplir nuestro objetivo.$B$BSi me permites, un regalo tan generoso como la seda aumentaría sin duda tu reputación en la comunidad... Si tienes los 60 paños de seda y quieres donarlos, puedo aceptar tu donativo ahora mismo.$BPaño de seda (60)",
+   "completion": "¡Magnífico! ¡Gracias por tu generosa donación, $N!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7831": {
+   "name": "Un donativo de tejido mágico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7832": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7833": {
+   "name": "Un donativo de lana",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7834": {
+   "name": "Un donativo de seda",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7835": {
+   "name": "Un donativo de tejido mágico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7836": {
+   "name": "Un donativo de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7837": {
+   "name": "Un donativo extra de paño rúnico",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7838": {
+   "name": "El maestro mayor de la arena",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7863": {
+   "name": "Botiquín básico de centinela",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7864": {
+   "name": "Botiquín normal de centinela",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7865": {
+   "name": "Botiquín avanzado de centinela",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7866": {
+   "name": "Botiquín básico de escolta",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7867": {
+   "name": "Botiquín normal de escolta",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7868": {
+   "name": "Botiquín avanzado de escolta",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7881": {
+   "name": "Las botas de los feriantes",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7882": {
+   "name": "Los chalecos de los feriantes",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7883": {
+   "name": "¡El gnomo más grande del mundo!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7884": {
+   "name": "El chico crocolisco y el múrloc barbudo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7885": {
+   "name": "Refuerzos para armadura",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7886": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7887": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7888": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7889": {
+   "name": "Contrapeso burdo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7890": {
+   "name": "Piedra de pulir pesada",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7891": {
+   "name": "Brazales de hierro verdes",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7892": {
+   "name": "Maza negra grande",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7893": {
+   "name": "Ritual de fuerza",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7894": {
+   "name": "Modulador de cobre",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7895": {
+   "name": "Cacharros zumbones de bronce",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7896": {
+   "name": "Fuegos artificiales verdes",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7897": {
+   "name": "Juegos de herramientas mecánicas de reparación",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7898": {
+   "name": "Trastos de torio",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7899": {
+   "name": "Patitas peludas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7900": {
+   "name": "Pieles de oso",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7901": {
+   "name": "Colas peludas blandas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7902": {
+   "name": "Péndolas vibrantes",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7903": {
+   "name": "Ojos de murciélago malignos",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7921": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7922": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7923": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7924": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7925": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7930": {
+   "name": "5 vales: flor de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7931": {
+   "name": "5 vales: Lote menor de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7932": {
+   "name": "12 vales: lote inferior de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7933": {
+   "name": "40 vales: lote superior de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7934": {
+   "name": "50 vales: caja de almacenamiento de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7935": {
+   "name": "10 vales: añojo del mes pasado",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7936": {
+   "name": "50 vales: añojo del año pasado",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7939": {
+   "name": "Más piedras de pulir densas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7940": {
+   "name": "1200 vales: orbe de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7941": {
+   "name": "Más refuerzos para armadura",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7942": {
+   "name": "Más trastos de torio",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7943": {
+   "name": "Más ojos de murciélago vil",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7946": {
+   "name": "Huevo de Jubjub",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "7981": {
+   "name": "1200 vales: amuleto de la Luna Negra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8041": {
+   "name": "La fuerza del Monte Mugamba",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8042": {
+   "name": "La fuerza del Monte Mugamba",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8043": {
+   "name": "La fuerza del Monte Mugamba",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8044": {
+   "name": "La Ira de Mugamba",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8045": {
+   "name": "La Enseña del pagano",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8046": {
+   "name": "La Enseña del pagano",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8047": {
+   "name": "La Enseña del pagano",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8048": {
+   "name": "La Enseña del héroe",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8049": {
+   "name": "El ojo de Zuldazar",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8050": {
+   "name": "El ojo de Zuldazar",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8051": {
+   "name": "El ojo de Zuldazar",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8052": {
+   "name": "El Ojo que todo lo ve de Zuldazar",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8081": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8101": {
+   "name": "El guijarro de Kajaro",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8102": {
+   "name": "El guijarro de Kajaro",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8103": {
+   "name": "El guijarro de Kajaro",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8104": {
+   "name": "La Joya de Kajaro",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8106": {
+   "name": "Ocaso de Kezan",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8107": {
+   "name": "Ocaso de Kezan",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8108": {
+   "name": "Ocaso de Kezan",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8109": {
+   "name": "Mancha imparable de Kezan",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8110": {
+   "name": "Algas de los Mares del Sur encantadas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8111": {
+   "name": "Algas de los Mares del Sur encantadas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8112": {
+   "name": "Algas de los Mares del Sur encantadas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8113": {
+   "name": "Algas de los Mares del Sur encantadas prístinas",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8116": {
+   "name": "Visión de Voodress",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8117": {
+   "name": "Visión de Voodress",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8118": {
+   "name": "Visión de Voodress",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8119": {
+   "name": "Visión inmaculada de Voodress",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8124": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8141": {
+   "name": "Dije Zandalar de las Sombras",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8142": {
+   "name": "Dije Zandalar de las Sombras",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8143": {
+   "name": "Dije Zandalar de las Sombras",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8144": {
+   "name": "Dije Zandalar de maestría de las Sombras",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8145": {
+   "name": "Zarcillo de La Vorágine",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8146": {
+   "name": "Zarcillo de La Vorágine",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8147": {
+   "name": "Zarcillo de La Vorágine",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8148": {
+   "name": "Cólera de La Vorágine",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8157": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8158": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8159": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8163": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8164": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8165": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8184": {
+   "name": "Presencia de poderío",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8185": {
+   "name": "Sigilo de Sincretista",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8186": {
+   "name": "Abrazo de la Muerte",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8187": {
+   "name": "Llamada del falcón",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8188": {
+   "name": "Abrazo del vigilante de Vodouisant",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8189": {
+   "name": "Presencia de vista",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8190": {
+   "name": "Maleficio hudú",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8191": {
+   "name": "Aura profética",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8192": {
+   "name": "Caricia del animista",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8193": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8194": {
+   "progress": "Aunque ya tenemos un ganador del concurso, aún quiero comprarte el pezrico a un precio razonable. ¿Qué dices?$BPezrico moteado (5)",
+   "completion": "¡A mí me viene bien, si a ti te viene bien!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8195": {
+   "name": "Las monedas Zulian, Razzashi y Hakkari",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8196": {
+   "name": "Mangos de esencia",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8221": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8222": {
+   "name": "Sangre de escórpido resplandeciente",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8223": {
+   "name": "Más sangre de escórpido resplandeciente",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8224": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8225": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8228": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8229": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8238": {
+   "name": "Las monedas Gurubashi, Vilrama y Secacorteza",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8239": {
+   "name": "Las monedas Furiarena, Machacacráneos y Sangrapellejo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8241": {
+   "name": "Fabricar flujo ígneo con hierro",
+   "progress": "Mi tiempo es demasiado valioso para perderlo con charlas, no-muerto. Quiero fabricar más flujo ígneo.$B$BPara eso, necesito que me traigas lo siguiente:$B$B*Escamas de incendosaurio.$B$B*Barras de hierro.$B$B*Carbón.$B$B¡Tráeme tanto como puedas!$B$BY tan rápido como puedas, si es que quieres ganarte el favor de la Hermandad.$BEscama de incendosaurio (2)$BBarra de hierro (4)$BCarbón (1)",
+   "completion": "Siempre hay sitio para el flujo ígneo. Tú sigue trayendo hasta que yo te diga.|n",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8242": {
+   "name": "Fabricar flujo ígneo con cuero pesado",
+   "progress": "Mi tiempo es demasiado valioso para perderlo con charlas, no-muerto. Quiero fabricar más flujo ígneo.$B$BPara eso, necesito que me traigas lo siguiente:$B$B*Escamas de incendosaurio.$B$B*Cuero pesado.$B$B*Carbón.$B$B¡Tráeme tanto como puedas!$B$BY tan rápido como puedas, si es que quieres ganarte el favor de la Hermandad.|n$BEscama de incendosaurio (2)$BCuero pesado (10)$BCarbón (1)",
+   "completion": "Siempre hay sitio para el flujo ígneo. Tú sigue trayendo hasta que yo te diga.|n",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8243": {
+   "name": "Los mejunjes potentes de Zanza",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8246": {
+   "name": "Las sortijas de Zandalar",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8249": {
+   "name": "Se necesitan cajas de trastos",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8260": {
+   "name": "Botiquín básico de Arathor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8261": {
+   "name": "Botiquín normal de Arathor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8262": {
+   "name": "Botiquín avanzado de Arathor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8263": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8264": {
+   "name": "Botiquín normal de Rapiñador",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8265": {
+   "name": "Botiquín avanzado de Rapiñador",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8266": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8267": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8268": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8269": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8271": {
+   "name": "Héroe Pico Tormenta",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8272": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8273": {
+   "name": "La gratitud Oran",
+   "completion": "¿No te parece interesante? ¿Y dices que encontraste esta tablilla en una pequeña isla desierta en Los Acantilados Dominantes de las Tierras del Interior, $C? En verdad resulta interesante.$B$BTe agradezco tus esfuerzos. Nuestra Dama Oscura se alegrará mucho con este hallazgo. Aquí tienes una recompensa a la altura.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8289": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8290": {
+   "objectivesText": [
+    "[Enter Warsong Gulch and defeat the Horde, obtain a Warsong Gulch Mark of Honor, and return to Sentinel Farsong at the Silverwing Grove.]"
+   ],
+   "details": "[Beyond this tunnel you will find a field of strife and turmoil, young $C. The Horde continue to decimate our sacred forest, cutting down the evergreen foliage to power their machines of war.$B$BEnter Warsong Gulch and defend Silverwing Hold. Push back the invading Horde forces!$B$BDo this, and earn a talisman of merit. Bring me such a talisman, $N, and I shall reward you.]",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8292": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8293": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8295": {
+   "objectivesText": [
+    "[Enter Warsong Gulch and defeat the Alliance, gain a Warsong Gulch Mark of Honor, and bring it to Captain Shatterskull at the Mor'shan Base Camp.]"
+   ],
+   "details": "[The wilds of the Ashenvale forest will succumb to the might of the Horde, $R. Nothing the Silverwing say or do can stop our sovereign imperative. Kalimdor belongs to the Horde. How dare they attempt to prevent us from harvesting what is rightfully ours!$B$BLet the pride swell in your chest as you cut down their weak attempts at slowing our progress. Destroy the Silverwing Sentinels, and earn a Warsong mark of honor. Return to me with such a mark, $N, and you will be rewarded.]",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8296": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8298": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8300": {
+   "notFound": true,
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8316": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8319": {
+   "name": "Textos Crepusculares codificados",
+   "progress": "Sigue trayéndome textos. Pronto podremos expulsar al Martillo Crepuscular de Silithus.$BTexto Crepuscular codificado (10)",
+   "completion": "¡Excelente trabajo! Hablaré bien de ti.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8324": {
+   "name": "Seguir creyendo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8333": {
+   "name": "Medallón de estatus",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8342": {
+   "name": "Anillo de nobleza Crepuscular",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8362": {
+   "name": "Blasones Abisales",
+   "progress": "Has demostrado tus habilidades en combate, $N. Sigamos presionando al Martillo Crepuscular. Vete en busca de más Templarios Abisales, te recompensaré con algunas de las cosas que Huum y yo hemos encontrado en las batallas.$BBlasón abisal (3)",
+   "completion": "¡Qué bien lo has hecho! Menos Templarios de los que preocuparme.$B$BAquí tienes, $N. Espero que algo te sea útil.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8363": {
+   "name": "Sellos abisales",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8364": {
+   "name": "Cetros Abisales",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8376": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8377": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8378": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8379": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8380": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8381": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8382": {
+   "name": "Armamentos de guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8383": {
+   "name": "¡Recuerda el Valle de Alterac!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8384": {
+   "name": "Reclamo por la Cuenca de Arathi",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8385": {
+   "name": "Esfuerzos concertados",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8386": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8387": {
+   "name": "Invasores del Valle de Alterac",
+   "progress": "¡La batalla por Alterac sigue ardiendo! ¡Debes volver al Valle de Alterac y expulsar una vez más a los invasores del territorio de Lobo Gélido, $N!$BMarca de Honor del Valle de Alterac (3)",
+   "completion": "¡Buen trabajo, $N! Deberías sentirte orgulloso. ¡Los invasores de la Alianza deben ser expulsados de Alterac!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8388": {
+   "name": "Cuestión de honor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8389": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8390": {
+   "name": "La conquista de la Cuenca de Arathi",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8391": {
+   "name": "Reclamo por la Cuenca de Arathi",
+   "progress": "La guerra contra la Horda está acabando rápidamente con nuestros recursos, $N. ¡Es fundamental seguir controlando la Cuenca de Arathi para mantener la llegada de suministros! ¿Ya has prestado ayuda en Arathi?$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Excelente trabajo, $C! Tus esfuerzos ayudarán a proporcionar a la Alianza los recursos que necesita.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8392": {
+   "name": "Reclamo por la Cuenca de Arathi",
+   "progress": "La guerra contra la Horda está acabando rápidamente con nuestros recursos, $N. ¡Es fundamental seguir controlando la Cuenca de Arathi para mantener la llegada de suministros! ¿Ya has prestado ayuda en Arathi?$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Excelente trabajo, $C! Tus esfuerzos ayudarán a proporcionar a la Alianza los recursos que necesita.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8397": {
+   "name": "Reclamo por la Cuenca de Arathi",
+   "progress": "La guerra contra la Horda está acabando rápidamente con nuestros recursos, $N. ¡Es fundamental seguir controlando la Cuenca de Arathi para mantener la llegada de suministros! ¿Ya has prestado ayuda en Arathi?$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Excelente trabajo, $C! Tus esfuerzos ayudarán a proporcionar a la Alianza los recursos que necesita.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8398": {
+   "name": "Reclamo por la Cuenca de Arathi",
+   "progress": "La guerra contra la Horda está acabando rápidamente con nuestros recursos, $N. ¡Es fundamental seguir controlando la Cuenca de Arathi para mantener la llegada de suministros! ¿Ya has prestado ayuda en Arathi?$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Excelente trabajo, $C! Tus esfuerzos ayudarán a proporcionar a la Alianza los recursos que necesita.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8404": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "progress": "No olvides que la lucha en la Garganta Grito de Guerra pretende mucho más que la defensa de los árboles. Es por el mantenimiento de una frontera natural entre Vallefresno y Los Baldíos. ¿Traes alguna noticia del campo de batalla, $N?$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "Buen trabajo, $N. Gracias a ti, las defensas naturales de Vallefresno estarán intactas un día más.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8405": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "progress": "No olvides que la lucha en la Garganta Grito de Guerra pretende mucho más que la defensa de los árboles. Es por el mantenimiento de una frontera natural entre Vallefresno y Los Baldíos. ¿Traes alguna noticia del campo de batalla, $N?$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "Buen trabajo, $N. Gracias a ti, las defensas naturales de Vallefresno estarán intactas un día más.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8406": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "progress": "No olvides que la lucha en la Garganta Grito de Guerra pretende mucho más que la defensa de los árboles. Es por el mantenimiento de una frontera natural entre Vallefresno y Los Baldíos. ¿Traes alguna noticia del campo de batalla, $N?$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "Buen trabajo, $N. Gracias a ti, las defensas naturales de Vallefresno estarán intactas un día más.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8407": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "progress": "No olvides que la lucha en la Garganta Grito de Guerra pretende mucho más que la defensa de los árboles. Es por el mantenimiento de una frontera natural entre Vallefresno y Los Baldíos. ¿Traes alguna noticia del campo de batalla, $N?$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "Buen trabajo, $N. Gracias a ti, las defensas naturales de Vallefresno estarán intactas un día más.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8408": {
+   "name": "Lucha por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8431": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "progress": "La batalla en la Garganta Grito de Guerra sigue ardiendo, $N. ¡Ayuda a expulsar a las centinelas Ala de Plata de nuestras tierras!$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "¡Bien hecho, $C! ¡Has ayudado a asegurar a la Horda su control sobre la Garganta Grito de Guerra!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8432": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8433": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8434": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "progress": "La batalla en la Garganta Grito de Guerra sigue ardiendo, $N. ¡Ayuda a expulsar a las centinelas Ala de Plata de nuestras tierras!$BMarca de Honor de la Garganta Grito de Guerra (3)",
+   "completion": "¡Bien hecho, $C! ¡Has ayudado a asegurar a la Horda su control sobre la Garganta Grito de Guerra!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8435": {
+   "name": "La batalla por Garganta Grito de Guerra",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8440": {
+   "name": "La conquista de la Cuenca de Arathi",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8441": {
+   "name": "La conquista de la Cuenca de Arathi",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8442": {
+   "name": "La conquista de la Cuenca de Arathi",
+   "progress": "¡La guerra contra la escoria de la Alianza exige recursos, $N! No podemos permitir que nuestras reservas se agoten en medio de una batalla. ¡Sigue asegurándote de que la Cuenca de Arathi siga en nuestras manos!$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Un trabajo excelente, $N! Mientras sigamos controlando la Cuenca de Arathi nuestros suministros estarán garantizados.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8443": {
+   "name": "La conquista de la Cuenca de Arathi",
+   "progress": "¡La guerra contra la escoria de la Alianza exige recursos, $N! No podemos permitir que nuestras reservas se agoten en medio de una batalla. ¡Sigue asegurándote de que la Cuenca de Arathi siga en nuestras manos!$BMarca de Honor de la Cuenca de Arathi (3)",
+   "completion": "¡Un trabajo excelente, $N! Mientras sigamos controlando la Cuenca de Arathi nuestros suministros estarán garantizados.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8466": {
+   "name": "Plumas para Grazle",
+   "progress": "Aunque a mí ya me has probado tu valía, tendrás que seguir trabajando si quieres ganarte a los recelosos miembros de mi tribu. Quizás yo pueda ayudarte a conseguirlo.$B$BReduce el número de los fúrbolgs Muertobosque y recoge el penacho que llevan algunos. Te servirá como prueba de tu hazaña. Tráeme una pluma de cualquiera de los penachos que consigas; por cada grupo de 5 que me traigas, ganarás reconocimiento entre los Fauces de Madera.$BPluma de penacho de Muertobosque (5)",
+   "completion": "¡Bien hecho, $N! Me aseguraré de que tus hazañas lleguen a oídos de toda mi tribu.$B$BAcuérdate de traerme cualquiera de las plumas que encuentres. Yo seguiré aceptándolas mientras sea necesario.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8467": {
+   "name": "Plumas para Nafien",
+   "progress": "Aunque a mí ya me has probado tu valía, tendrás que seguir trabajando si quieres ganarte a los recelosos miembros de mi tribu. Quizás yo pueda ayudarte a conseguirlo.$B$BReduce el número de los fúrbolgs Muertobosque y recoge el penacho que llevan algunos. Te servirá como prueba de tu hazaña. Tráeme una pluma de cualquiera de los penachos que consigas; por cada grupo de 5 que me traigas, ganarás reconocimiento entre los Fauces de Madera.$BPluma de penacho de Muertobosque (5)",
+   "completion": "¡Bien hecho, $N! Me aseguraré de que tus hazañas lleguen a oídos de toda mi tribu.$B$BAcuérdate de traerme cualquiera de las plumas que encuentres. Yo seguiré aceptándolas mientras sea necesario.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8469": {
+   "name": "Cuentas para Salfa",
+   "progress": "Has sabido ganarte mi confianza, $N, pero aún tendrás que ganarte la confianza de mi tribu. Hay algo que puedes hacer para conseguirlo.$B$BSe sabe que los Nevada llevan consigo cuentas de Espíritu para protegerse contra los espíritus infectos. Esas cuentas no han cumplido sus propósitos ya que los propios Nevada se han convertido en agentes de corrupción. Tráeme las cuentas de Espíritu de los fúrbolgs Nevada caídos, por cada cinco que me traigas aumentará tu reconocimiento entre los Fauces de Madera.$BCuentas de Espíritu Nevada (5)",
+   "completion": "¡Nos has probado una vez más tu honor! Me aseguraré de que los míos conozcan todas tus hazañas.$B$BRecuerda traerme todas las cuentas de los Nevada que encuentres. Por cada juego que me traigas hablaré de ti a la tribu.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8508": {
+   "name": "Documentación de instrucción de campo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8546": {
+   "name": "¡La Horda necesita más barras de mitril!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8550": {
+   "name": "¡La Horda necesita más flores de paz!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8555": {
+   "name": "Encomienda a los Vuelos",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8565": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8566": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8567": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8568": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8569": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8570": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8576": {
+   "name": "La traducción del libro de contabilidad",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8579": {
+   "name": "Campeones mortales",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8581": {
+   "name": "¡La Horda necesita más flores de fuego!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8583": {
+   "name": "¡La Horda necesita más lotos cárdenos!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8589": {
+   "name": "¡La Horda necesita más cuero pesado!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8591": {
+   "name": "¡La Horda necesita más cuero grueso!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8595": {
+   "name": "Campeones mortales",
+   "progress": "Matar a un Señor qiraji es un logro notable para una mortal, $N. Sin embargo, son muchos y poderosos. Sigue derrotándolos y demuestra lo que vales como nuestra Campeona.$BInsignia de Señor qiraji (1)",
+   "completion": "Sigues sirviéndonos bien, $N. Nuestro pacto sigue en pie.",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8601": {
+   "name": "¡La Horda necesita más pieles de cuero basto!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8605": {
+   "name": "¡La Horda necesita más vendas de lana!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8608": {
+   "name": "¡La Horda necesita más vendas de tejido mágico!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8610": {
+   "name": "¡La Horda necesita más vendas de paño rúnico!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8612": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8614": {
+   "name": "¡La Horda necesita más serviolas moteadas!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8616": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8619": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8635": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8636": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8642": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8643": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8644": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8645": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8646": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8647": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8648": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8649": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8650": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8651": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8652": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8653": {
+   "completion": "Me alegra saber que la gente de estas tierras sigue prestando homenaje a las antiguas razas. Te deseo todo lo mejor, $N, y te ofrezco esta muestra...",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8654": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8670": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8671": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8672": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8673": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8674": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8675": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8676": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8677": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8678": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8679": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8680": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8681": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8682": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8683": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8684": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8685": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8686": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8688": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8713": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8714": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8715": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8716": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8717": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8718": {
+   "completion": "Los cielos, con sus incontables estrellas, guardan las respuestas a los misterios terrenales, $N. ¿Pueden entonces el sabio o el afortunado, mirar hacia arriba y descubrir la verdad?",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8719": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8720": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8721": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8722": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8723": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8724": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8725": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8726": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8727": {
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8732": {
+   "name": "Documentación de instrucción de campo",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8742": {
+   "name": "El poder de Kalimdor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8743": {
+   "name": "Golpear el gong",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8744": {
+   "completion": "La etiqueta de este regalo dice:$B$BPara $N,$B$B¡Que pases unas dulces y felices fiestas del Gran Invierno!",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8745": {
+   "name": "El tesoro del Atemporal",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8747": {
+   "name": "El camino del protector",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8748": {
+   "name": "El camino del protector",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8749": {
+   "name": "El camino del protector",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8750": {
+   "name": "El camino del protector",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8751": {
+   "name": "El protector de Kalimdor",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8752": {
+   "name": "El camino del conquistador",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8753": {
+   "name": "El camino del conquistador",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8754": {
+   "name": "El camino del conquistador",
+   "fetched": "2026-10-05",
+   "v": 2
+  },
+  "8755": {
+   "name": "El camino del conquistador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8756": {
+   "name": "El conquistador qiraji",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8757": {
+   "name": "El camino del convocador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8758": {
+   "name": "El camino del convocador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8759": {
+   "name": "El camino del convocador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8760": {
+   "name": "El camino del convocador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8761": {
+   "name": "El gran convocador",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8764": {
+   "name": "Cambio de ruta: protector, nunca más",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8765": {
+   "name": "Cambio de ruta: convocador, nunca más",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8766": {
+   "name": "Cambio de ruta: conquistador, nunca más",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8767": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8768": {
+   "completion": "El regalo está envuelto con motivos propios de estas fiestas y tiene tu nombre.$B$BEspera, ¿no acaba de moverse?",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8769": {
+   "completion": "Tus amigos de los Pastos de Bosquehumeante te desean unas felices fiestas del Gran Invierno.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8788": {
+   "completion": "Parece que han agitado este regalo un par de veces. Su etiqueta dice:$B$BPara un $R $C muy especial.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8798": {
+   "name": "Un yeti propio",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8803": {
+   "completion": "La nota de este regalo dice:$B$BPara $N,$B$Bcon la esperanza de que te ayude a repartir calor y felicidad por todo Azeroth.$B$BDe parte del Gran Padre Invierno.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8811": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8812": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8813": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8814": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8815": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8816": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8817": {
+   "name": "Un sello de honor",
+   "progress": "Si los aventureros solo tienen un sello de honor, se les entrega a cambio una pequeña cantidad de reputación con Entrañas.$B$BPor favor, no olvides que es mejor entregarme una pila de diez sellos al mismo tiempo, tus esfuerzos se verán mejor recompensados. Permitimos el intercambio de un solo sello como servicio para aquellos que no pueden completar una pila de diez.$B$BDicho esto, ya puedo ayudarte si sigues queriendo entregar un solo sello.$BSello de mención de honor de la Horda (1)",
+   "completion": "Muy bien, tus hazañas han sido registradas y tus esfuerzos han sido debidamente reconocidos. Sigue haciéndolo así, $C.$B$BSi tienes más sellos que entregar puedo seguir ayudándote.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8818": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8819": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8820": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8821": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8822": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8823": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8824": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8825": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8826": {
+   "name": "Diez sellos de honor",
+   "progress": "Acepto sellos de honor de los aventureros que los han conseguido cumpliendo con su deber. Por cada diez que me entregues me aseguraré de que tus hazañas sean reconocidas y admiradas en Entrañas. También acepto sellos de uno en uno, pero a cambio de un nivel mucho menor de reputación. Estamos mucho más interesados en las hazañas ligadas a un compromiso duradero... pero ningún acto será ignorado.$B$BDicho esto, me encantaría tener tus sellos si estás listo para entregar un paquete.$BSello de mención de honor de la Horda (10)",
+   "completion": "¡Excelente! El esfuerzo que has hecho para ganar estos sellos no es pequeño, y tus servicios serán debidamente reconocidos. Son los aventureros como tú, $N, los que marcan la diferencia.$B$BHazme saber si tienes más sellos que entregar. Será un placer ayudarte siempre que necesites hacer un intercambio.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8830": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8831": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8832": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8833": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8834": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8835": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8836": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8837": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8838": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8839": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8840": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8841": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8842": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8843": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8844": {
+   "name": "Un sello de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8845": {
+   "name": "Diez sellos de honor",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8846": {
+   "name": "Cinco sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8847": {
+   "name": "Diez sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8848": {
+   "name": "Quince sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8849": {
+   "name": "Veinte sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8850": {
+   "name": "Treinta sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8851": {
+   "name": "Cinco sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8852": {
+   "name": "Diez sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8853": {
+   "name": "Quince sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8854": {
+   "name": "Veinte sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8855": {
+   "name": "Treinta sellos para los suministros bélicos",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8856": {
+   "name": "Material de supervivencia en el desierto",
+   "objectivesText": [
+    "Lleva 4 globos de agua, 4 contravenenos potentes y 4 salmones al horno a Calandrath, que está en la posada del Fuerte Cenarion, en Silithus."
+   ],
+   "details": "Con la llegada de reclutas frescos al Fuerte Cenarion llega también el problema de su supervivencia en el desierto. Las innumerables criaturas venenosas que viven en él y la deshidratación son serias amenazas para los voluntarios poco experimentados. Reúne los suministros necesarios para un equipo de supervivencia en el desierto y llévaselos a Calandrath al Fuerte Cenarion.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8862": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8863": {
+   "progress": "¿Tienes hambre? ¡Pues estás de suerte!$B$BLas albóndigas festivas son la comida tradicional del Festival Lunar desde que empezó a celebrarse. Podrás comerte un rico plato a cambio de 1 moneda de linaje. ¿Qué me dices?$BMoneda de linaje (1)",
+   "completion": "Muy bien, aquí tienes las albóndigas. Son un pago pequeño para todas tus hazañas, pero espero que las disfrutes.$B$BSi dispones de más monedas de linaje; ven a verme; mi oferta es muy variada.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8864": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8865": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8866": {
+   "completion": "Me alegra saber que la gente de estas tierras sigue prestando homenaje a las antiguas razas. Te deseo todo lo mejor, $N, y te ofrezco esta muestra...",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8869": {
+   "name": "Dulce serenidad",
+   "objectivesText": [
+    "Viaja a Stratholme y mata al forjamartillos Carmesí. Consigue el delantal del forjamartillos Carmesí y regresa con Lilith.|n"
+   ],
+   "details": "En los confines de El Bastión Escarlata se encuentra la dulce Serenidad. El Forjamartillos Carmesí protegerá su secreto con su vida. Derrótalo y tráeme su delantal. Si lo haces, te ayudaré a convertirte en <un forjador/una forjadora> de martillos.$B$BPero ten clara una cosa: una vez elegido el camino del forjador de martillos, los caminos de forjador de espadas y de forjador de hachas te quedarán vedados.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8876": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8877": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8878": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8879": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8880": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8881": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8882": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8893": {
+   "name": "El Superhuevomático",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8981": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "8993": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9029": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9094": {
+   "name": "Guantes de El Alba Argenta",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9125": {
+   "name": "Trozos de maligno de cripta",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9127": {
+   "name": "Trozos de hueso",
+   "progress": "Con este oficio, nunca tengo demasiados trozos de hueso, $N. Siempre que tengas trozos de más, tráemelos y te recompensaré con otra insignia.$BTrozos de huesos (30)",
+   "completion": "¡Dentro de poco haré realidad mi sueño de convertirme en miembro del cuerpo de baile de la discoteca de Gadgetzan! Sigue trabajando así, $N.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9129": {
+   "name": "Núcleo de elementos",
+   "progress": "A decir verdad, uso los núcleos para crear armaduras Fuego de Escarcha. Es el tipo de armadura que llevan los magos que combaten en Naxxramas. Sin tu ayuda y la de otros como tú, estaríamos perdiendo esta guerra, con toda seguridad.$B$BUna vez dicho eso... Tráeme más núcleos y te daré más insignias.|n$BNúcleo de elementos (30)",
+   "completion": "Nos brindas un gran servicio, $N. ¡Bien hecho!",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9132": {
+   "name": "Fragmentos de hierro negro",
+   "progress": "Por cada brazada de restos que me traigas, te daré una insignia. Cuantos más restos traigas, mejor. Y ahora, fuera de mi vista, ¡antes de que te parta en dos!|n$BFragmentos de hierro negro (30)",
+   "completion": "¿Eso es todo lo que me has traído? Creo que no me escuchaste con atención. ¡Necesito MÁS!",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9137": {
+   "name": "Hojas salvajes",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9142": {
+   "name": "Libranza del artesano",
+   "progress": "Ya sabes cómo va esto, muchacha. Con una muestra de valor consigues una libranza del artesano.$BMuestra de valor de El Alba Argenta (1)",
+   "completion": "Te lo has ganado, mendrugo. Y no me vengas llorando por las órdenes. O las cumples o las rompes.|n",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9259": {
+   "name": "Un traidor de Velasangre",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9266": {
+   "name": "Enmendar los errores",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9267": {
+   "name": "Curar viejas heridas",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9268": {
+   "name": "Guerra en el mar",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9272": {
+   "name": "Vístete como tal",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9317": {
+   "name": "Piedras de afilar consagradas",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9318": {
+   "name": "Aceite de zahorí bendito",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9320": {
+   "name": "Poción de maná sublime",
+   "progress": "Además del resto de suministros, disponemos de pociones de maná sublimes. Te daré una si me traes 8 runas necróticas.$BRuna necrótica (15)",
+   "completion": "Aquí tienes, $N. Ten cuidado; no somos tantos que podamos permitirnos más bajas.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9321": {
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9333": {
+   "name": "Guantes de El Alba Argenta",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9334": {
+   "name": "Aceite de zahorí bendito",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9335": {
+   "name": "Piedras de afilar consagradas",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9336": {
+   "name": "Poción de sanación sublime",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9337": {
+   "name": "Poción de maná sublime",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9338": {
+   "name": "Lealtad al Círculo Cenarion",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9341": {
+   "name": "Tabardo de El Alba Argenta",
+   "progress": "Has contribuido mucho a nuestra causa, $N. Si lo deseas, te daré el tabardo de El Alba Argenta. Nos enorgullece contar contigo.$BRuna necrótica (10)",
+   "completion": "Lleva este tabardo con orgullo. Puede que al verte haya quien decida tomar las armas y ayudarnos a luchar contra la Peste.",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9343": {
+   "name": "Tabardo de El Alba Argenta",
+   "fetched": "2026-10-07",
+   "v": 2
+  },
+  "9378": {
+   "notFound": true,
+   "fetched": "2026-10-07",
+   "v": 2
+  }
+ }
+}
