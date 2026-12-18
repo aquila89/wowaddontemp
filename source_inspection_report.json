@@ -1,0 +1,1903 @@
+{
+  "report_version": 1,
+  "purpose": "Read-only structural inspection of WoW Forever source archives",
+  "archives": [
+    {
+      "archive": "forever_quests.zip",
+      "archive_bytes": 1161020,
+      "entry_count": 28,
+      "file_count": 22,
+      "uncompressed_bytes": 13511769,
+      "extensions": {
+        "[no extension]": 1,
+        ".md": 3,
+        ".lua": 2,
+        ".json": 9,
+        ".py": 5,
+        ".pyc": 2
+      },
+      "files": [
+        {
+          "path": "forever-quests-main/.gitignore",
+          "bytes": 16,
+          "compressed_bytes": 16
+        },
+        {
+          "path": "forever-quests-main/LICENSE.md",
+          "bytes": 34893,
+          "compressed_bytes": 12076
+        },
+        {
+          "path": "forever-quests-main/README.md",
+          "bytes": 9910,
+          "compressed_bytes": 4289
+        },
+        {
+          "path": "forever-quests-main/data/QuestDB.lua",
+          "bytes": 5228270,
+          "compressed_bytes": 412342
+        },
+        {
+          "path": "forever-quests-main/data/quests.json",
+          "bytes": 2559371,
+          "compressed_bytes": 342331
+        },
+        {
+          "path": "forever-quests-main/data/zones.json",
+          "bytes": 6580,
+          "compressed_bytes": 782
+        },
+        {
+          "path": "forever-quests-main/foreverdb/README.md",
+          "bytes": 2107,
+          "compressed_bytes": 1128
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/meta.json",
+          "bytes": 961,
+          "compressed_bytes": 501
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/quests.json",
+          "bytes": 5563997,
+          "compressed_bytes": 343650
+        },
+        {
+          "path": "forever-quests-main/foreverdb/pull.py",
+          "bytes": 8764,
+          "compressed_bytes": 3074
+        },
+        {
+          "path": "forever-quests-main/manifest.json",
+          "bytes": 2805,
+          "compressed_bytes": 1149
+        },
+        {
+          "path": "forever-quests-main/tools/__pycache__/import_zephras.cpython-312.pyc",
+          "bytes": 23704,
+          "compressed_bytes": 10827
+        },
+        {
+          "path": "forever-quests-main/tools/__pycache__/merge_tdb_rewards.cpython-312.pyc",
+          "bytes": 12126,
+          "compressed_bytes": 6507
+        },
+        {
+          "path": "forever-quests-main/tools/build_lua.py",
+          "bytes": 2206,
+          "compressed_bytes": 803
+        },
+        {
+          "path": "forever-quests-main/tools/convert.lua",
+          "bytes": 12199,
+          "compressed_bytes": 3718
+        },
+        {
+          "path": "forever-quests-main/tools/import_confirmed.py",
+          "bytes": 11880,
+          "compressed_bytes": 3493
+        },
+        {
+          "path": "forever-quests-main/tools/import_zephras.py",
+          "bytes": 16152,
+          "compressed_bytes": 4700
+        },
+        {
+          "path": "forever-quests-main/tools/merge_tdb_rewards.py",
+          "bytes": 8301,
+          "compressed_bytes": 2944
+        },
+        {
+          "path": "forever-quests-main/tools/referenced_ids.json",
+          "bytes": 406,
+          "compressed_bytes": 133
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_ids.json",
+          "bytes": 1533,
+          "compressed_bytes": 472
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_sorts.json",
+          "bytes": 4825,
+          "compressed_bytes": 969
+        },
+        {
+          "path": "forever-quests-main/tools/zephras_ids.json",
+          "bytes": 763,
+          "compressed_bytes": 234
+        }
+      ],
+      "documentation": {
+        "forever-quests-main/README.md": "# forever-quests\n\nQuest data for World of Warcraft Forever, kept separate from any addon that\nuses it, so the data and the addon can each be updated without touching the\nother. The companion app (Tyler's WoW Tools) downloads updates from here.\n\n## Status\n\n- **Version 1.3.0** — 4,630 quests across 96 zones: the full\n  confirmed-Forever set is now in (the 108 Zephras Isle quests from\n  v1.2.0 plus the other 219 confirmed quests), along with 58 further\n  quests that confirmed quests reference, imported from NorgannonDB\n  alone so no chain or prerequisite link dangles.\n- **Not yet verified against the live Forever client.** The source data is\n  QuestieDB's Forever dataset plus TrinityCore's Forever world database\n  and NorgannonDB (see Provenance), but no in-game cross-check has run\n  yet — Forever launches November 4, 2026. Treat quest contents as\n  curated, not as confirmed live data, until that check happens.\n\n## What is in here\n\n- `data/quests.json` — the canonical database. One object keyed by quest ID\n  (as a string, e.g. `\"7\"`).\n- `data/zones.json` — zones that contain quests: area ID, UI map ID, and\n  quest count. Zone *names* are intentionally not stored here; the addon\n  resolves them at runtime with `C_Map.GetMapInfo(uiMapId).name`, which is\n  always locale-correct.\n- `data/QuestDB.lua` — the same data as a Lua table\n  (`ForeverQuestsDB = { version, quests, zones }`), ready to drop into an\n  addon folder and load from its `.toc`. This is the file the companion\n  app installs.\n- `manifest.json` — the consumption contract: version, source, counts,\n  and SHA-256 checksums for every data file.\n- `tools/convert.lua` — the converter that builds the data files from\n  QuestieDB sources, so a refresh is a re-run, not a hand edit.\n\n## ForeverDB-only dataset (separate)\n\n`foreverdb/` holds a second dataset built only from ForeverDB's API\n(`https://foreverdb.net/api/v1`) — it is **not** merged with the database\nabove, it is not part of `manifest.json`, and it is not part of the\ncompanion app's download contract. It exists so ForeverDB's observed\nnames, locations, and chain links can be compared against the main data\nwithout mixing sources. See `foreverdb/README.md` for its contents and\ncoverage notes. Credit, required by ForeverDB wherever this data is\nshown: <a href=\"https://foreverdb.net\">Data from ForeverDB.net</a>.\n\n## Quest record format\n\n| Field | Meaning |\n| --- | --- |\n| `id`, `name` | Quest ID and title |\n| `areaId` | AreaTable zone ID, when the quest belongs to a zone |\n| `sortId` | QuestSort category ID, when it belongs to a sort (class, profession, …) instead of a zone |\n| `requiredLevel`, `questLevel`, `requiredMaxLevel` | Level requirements |\n| `requiredRaces`, `requiredClasses` | Bitmasks (0 / absent = unrestricted in this source) |\n| `requiredSkill`, `requiredMinRep`, `requiredMaxRep` | `{ id, value }` pairs |\n| `requiredRanks` | `[{ id, value }]` profession-rank alternatives |\n| `requiredSpell`, `requiredSpecialization` | Spell / spec gate |\n| `sourceItemId`, `requiredSourceItems` | Item given by / needed for the quest |\n| `preQuestGroup`, `preQuestSingle` | Prerequisites (all of / one of) |\n| `childQuests`, `inGroupWith`, `exclusiveTo` | Chain / group / exclusivity links |\n| `nextQuestInChain`, `parentQuest`, `breadcrumbForQuestId`, `breadcrumbs`, `availableUntilCompleted`, `availableStartingWith`, `disabledByQuest` | Chain and availability links |\n| `questFlags`, `specialFlags` | Quest flag bitmasks |\n| `startedBy`, `finishedBy` | `{ npcs: [...], objects: [...], items: [...] }` — IDs only, no names (see Gaps) |\n| `objectivesText` | Objective description lines |\n| `objectives` | `{ creatures, objects, items, reputation, killCredits, spells }` — raw rows from the source |\n| `triggerEnd` | `{ text, zones: [{ zoneId, coords: [[x, y], …] }] }` for explore-style objectives |\n| `extraObjectives` | Hidden-objective rows, raw from the source |\n| `rewards.reputation` | `[{ factionId, amount }]` — from QuestieDB, or NorgannonDB for Zephras quests |\n| `rewards.items` | `[{ itemId, amount }]` fixed item rewards — from the TDB (NorgannonDB fallback only when the TDB has neither fixed nor choice items) |\n| `rewards.choice` | `[{ itemId, amount }]` pick-one item rewards — from the TDB |\n| `rewards.xp` | `{ difficulty, multiplier }` — from the TDB (see below) |\n| `rewards.money` | `{ difficulty, multiplier, bonus }` — from the TDB (see below) |\n| `rewardSources` | Which source each reward category came from (`questiedb` / `tdb` / `norgannondb`) |\n\nXP and money are stored the way the TDB stores them: a difficulty column\nplus a multiplier, resolved to final numbers through the client's QuestXP\n/ QuestMoneyReward tables, plus a flat copper bonus (`money.bonus`, e.g.\n5,400 for quest 444) that needs no lookup. Converting difficulty +\nmultiplier to exact XP/copper numbers needs those client tables and is a\nfuture step — the raw values are recorded faithfully in the meantime.\nTDB reputation columns are intentionally **not** used: reputation comes\nfrom QuestieDB only, per the project's source split.\n\n## Known gaps (not invented, not hidden)\n\n- **XP/money difficulty values are unresolved.** `rewards.xp` and\n  `rewards.money` carry the TDB's difficulty + multiplier, not final\n  XP/copper numbers. Only `money.bonus` is directly usable copper.\n- **TDB-only quests are mostly not imported.** The TDB holds 48,801 quest\n  rows across all expansions; most are not Forever quests. The exception\n  is the confirmed-Forever set: 327 quests (108 Zephras Isle quests in\n  v1.2.0, the other 219 in v1.3.0) that appear in both the TDB and\n  NorgannonDB with the Forever `Expansion = -2` marker. A further 58\n  quests in v1.3.0 are referenced by confirmed quests (prerequisites,\n  exclusivity, chain links) but are not themselves TDB-confirmed; they\n  were imported from NorgannonDB alone — no TDB rewards or chain data —\n  so that no reference in the database dangles, the same rule used for\n  Zephras quest 94493 in v1.2.0. The 545 NorgannonDB high-ID quests\n  with no TDB row at all remain unimported except where referenced.\n- **TDB reputation is unused by design** (see above). Quests with no\n  QuestieDB reputation entry have no reputation reward here, even if the\n  TDB has one. Zephras and other confirmed-Forever quests are the\n  exception: their reputation comes from NorgannonDB, labeled as such.\n- **Starter/finisher names are not included** — only NPC/object/item IDs.\n  A future `data/npcs.json` name map (from QuestieDB's Forever NPC data)\n  would fill this in.\n- **5 area IDs have no UI map mapping** in QuestieDB's zone tables, so\n  their quests carry `areaId` but no `uiMapId`: area 25 (15 quests) and\n  area 1417 (10 quests) from v1.0.0, plus 16611 (9 quests), 16732\n  (2 quests), and 16919 (4 quests) from v1.3.0 — probable new Forever\n  zones whose maps are not in QuestieDB's snapshot. Those quests are\n  still in `quests.json`.\n- **1 quest has neither a zone nor a sort** in the source data.\n- **983 quests belong to a sort category** (class/profession/…) rather\n  than a zone; they are in `quests.json` with `sortId` set and do not\n  appear in `zones.json`.\n\n## How the companion app consumes this (contract)\n\n1. Fetch `manifest.json` (raw from `main`, or from a release).\n2. Compare `dataVersion` with the installed version.\n3. If newer, download `data/QuestDB.lua`, verify its SHA-256 against the\n   manifest, and write it into the quest addon's folder (the addon loads\n   it from its `.toc`).\n4. Record the installed `dataVersion`.\n\nThe quest addon itself and the companion download feature are separate\nnext steps; this repo only has to keep the contract above stable.\n\n## Regenerating\n\n```sh\n# Pin a QuestieDB commit, then fetch its three source files:\n#   data/Forever/foreverQuestDB.lua\n#   support/Forever/Zones/areaIdToUiMapId.lua\n#   support/Zones/areaIdToUiMapId.lua\nlua5.1 tools/convert.lua <questDB.lua> <foreverArea.lua> <genericArea.lua> data\n\n# Then merge TDB rewards (QuestieDB rep kept, TDB items/money/XP added):\npython3 tools/merge_tdb_rewards.py <TDB_full_world_forever_*.sql> .\n```\n\nThen rebuild `manifest.json` with fresh checksums and bump `dataVersion`.\n\n## Provenance and license\n\nDerived from [QuestieDB](https://github.com/Questie/QuestieDB) (`data/Forever`),\nitself derived from [Questie](https://github.com/Questie/Questie). Quest\nrecords follow QuestieDB's quest schema (36 fields); the converter reads\nthe field map from the source file itself rather than a hardcoded copy.\nZone mappings come from QuestieDB's Forever zone tables (reviewed against\nForever DBC data through build 1.60.1.70291) with the generic tables as\nfallback.\n\nReward data (v1.1.0) comes from the TrinityCore Forever world database:\n[advocaite/TrinityCore](https://github.com/advocaite/TrinityCore) (`forever`\nbranch), release `forever-tdb-2026-10-14`\n(`TDB_full_forever_2026_10_14.7z`, SHA-256\n`373cdca7963927d4d67933032b4b858a811eae0af960d4de4ff19833a88d4f41`),\nbuilt from TrinityCore TDB 1210.26091 plus the branch's updates and custom\nfiles, with the world converted from VMaNGOS plus Zephras Isle, other\nForever content, and packet-sniff imports. Only the item, money, and XP\ncolumns of its `quest_template` are used; reputation stays QuestieDB-only.\n\nZephras Isle quests (v1.2.0) come from\n[NorgannonDB](https://github.com/zmarotrix/NorgannonDB) (GPL-3.0,\nsnapshot 2026-10-20): name, level, starters, finishers, objectives,\nprerequisites, chains, races, classes, and reputation rewards, with TDB\nitem/money/XP rewards merged the same way as v1.1.0 and TDB\n`quest_template_addon` rows filling chain gaps (71 previous-quest links).\nThe import list is `tools/zephras_ids.json`; the importer is\n`tools/import_zephras.py`.\n\nThis repo is licensed under the **GNU General Public License v3.0**\n(see `LICENSE.md`), matching QuestieDB's license for this derived data.\n",
+        "forever-quests-main/foreverdb/README.md": "# ForeverDB-only quest dataset\n\nA dataset built **only** from ForeverDB's API. It is kept entirely separate\nfrom the main database in `data/` (QuestieDB / TrinityCore TDB /\nNorgannonDB) — nothing here is merged with that data, it is not part of\n`manifest.json`, and it is not part of the companion app's download\ncontract. It exists so ForeverDB's observed names, locations, and chain\nlinks can be compared against the main data without mixing sources.\n\n- Source: ForeverDB API (`https://foreverdb.net/api/v1`)\n- Docs: `https://foreverdb.net/developers`\n- Auth: `X-API-Key` header (read from the `FOREVERDB_API_KEY` environment\n  variable; the key is never stored in this repo)\n- Limits: 60 requests/min, 10,000/day per key (the puller stays under both)\n\n## Contents\n\n- `pull.py` — the puller: full quest list (100 per page) plus one detail\n  call per quest, resumable from cached responses, then builds `data/`\n- `data/quests.json` — 3,862 quests keyed by ID, ForeverDB fields only:\n  name, level, required level, side, zone (with UI map ID), starts/ends\n  (NPC / object / item names with map locations, labeled seen-in-Forever\n  vs Classic data), and chain links\n- `data/meta.json` — source, credit, counts, and the API meta response\n\nPulled 2026-11-02 from client build 1.60.1.70707.\n\n## Coverage note\n\nForeverDB's `/meta` endpoint counts 6,614 quests, but its quest-list\nendpoint returns 3,862. This dataset covers everything the list endpoint\nreturns; the remaining records counted in meta are not reachable through\nthat endpoint (at least with no filters). All 3,862 listed quests carry\n`knownInForever: true`; 1,071 have Forever as their data source and\n2,791 are Classic-sourced records.\n\n## Raw cache\n\nPer-quest raw responses are cached locally while pulling so an\ninterrupted run resumes without re-spending API budget. The cache is\n**not** committed; re-running `pull.py` from a fresh checkout re-fetches\neverything (about 3,900 calls, inside one day's limit).\n\n## Credit\n\n<a href=\"https://foreverdb.net\">Data from ForeverDB.net</a> — required by\nForeverDB wherever this data is shown.\n"
+      },
+      "json_summaries": [
+        {
+          "path": "forever-quests-main/data/quests.json",
+          "root_type": "dict",
+          "root_keys": [
+            "10",
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1007",
+            "1008",
+            "1009",
+            "101",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "102",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027",
+            "1028",
+            "1029",
+            "103",
+            "1030",
+            "1031",
+            "1032",
+            "1033",
+            "1034",
+            "1035",
+            "1036",
+            "1037",
+            "1038",
+            "1039",
+            "104",
+            "1040",
+            "1041",
+            "1042",
+            "1043",
+            "1044",
+            "1045",
+            "1046",
+            "1047",
+            "1048",
+            "1049",
+            "105",
+            "1050",
+            "1051",
+            "1052",
+            "1053",
+            "1054",
+            "1055",
+            "1056",
+            "1057",
+            "1058",
+            "1059",
+            "106",
+            "1060",
+            "1061",
+            "1062",
+            "1063",
+            "1064",
+            "1065",
+            "1066",
+            "1067",
+            "1068",
+            "1069",
+            "107",
+            "1070",
+            "1071",
+            "1072",
+            "1073",
+            "1074",
+            "1075",
+            "1076",
+            "1077",
+            "1078",
+            "1079",
+            "1080",
+            "1081",
+            "1082",
+            "1083",
+            "1084",
+            "1085",
+            "1086",
+            "1087",
+            "1088",
+            "1089",
+            "109",
+            "1090",
+            "1091"
+          ],
+          "root_key_count": 4630,
+          "samples": {
+            "10": {
+              "type": "object",
+              "keys": [
+                "areaId",
+                "finishedBy",
+                "id",
+                "name",
+                "nextQuestInChain",
+                "objectives",
+                "objectivesText",
+                "preQuestSingle",
+                "questFlags",
+                "questLevel",
+                "requiredLevel",
+                "requiredRaces",
+                "rewardSources",
+                "rewards",
+                "startedBy",
+                "zoneOrSort"
+              ],
+              "sample": {
+                "areaId": 440,
+                "finishedBy": {
+                  "type": "object",
+                  "keys": [
+                    "npcs"
+                  ],
+                  "sample": {
+                    "npcs": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        7724
+                      ]
+                    }
+                  }
+                },
+                "id": 10,
+                "name": "The Scrimshank Redemption",
+                "nextQuestInChain": 110,
+                "objectives": {
+                  "type": "object",
+                  "keys": [
+                    "items"
+                  ],
+                  "sample": {
+                    "items": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "array",
+                          "length": 1,
+                          "items": [
+                            8593
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "objectivesText": {
+                  "type": "array",
+                  "length": 1,
+                  "items": [
+                    "Discover the fate of Junior Surveyor Scrimshank, and bring either him or his surveying equipment to Senior Surveyor Fizzledowser in Gadgetzan."
+                  ]
+                },
+                "preQuestSingle": {
+                  "type": "array",
+                  "length": 1,
+                  "items": [
+                    82
+                  ]
+                },
+                "questFlags": 8,
+                "questLevel": 48,
+                "requiredLevel": 39,
+                "requiredRaces": 0
+              }
+            },
+            "100": {
+              "type": "object",
+              "keys": [
+                "finishedBy",
+                "id",
+                "name",
+                "nextQuestInChain",
+                "objectivesText",
+                "preQuestSingle",
+                "questLevel",
+                "requiredClasses",
+                "requiredLevel",
+                "requiredRaces",
+                "sortId",
+                "startedBy",
+                "zoneOrSort"
+              ],
+              "sample": {
+                "finishedBy": {
+                  "type": "object",
+                  "keys": [
+                    "npcs"
+                  ],
+                  "sample": {
+                    "npcs": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        5895
+                      ]
+                    }
+                  }
+                },
+                "id": 100,
+                "name": "Call of Water",
+                "nextQuestInChain": 96,
+                "objectivesText": {
+                  "type": "array",
+                  "length": 1,
+                  "items": [
+                    "Speak to the Minor Manifestation of Water in Silverpine Forest."
+                  ]
+                },
+                "preQuestSingle": {
+                  "type": "array",
+                  "length": 1,
+                  "items": [
+                    63
+                  ]
+                },
+                "questLevel": 23,
+                "requiredClasses": 64,
+                "requiredLevel": 20,
+                "requiredRaces": 8589934770,
+                "sortId": 82,
+                "startedBy": {
+                  "type": "object",
+                  "keys": [
+                    "objects"
+                  ],
+                  "sample": {
+                    "objects": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        113791
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "1000": {
+              "type": "object",
+              "keys": [
+                "areaId",
+                "exclusiveTo",
+                "finishedBy",
+                "id",
+                "name",
+                "nextQuestInChain",
+                "objectivesText",
+                "questFlags",
+                "questLevel",
+                "requiredLevel",
+                "requiredRaces",
+                "rewardSources",
+                "rewards",
+                "startedBy",
+                "zoneOrSort"
+              ],
+              "sample": {
+                "areaId": 1638,
+                "exclusiveTo": {
+                  "type": "array",
+                  "length": 2,
+                  "items": [
+                    1004,
+                    1018
+                  ]
+                },
+                "finishedBy": {
+                  "type": "object",
+                  "keys": [
+                    "npcs"
+                  ],
+                  "sample": {
+                    "npcs": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        5769
+                      ]
+                    }
+                  }
+                },
+                "id": 1000,
+                "name": "The New Frontier",
+                "nextQuestInChain": 1123,
+                "objectivesText": {
+                  "type": "array",
+                  "length": 1,
+                  "items": [
+                    "Speak with Arch Druid Hamuul Runetotem on the Elder Rise of Thunder Bluff about the Cenarion Circle's call to explore the frontiers of Kalimdor."
+                  ]
+                },
+                "questFlags": 8,
+                "questLevel": 55,
+                "requiredLevel": 54,
+                "requiredRaces": 8589934770,
+                "rewardSources": {
+                  "type": "object",
+                  "keys": [
+                    "xp"
+                  ],
+                  "sample": {
+                    "xp": "tdb"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": "forever-quests-main/data/zones.json",
+          "root_type": "list",
+          "row_count": 96,
+          "samples": [
+            {
+              "type": "object",
+              "keys": [
+                "areaId",
+                "questCount",
+                "uiMapId"
+              ],
+              "sample": {
+                "areaId": 1,
+                "questCount": 49,
+                "uiMapId": 1426
+              }
+            },
+            {
+              "type": "object",
+              "keys": [
+                "areaId",
+                "questCount",
+                "uiMapId"
+              ],
+              "sample": {
+                "areaId": 3,
+                "questCount": 42,
+                "uiMapId": 1418
+              }
+            },
+            {
+              "type": "object",
+              "keys": [
+                "areaId",
+                "questCount",
+                "uiMapId"
+              ],
+              "sample": {
+                "areaId": 4,
+                "questCount": 26,
+                "uiMapId": 1419
+              }
+            }
+          ]
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/meta.json",
+          "root_type": "dict",
+          "root_keys": [
+            "source",
+            "source_url",
+            "credit",
+            "api",
+            "api_meta",
+            "quest_count",
+            "fetched_at_utc",
+            "note"
+          ],
+          "root_key_count": 8,
+          "samples": {
+            "source": "ForeverDB",
+            "source_url": "https://foreverdb.net",
+            "credit": "Data from ForeverDB.net"
+          }
+        },
+        {
+          "path": "forever-quests-main/foreverdb/data/quests.json",
+          "root_type": "dict",
+          "root_keys": [
+            "10",
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1007",
+            "1008",
+            "1009",
+            "101",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "102",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027",
+            "1028",
+            "1029",
+            "103",
+            "1030",
+            "1031",
+            "1032",
+            "1033",
+            "1034",
+            "1035",
+            "1036",
+            "1037",
+            "1038",
+            "1039",
+            "104",
+            "1040",
+            "1041",
+            "1042",
+            "1043",
+            "1044",
+            "1045",
+            "1046",
+            "1047",
+            "1048",
+            "1049",
+            "105",
+            "1050",
+            "1051",
+            "1052",
+            "1053",
+            "1054",
+            "1055",
+            "1056",
+            "1057",
+            "1058",
+            "1059",
+            "106",
+            "1060",
+            "1061",
+            "1062",
+            "1063",
+            "1064",
+            "1065",
+            "1066",
+            "1067",
+            "1068",
+            "1069",
+            "107",
+            "1070",
+            "1071",
+            "1072",
+            "1073",
+            "1074",
+            "1075",
+            "1076",
+            "1077",
+            "1078",
+            "1079",
+            "1080",
+            "1081",
+            "1082",
+            "1083",
+            "1084",
+            "1085",
+            "1086",
+            "1087",
+            "1088",
+            "1089",
+            "109",
+            "1090",
+            "1091"
+          ],
+          "root_key_count": 3862,
+          "samples": {
+            "10": {
+              "type": "object",
+              "keys": [
+                "id",
+                "name",
+                "level",
+                "requiredLevel",
+                "side",
+                "category",
+                "zone",
+                "knownInForever",
+                "source",
+                "starts",
+                "ends",
+                "chain",
+                "updated",
+                "url"
+              ],
+              "sample": {
+                "id": 10,
+                "name": "The Scrimshank Redemption",
+                "level": 48,
+                "requiredLevel": 39,
+                "side": "both",
+                "category": "Tanaris",
+                "zone": {
+                  "type": "object",
+                  "keys": [
+                    "n",
+                    "slug",
+                    "m"
+                  ],
+                  "sample": {
+                    "n": "Tanaris",
+                    "slug": "tanaris",
+                    "m": 1446
+                  }
+                },
+                "knownInForever": true,
+                "source": "classic",
+                "starts": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "npc",
+                    "id": 7724,
+                    "name": "Senior Surveyor Fizzledowser",
+                    "location": {
+                      "type": "object",
+                      "keys": [
+                        "uiMapId",
+                        "zone",
+                        "x",
+                        "y",
+                        "source"
+                      ],
+                      "sample": {
+                        "uiMapId": 1446,
+                        "zone": "Tanaris",
+                        "x": 50.2,
+                        "y": 27.5,
+                        "source": "Classic data (CMaNGOS)"
+                      }
+                    },
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "ends": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "npc",
+                    "id": 7724,
+                    "name": "Senior Surveyor Fizzledowser",
+                    "location": {
+                      "type": "object",
+                      "keys": [
+                        "uiMapId",
+                        "zone",
+                        "x",
+                        "y",
+                        "source"
+                      ],
+                      "sample": {
+                        "uiMapId": 1446,
+                        "zone": "Tanaris",
+                        "x": 50.2,
+                        "y": 27.5,
+                        "source": "Classic data (CMaNGOS)"
+                      }
+                    },
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "chain": {
+                  "type": "object",
+                  "keys": [
+                    "previous",
+                    "next",
+                    "questLine"
+                  ],
+                  "sample": {
+                    "previous": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "object",
+                          "keys": [
+                            "questId",
+                            "name",
+                            "relation",
+                            "source",
+                            "url"
+                          ],
+                          "sample": {
+                            "questId": 82,
+                            "name": "Noxious Lair Investigation",
+                            "relation": "Complete first",
+                            "source": "Classic data (CMaNGOS)",
+                            "url": "https://foreverdb.net/quest/82"
+                          }
+                        }
+                      ]
+                    },
+                    "next": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "object",
+                          "keys": [
+                            "questId",
+                            "name",
+                            "relation",
+                            "source",
+                            "url"
+                          ],
+                          "sample": {
+                            "questId": 110,
+                            "name": "Insect Part Analysis",
+                            "relation": "Complete first",
+                            "source": "Classic data (CMaNGOS)",
+                            "url": "https://foreverdb.net/quest/110"
+                          }
+                        }
+                      ]
+                    },
+                    "questLine": null
+                  }
+                }
+              }
+            },
+            "100": {
+              "type": "object",
+              "keys": [
+                "id",
+                "name",
+                "level",
+                "requiredLevel",
+                "side",
+                "category",
+                "zone",
+                "knownInForever",
+                "source",
+                "starts",
+                "ends",
+                "chain",
+                "updated",
+                "url"
+              ],
+              "sample": {
+                "id": 100,
+                "name": "Call of Water",
+                "level": 23,
+                "requiredLevel": 20,
+                "side": "h",
+                "category": "Shaman",
+                "zone": {
+                  "type": "object",
+                  "keys": [
+                    "n",
+                    "slug",
+                    "m"
+                  ],
+                  "sample": {
+                    "n": "Shaman",
+                    "slug": "shaman",
+                    "m": null
+                  }
+                },
+                "knownInForever": true,
+                "source": "classic",
+                "starts": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "object",
+                    "id": 113791,
+                    "name": "Brazier of Everfount",
+                    "location": {
+                      "type": "object",
+                      "keys": [
+                        "uiMapId",
+                        "zone",
+                        "x",
+                        "y",
+                        "source"
+                      ],
+                      "sample": {
+                        "uiMapId": 1421,
+                        "zone": "Silverpine Forest",
+                        "x": 38.3,
+                        "y": 44.6,
+                        "source": "Classic data (CMaNGOS)"
+                      }
+                    },
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "ends": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "npc",
+                    "id": 5895,
+                    "name": "Minor Manifestation of Water",
+                    "location": null,
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "chain": {
+                  "type": "object",
+                  "keys": [
+                    "previous",
+                    "next",
+                    "questLine"
+                  ],
+                  "sample": {
+                    "previous": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "object",
+                          "keys": [
+                            "questId",
+                            "name",
+                            "relation",
+                            "source",
+                            "url"
+                          ],
+                          "sample": {
+                            "questId": 63,
+                            "name": "Call of Water",
+                            "relation": "Complete first",
+                            "source": "Classic data (CMaNGOS)",
+                            "url": "https://foreverdb.net/quest/63"
+                          }
+                        }
+                      ]
+                    },
+                    "next": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "object",
+                          "keys": [
+                            "questId",
+                            "name",
+                            "relation",
+                            "source",
+                            "url"
+                          ],
+                          "sample": {
+                            "questId": 96,
+                            "name": "Call of Water",
+                            "relation": "Complete first",
+                            "source": "Classic data (CMaNGOS)",
+                            "url": "https://foreverdb.net/quest/96"
+                          }
+                        }
+                      ]
+                    },
+                    "questLine": null
+                  }
+                }
+              }
+            },
+            "1000": {
+              "type": "object",
+              "keys": [
+                "id",
+                "name",
+                "level",
+                "requiredLevel",
+                "side",
+                "category",
+                "zone",
+                "knownInForever",
+                "source",
+                "starts",
+                "ends",
+                "chain",
+                "updated",
+                "url"
+              ],
+              "sample": {
+                "id": 1000,
+                "name": "The New Frontier",
+                "level": 55,
+                "requiredLevel": 54,
+                "side": "h",
+                "category": "Thunder Bluff",
+                "zone": {
+                  "type": "object",
+                  "keys": [
+                    "n",
+                    "slug",
+                    "m"
+                  ],
+                  "sample": {
+                    "n": "Thunder Bluff",
+                    "slug": "thunder-bluff",
+                    "m": 1456
+                  }
+                },
+                "knownInForever": true,
+                "source": "classic",
+                "starts": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "npc",
+                    "id": 10881,
+                    "name": "Bluff Runner Windstrider",
+                    "location": {
+                      "type": "object",
+                      "keys": [
+                        "uiMapId",
+                        "zone",
+                        "x",
+                        "y",
+                        "source"
+                      ],
+                      "sample": {
+                        "uiMapId": 1456,
+                        "zone": "Thunder Bluff",
+                        "x": 44.3,
+                        "y": 58.8,
+                        "source": "Classic data (CMaNGOS)"
+                      }
+                    },
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "ends": {
+                  "type": "object",
+                  "keys": [
+                    "type",
+                    "id",
+                    "name",
+                    "location",
+                    "instance",
+                    "source",
+                    "others"
+                  ],
+                  "sample": {
+                    "type": "npc",
+                    "id": 5769,
+                    "name": "Arch Druid Hamuul Runetotem",
+                    "location": {
+                      "type": "object",
+                      "keys": [
+                        "uiMapId",
+                        "zone",
+                        "x",
+                        "y",
+                        "source"
+                      ],
+                      "sample": {
+                        "uiMapId": 1456,
+                        "zone": "Thunder Bluff",
+                        "x": 78.6,
+                        "y": 28.6,
+                        "source": "Classic data (CMaNGOS)"
+                      }
+                    },
+                    "instance": null,
+                    "source": "Classic data (CMaNGOS)",
+                    "others": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    }
+                  }
+                },
+                "chain": {
+                  "type": "object",
+                  "keys": [
+                    "previous",
+                    "next",
+                    "questLine"
+                  ],
+                  "sample": {
+                    "previous": {
+                      "type": "array",
+                      "length": 0,
+                      "items": []
+                    },
+                    "next": {
+                      "type": "array",
+                      "length": 1,
+                      "items": [
+                        {
+                          "type": "object",
+                          "keys": [
+                            "questId",
+                            "name",
+                            "relation",
+                            "source",
+                            "url"
+                          ],
+                          "sample": {
+                            "questId": 1123,
+                            "name": "Rabine Saturna",
+                            "relation": "Chain link",
+                            "source": "Classic data (CMaNGOS)",
+                            "url": "https://foreverdb.net/quest/1123"
+                          }
+                        }
+                      ]
+                    },
+                    "questLine": null
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "path": "forever-quests-main/manifest.json",
+          "root_type": "dict",
+          "root_keys": [
+            "formatVersion",
+            "dataVersion",
+            "generatedAt",
+            "sources",
+            "note",
+            "questCount",
+            "zoneCount",
+            "questsWithArea",
+            "questsWithSort",
+            "questsWithoutZoneOrSort",
+            "questsWithTdbRewards",
+            "questsWithItems",
+            "questsWithChoice",
+            "questsWithXp",
+            "questsWithMoney",
+            "zephrasQuests",
+            "confirmedForeverQuests",
+            "referencedOnlyQuests",
+            "unmappedAreaIds",
+            "files"
+          ],
+          "root_key_count": 20,
+          "samples": {
+            "formatVersion": 1,
+            "dataVersion": "1.3.0",
+            "generatedAt": "2026-11-01T22:47:57Z"
+          }
+        },
+        {
+          "path": "forever-quests-main/tools/referenced_ids.json",
+          "root_type": "list",
+          "row_count": 58,
+          "samples": [
+            91724,
+            96031,
+            96044
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_ids.json",
+          "root_type": "list",
+          "row_count": 219,
+          "samples": [
+            90902,
+            91208,
+            91209
+          ]
+        },
+        {
+          "path": "forever-quests-main/tools/remaining_sorts.json",
+          "root_type": "dict",
+          "root_keys": [
+            "90902",
+            "91208",
+            "91209",
+            "91282",
+            "91285",
+            "91294",
+            "91316",
+            "91317",
+            "91723",
+            "91725",
+            "91733",
+            "91741",
+            "91743",
+            "91745",
+            "91752",
+            "91758",
+            "91772",
+            "91775",
+            "91777",
+            "91920",
+            "91921",
+            "92124",
+            "92401",
+            "92421",
+            "92422",
+            "92460",
+            "92461",
+            "92462",
+            "92463",
+            "92464",
+            "92465",
+            "92466",
+            "92467",
+            "92468",
+            "92469",
+            "92470",
+            "92471",
+            "92472",
+            "92473",
+            "92474",
+            "92479",
+            "92482",
+            "92483",
+            "92484",
+            "92485",
+            "92514",
+            "92515",
+            "92516",
+            "92517",
+            "92528",
+            "92529",
+            "92532",
+            "92544",
+            "92550",
+            "92551",
+            "92553",
+            "92579",
+            "92595",
+            "92596",
+            "92597",
+            "92598",
+            "92640",
+            "92642",
+            "92643",
+            "92644",
+            "92645",
+            "92646",
+            "92679",
+            "92682",
+            "92683",
+            "92684",
+            "92685",
+            "92693",
+            "92698",
+            "92699",
+            "92700",
+            "92701",
+            "92703",
+            "92706",
+            "92708",
+            "92709",
+            "92727",
+            "92741",
+            "92742",
+            "92744",
+            "92834",
+            "92840",
+            "92849",
+            "92850",
+            "92860",
+            "92871",
+            "92880",
+            "92881",
+            "92909",
+            "92910",
+            "92911",
+            "92947",
+            "93036",
+            "93065",
+            "93089"
+          ],
+          "root_key_count": 327,
+          "samples": {
+            "90902": -141,
+            "91208": -141,
+            "91209": -141
+          }
+        },
+        {
+          "path": "forever-quests-main/tools/zephras_ids.json",
+          "root_type": "list",
+          "row_count": 109,
+          "samples": [
+            92460,
+            92461,
+            92462
+          ]
+        }
+      ],
+      "lua_summaries": [
+        {
+          "path": "forever-quests-main/data/QuestDB.lua",
+          "bytes_uncompressed": 5228270,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "10",
+            "100",
+            "1000",
+            "1001",
+            "1002",
+            "1003",
+            "1004",
+            "1007",
+            "1008",
+            "1009",
+            "101",
+            "1010",
+            "1011",
+            "1012",
+            "1013",
+            "1014",
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "1019",
+            "102",
+            "1020",
+            "1021",
+            "1022",
+            "1023",
+            "1024",
+            "1025",
+            "1026",
+            "1027"
+          ],
+          "text_preview": "-- Generated from data/quests.json by tools/build_lua.py. Do not edit by hand.\nForeverQuestsDB = {\n  [\"quests\"] = {\n    [10] = {\n      [\"areaId\"] = 440,\n      [\"finishedBy\"] = {\n        [\"npcs\"] = {\n          7724,\n        },\n      },\n      [\"id\"] = 10,\n      [\"name\"] = \"The Scrimshank Redemption\",\n      [\"nextQuestInChain\"] = 110,\n      [\"objectives\"] = {\n        [\"items\"] = {\n          {\n            8593,\n          },\n        },\n      },\n      [\"objectivesText\"] = {\n        \"Discover the fate of Junior Surveyor Scrimshank, and bring either him or his surveying equipment to Senior Surveyor Fizzledowser in Gadgetzan.\",\n      },\n      [\"preQuestSingle\"] = {\n        82,\n      },\n      [\"questFlags\"] = 8,\n      [\"questLevel\"] = 48,\n      [\"requiredLevel\"] = 39,\n      [\"requiredRaces\"] = 0,\n      [\"rewardSources\"] = {\n        [\"reputation\"] = \"questiedb\",\n        [\"xp\"] = \"tdb\",\n      },\n      [\"rewards\"] = {\n        [\"reputation\"] = {\n          {\n            [\"amount\"] = 250,\n            [\"factionId\"] = 369,\n          },\n        },\n        [\"xp\"] = {\n          [\"difficulty\"] = 5,\n          [\"multiplier\"] = 1,\n        },\n      },\n      [\"startedBy\"] = {\n        [\"npcs\"] = {\n          7724,\n        },\n      },\n      [\"zoneOrSort\"] = 440,\n    },\n    [100] = {\n      [\"finishedBy\"] = {\n        [\"npcs\"] = {\n          5895,\n        },\n      },\n      [\"id\"] = 100,\n      [\"name\"] = \"Call of Water\",\n      [\"nextQuestInChain\"] = 96,\n      [\"objectivesText\"] = {\n        \"Speak to the Minor Manifestation of Water in Silverpine Forest.\",\n      },\n      [\"preQuestSingle\"] = {\n        63,\n      },\n      [\"questLevel\"] = 23,\n      [\"requiredClasses\"] = 64,\n      [\"requiredLevel\"] = 20,\n      [\"requiredRaces\"] = 8589934770,\n      [\"sortId\"] = 82,\n      [\"startedBy\"] = {\n        [\"objects\"] "
+        },
+        {
+          "path": "forever-quests-main/tools/convert.lua",
+          "bytes_uncompressed": 12199,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [],
+          "text_preview": "-- tools/convert.lua\n-- Converts QuestieDB's Forever quest data into the forever-quests format:\n--   data/quests.json  (canonical, keyed by quest ID)\n--   data/zones.json   (zones that contain quests, with uiMapIDs)\n--   data/QuestDB.lua  (addon-ready Lua, same content as the JSON)\n--   stats.json        (counts for manifest assembly)\n--\n-- Input files are QuestieDB sources, used verbatim:\n--   data/Forever/foreverQuestDB.lua\n--   support/Forever/Zones/areaIdToUiMapId.lua\n--   support/Zones/areaIdToUiMapId.lua (fallback mapping only)\n--\n-- The quest file stores its data as a long string: QuestieDB.questData is a\n-- chunk of the form `return { [questID] = { positional fields } }` where the\n-- positions follow QuestieDB.questKeys (also defined in the same file).\n-- Field names below come from that table at runtime, not from a hardcoded\n-- copy, so a QuestieDB schema change surfaces as a new name instead of a\n-- silent mis-mapping.\n--\n-- Usage: lua5.1 tools/convert.lua <questDB.lua> <foreverArea.lua> <genericArea.lua> <outdir>\n\nlocal questFile, foreverAreaFile, genericAreaFile, outdir = ...\n\n-- Stub the module loader the QuestieDB files expect.\nlocal modules = { ZoneDB = { private = {} } }\nQuestieLoader = {\n  ImportModule = function(_, name)\n    modules[name] = modules[name] or {}\n    return modules[name]\n  end,\n}\n\ndofile(questFile)\nlocal qdb = modules[\"QuestieDB\"]\nassert(qdb.questData, \"questData string not found in quest file\")\nassert(qdb.questKeys, \"questKeys not found in quest file\")\nlocal questsRaw = assert(loadstring(qdb.questData))()\n\n-- index -> field name, from the file's own questKeys table.\nlocal indexToName = {}\nfor name, idx in pairs(qdb.questKeys) do indexToName[idx] = name end\n\n-- Load an area->uiMap table out of a ZoneDB file. Returns base + override.\nlocal"
+        }
+      ],
+      "sqlite_files": []
+    },
+    {
+      "archive": "norgannondb.zip",
+      "archive_bytes": 16208864,
+      "entry_count": 35,
+      "file_count": 29,
+      "uncompressed_bytes": 58541933,
+      "extensions": {
+        "[no extension]": 2,
+        ".png": 1,
+        ".md": 3,
+        ".toc": 1,
+        ".lua": 21,
+        ".tga": 1
+      },
+      "files": [
+        {
+          "path": "NorgannonDB-main/.gitattributes",
+          "bytes": 64,
+          "compressed_bytes": 41
+        },
+        {
+          "path": "NorgannonDB-main/.github/banner.png",
+          "bytes": 378741,
+          "compressed_bytes": 378461
+        },
+        {
+          "path": "NorgannonDB-main/LICENSE",
+          "bytes": 35149,
+          "compressed_bytes": 12112
+        },
+        {
+          "path": "NorgannonDB-main/NOTICE.md",
+          "bytes": 1300,
+          "compressed_bytes": 703
+        },
+        {
+          "path": "NorgannonDB-main/NorgannonDB.toc",
+          "bytes": 696,
+          "compressed_bytes": 355
+        },
+        {
+          "path": "NorgannonDB-main/README.md",
+          "bytes": 5168,
+          "compressed_bytes": 2148
+        },
+        {
+          "path": "NorgannonDB-main/SPEC.md",
+          "bytes": 25234,
+          "compressed_bytes": 9942
+        },
+        {
+          "path": "NorgannonDB-main/core/api.lua",
+          "bytes": 10245,
+          "compressed_bytes": 3281
+        },
+        {
+          "path": "NorgannonDB-main/core/finalize.lua",
+          "bytes": 665,
+          "compressed_bytes": 366
+        },
+        {
+          "path": "NorgannonDB-main/data/index.lua",
+          "bytes": 303094,
+          "compressed_bytes": 110394
+        },
+        {
+          "path": "NorgannonDB-main/data/info.lua",
+          "bytes": 716,
+          "compressed_bytes": 449
+        },
+        {
+          "path": "NorgannonDB-main/data/items.lua",
+          "bytes": 5515429,
+          "compressed_bytes": 1037450
+        },
+        {
+          "path": "NorgannonDB-main/data/npcs.lua",
+          "bytes": 6503231,
+          "compressed_bytes": 1568919
+        },
+        {
+          "path": "NorgannonDB-main/data/objects.lua",
+          "bytes": 1740743,
+          "compressed_bytes": 431675
+        },
+        {
+          "path": "NorgannonDB-main/data/provenance.lua",
+          "bytes": 99119,
+          "compressed_bytes": 54826
+        },
+        {
+          "path": "NorgannonDB-main/data/quests.lua",
+          "bytes": 3837061,
+          "compressed_bytes": 915681
+        },
+        {
+          "path": "NorgannonDB-main/data/recipes.lua",
+          "bytes": 541273,
+          "compressed_bytes": 112950
+        },
+        {
+          "path": "NorgannonDB-main/data/variants.lua",
+          "bytes": 16902,
+          "compressed_bytes": 2765
+        },
+        {
+          "path": "NorgannonDB-main/data/world.lua",
+          "bytes": 449865,
+          "compressed_bytes": 118867
+        },
+        {
+          "path": "NorgannonDB-main/locales/deDE.lua",
+          "bytes": 4284378,
+          "compressed_bytes": 1265517
+        },
+        {
+          "path": "NorgannonDB-main/locales/esES.lua",
+          "bytes": 4110447,
+          "compressed_bytes": 1199256
+        },
+        {
+          "path": "NorgannonDB-main/locales/esMX.lua",
+          "bytes": 4116980,
+          "compressed_bytes": 1199899
+        },
+        {
+          "path": "NorgannonDB-main/locales/frFR.lua",
+          "bytes": 4313113,
+          "compressed_bytes": 1244342
+        },
+        {
+          "path": "NorgannonDB-main/locales/koKR.lua",
+          "bytes": 4552452,
+          "compressed_bytes": 1324160
+        },
+        {
+          "path": "NorgannonDB-main/locales/ptBR.lua",
+          "bytes": 4049265,
+          "compressed_bytes": 1212515
+        },
+        {
+          "path": "NorgannonDB-main/locales/ruRU.lua",
+          "bytes": 6177807,
+          "compressed_bytes": 1470820
+        },
+        {
+          "path": "NorgannonDB-main/locales/zhCN.lua",
+          "bytes": 3726506,
+          "compressed_bytes": 1227787
+        },
+        {
+          "path": "NorgannonDB-main/locales/zhTW.lua",
+          "bytes": 3729862,
+          "compressed_bytes": 1290253
+        },
+        {
+          "path": "NorgannonDB-main/media/icon.tga",
+          "bytes": 16428,
+          "compressed_bytes": 7490
+        }
+      ],
+      "documentation": {
+        "NorgannonDB-main/NOTICE.md": "# NorgannonDB notice\n\nNorgannonDB is free software under the **GNU General Public License v3.0** (see `LICENSE`),\nbecause it contains data from QuestieDB, which is GPL-3.0.\n\n| Source | What | License |\n|---|---|---|\n| QuestieDB / Questie (https://github.com/Questie/Questie) | quests, NPCs, objects, items and their corrections; the source of truth | GPL-3.0 |\n| pfQuest by Shagu (https://github.com/shagu/pfQuest) | data that fills QuestieDB's gaps (drop chances, extra objectives, locales) | MIT, Copyright (c) 2017-2021 Eric Mauser (Shagu) |\n| DungeonJournal by Exehn (ForeverDungeonJournal 1.7.4) | WoW Forever's own instances (bosses, loot, quests, level ranges, entrances) and the loot of the classic dungeons, including what WoW Forever added | used with the author's permission (2026-10-19), on condition of this credit |\n| cmangos classic-db (https://github.com/cmangos/classic-db) | which recipe each recipe item teaches; the trainers' recipes, costs and skill needed; the recipes quests teach | GPL-3.0 |\n| NorgannonDB Collector contributors | sightings and corrections recorded in game | contributed under the Collector's terms |\n\nCompiled and maintained by **Maro**. The generator (tools/norgannondb) lives in the suite\nworkspace; every generated file names its schema version and date.\n",
+        "NorgannonDB-main/README.md": "<p align=\"center\">\n  <img src=\".github/banner.png\" alt=\"NorgannonDB: the open game database for WoW Forever.\" width=\"100%\">\n</p>\n\n<p align=\"center\">\n  <img src=\"https://img.shields.io/badge/WoW%20Forever-1.60.1-e7c66c?style=flat-square\" alt=\"WoW Forever 1.60.1\">\n  <img src=\"https://img.shields.io/badge/schema-1.4-e7c66c?style=flat-square\" alt=\"Schema 1.4\">\n  <img src=\"https://img.shields.io/badge/licence-GPL--3.0-6b5a2e?style=flat-square\" alt=\"Licence: GPL-3.0\">\n  <img src=\"https://img.shields.io/badge/status-early%20development-b0913f?style=flat-square\" alt=\"Status: early development\">\n</p>\n\n> [!WARNING]\n> **Very much a work in progress.** This is an early build for WoW Forever (client 1.60.1), in\n> active development and testing. Expect missing features, rough edges, bugs, and changes that\n> break things between versions. Bug reports and feedback are welcome in\n> [Issues](../../issues).\n\n**NorgannonDB is an open, crowd-sourced game database for WoW Forever**, packaged as an add-on any\nother add-on can load. It's the record behind the NorgannonDB suite, and it's free for anyone to\nbuild on.\n\n## What's inside\n\n- **Quests**: givers, turn-ins, objectives, requirements, chains and rewards.\n- **Creatures and objects**: where they spawn, what they drop and how often, what vendors sell,\n  and the town services they offer.\n- **Items**: where every item comes from, whether dropped, sold, rewarded or crafted.\n- **Dungeons and raids**: wings, bosses in order, each boss's own loot, keys and attunements.\n- **Professions**: every recipe with its skill-up colours, reagents, and where to learn it, using\n  WoW Forever's own recipes and numbers.\n- **Zones, maps and tracking lists**: flight masters, innkeepers, herbs, ore, rares and more.\n- **Nine languages** besides English.\n\n### Built for WoW Forever, and getting better as you play\n\nNorgannonDB starts from the best community data, QuestieDB and pfQuest, and reads WoW Forever's own\ngame tables where Forever changed things. What's still missing or different on Forever, players\nfill in by playing with the **[NorgannonDB Collector](https://github.com/zmarotrix/NorgannonDBCollector)**.\n\n## The NorgannonDB suite\n\n|   | Add-on | |\n|:-:|---|---|\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/clairvoyance.png\" width=\"36\"> | **[Clairvoyance](https://github.com/zmarotrix/Clairvoyance)** | Quest helper: your objectives on the map, minimap and compass, and a modern tracker |\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/oracle.png\" width=\"36\"> | **[Oracle](https://github.com/zmarotrix/Oracle)** | Dungeon and zone atlas: maps, bosses, loot, zones and professions |\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/norgannondb.png\" width=\"36\"> | **NorgannonDB** | The open game database underneath, with **[NorgannonDB Core](https://github.com/zmarotrix/NorgannonDB_Core)**, the shared runtime |\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/collector.png\" width=\"36\"> | **[NorgannonDB Collector](https://github.com/zmarotrix/NorgannonDBCollector)** | Help map Azeroth: improves the database while you play |\n| <img src=\"https://raw.githubusercontent.com/zmarotrix/NorgannonDB_Core/main/.github/suite/retrospect.png\" width=\"36\"> | **[Retrospect](https://github.com/zmarotrix/Retrospect)** | Your characters, account-wide: what each one has, knows and has waiting |\n\n## Getting started\n\nYou don't use NorgannonDB on its own: install it with the add-ons that need it. Download it (**Code →\nDownload ZIP**), extract it into your WoW Forever `Interface/AddOns` folder, and rename the folder\nfrom `NorgannonDB-main` to `NorgannonDB`.\n\n---\n\n## Technical details\n\n<details>\n<summary><b>Using it in your own add-on</b></summary>\n\nThe data contract is [SPEC.md](SPEC.md) (schema 1.4): record shapes, coordinates, localization,\nplayer variants, corrections and the relation indexes.\n\n```lua\n-- in your TOC:  ## Dependencies: NorgannonDB\nlocal DB = NorgannonDB\nif not DB or not DB:RequireSchema(1, 4) then return end\nlocal quest = DB:Get(\"quests\", 788)\nlocal recipe = DB.recipes[2158]\n```\n\n</details>\n\n<details>\n<summary><b>Sources and credits</b></summary>\n\n| Source | What it gives | Licence |\n|---|---|---|\n| [QuestieDB / Questie](https://github.com/Questie/Questie) | quests, NPCs, objects and items; the source of truth | GPL-3.0 |\n| [pfQuest](https://github.com/shagu/pfQuest) by Shagu | drop chances, extra objectives, translations | MIT |\n| DungeonJournal by Exehn | WoW Forever's own instances, bosses and loot | used with the author's permission |\n| [cmangos classic-db](https://github.com/cmangos/classic-db) | recipe sources, trainers, disenchanting | GPL-3.0 |\n| NorgannonDB Collector players | what they recorded in game | the Collector's terms |\n\nFull notices: [NOTICE.md](NOTICE.md).\n\n</details>\n\n<details>\n<summary><b>Licence</b></summary>\n\nNorgannonDB is free software under the [GNU General Public License v3.0](LICENSE), because it\ncontains data from QuestieDB. Compiled and maintained by **Maro**.\n\n</details>\n",
+        "NorgannonDB-main/SPEC.md": "# NorgannonDB data specification — schema 1.9\n\nNorgannonDB is an addon-neutral game database: quests, NPCs, objects, items, loot, vendors,\nspawns, area triggers, zones, maps, factions and tracking categories. Any addon may read it.\nIt ships no UI and needs no other addon.\n\nThis document is the contract. Field names, units and meanings below are stable within a\nschema **major** version. Additive changes (new optional fields, new tables) bump the\n**minor** version. Anything that changes or removes the meaning of an existing field bumps the\nmajor version.\n\n## 1. Loading and versioning\n\n```lua\n-- in your TOC:  ## OptionalDeps: NorgannonDB   (or ## Dependencies: NorgannonDB)\nlocal DB = NorgannonDB\nif not DB or not DB:RequireSchema(1, 1) then return end   -- major 1, at least minor 1\n```\n\n| Field | Meaning |\n|---|---|\n| `NorgannonDB.schema` | `{ major = 1, minor = 9 }` |\n| `NorgannonDB.info` | `{ flavor, interface, build, generated, sources = { {name, version, commit, license} } }` |\n| `NorgannonDB:RequireSchema(major, minMinor)` | `true` if this data can serve a consumer written for that version; otherwise `false, message` |\n| `NorgannonDB:Get(kind, id)` | *(1.1)* the record with every field decoded; same table as `NorgannonDB[kind][id]` |\n| `NorgannonDB:Peek(kind, id)` | *(1.1)* read-only view for bulk scans: a record not decoded yet comes back as a temporary copy and stays packed |\n| `NorgannonDB:PeekLocale(kind, id)` | *(1.1)* the same for the active locale's entry (§4) |\n\nSchema history: **1.9** quest `rewards.xpConfirmed`, and `rewards.xp` is WoW Forever's figure where the game has given it (see Rewards in §3.1). **1.8** item `pvpRank`, `repFaction`, `repStanding` and `side` (what an item needs: an honor rank, a reputation standing, one side) and `index.rewards`. **1.7** recipe `spec` (the crafting specialization a recipe needs) and `index.recipes.specs`. **1.6** quest `leadIn` and `shareable` (DungeonJournal's research on dungeon quests). **1.5** `training` (what each class learns, at which level, for how much and from whom) and `index.training`. **1.4** `recipes` (every crafting recipe: skill-up colours, product, reagents, where it is learned) and `index.recipes`. **1.3** `instances` (dungeons and raids, with wings, bosses in order, each boss's own loot and the quests for them), reference loot table chances filled into `drops`. **1.2** quest `hidden` / `hiddenReason`, the `index` tables (hidden quests are left out of them). **1.1** packed records (§2 \"Packed records\"), `Get`, `Peek`, `PeekLocale`.\n\n## 2. Conventions\n\n* **IDs** are the game's own IDs: quest ID, creature entry, gameobject entry, item ID,\n  AreaTable ID, faction ID, skill line ID, spell ID.\n* **Zones** are AreaTable IDs (`areaId`), never UiMapIDs. Use `NorgannonDB.maps` to convert.\n* **Coordinates** are percentages `0..100` of the zone's map **in the target client's map\n  frame** (for Forever, the Forever map, which differs from Era in Mulgore, Eastern\n  Plaguelands, Redridge Mountains and Stormwind City). `{-1, -1}` means \"inside an instance in\n  this zone, position unknown\".\n* **Spawn lists** (`SpawnList`): `{ [areaId] = { {x, y, respawn, phase}, ... } }`.\n  `respawn` is seconds (`nil`/`0` = unknown). `phase` is an optional phase ID.\n* **Waypoint lists**: `{ [areaId] = { { {x, y}, {x, y}, ... }, ... } }`, one array per path.\n* **Faction reaction**: `\"A\"` friendly to Alliance, `\"H\"` friendly to Horde, `\"AH\"` friendly\n  to both, `nil` hostile to both.\n* **Masks**: `races` and `classes` are bitmasks; `nil` or `0` means \"no restriction\".\n  Race bits are `NorgannonDB.enums.raceMaskById[raceId]` (UnitRace's 3rd return). Forever's race\n  bits go above 2^32, so **test them with arithmetic, never with the 32-bit `bit` library**:\n  `NorgannonDB.HasFlag(mask, flag)` does `mask % (2*flag) >= flag`.\n* **Chances** are percentages (`12.5` = 12.5%). `0` means \"drops, chance unknown or\n  conditional\".\n* **Lists** are plain Lua arrays. Absent means empty. Records never contain empty tables.\n* Records are shared, read-only tables. Copy before mutating, or use corrections (§6).\n\n**Packed records** *(1.1)*. `quests`, `npcs`, `objects`, `items` and the active locale's\n`quests` hold every ID as a real table, so `NorgannonDB.npcs[id]`, `pairs(NorgannonDB.npcs)` and\n`record.field` work as before. To keep memory low, a record's `name` is stored as is and its\nother fields are decoded the first time any of them is read; the decoded record then stays.\nWhat this means for consumers:\n\n* Iterating a whole kind and reading only `name` (or `NorgannonDB:L(kind, id)`) decodes nothing.\n* `pairs(record)` / `next(record)` on a record none of whose other fields has been read yet\n  only sees `name`. Call `NorgannonDB:Get(kind, id)` first when you iterate a record's fields.\n* For scans that read more than `name` from many records once (building your own index), use\n  `NorgannonDB:Peek(kind, id)`: it does not keep the decoded records in memory.\n* `NorgannonDB.provenance[kind][id]` can still be read but cannot be iterated; use\n  `GetProvenance`.\n\n## 3. Entities\n\n### 3.1 `NorgannonDB.quests[questId]`\n\n| Field | Type | Meaning |\n|---|---|---|\n| `name` | string | enUS title (localized in `locales`) |\n| `level` | number | quest level (`-1` = scales with player) |\n| `minLevel`, `maxLevel` | number | player level window |\n| `races`, `classes` | mask | allowed races / classes |\n| `zoneOrSort` | number | `>0` areaId the quest belongs to, `<0` QuestSort (class/profession/holiday category) |\n| `starters` | `{ npcs={}, objects={}, items={} }` | who/what starts it |\n| `finishers` | `{ npcs={}, objects={} }` | who/what completes it |\n| `objectives` | Objectives | see below |\n| `text` | `{ objectives = {lines}, description = string }` | enUS quest text (`$N`, `$C`, `$R`, `$B`, `$G` tokens kept) |\n| `sourceItem` | itemId | item handed out by the starter |\n| `startNote` | string | *(1.3)* where to pick it up, in English, when no starter is known (from DungeonJournal) |\n| `requiredItems` | {itemId} | items needed to start / that are not objectives |\n| `prerequisites` | `{ all = {questIds}, any = {questIds} }` | all of `all` and one of `any` must be complete |\n| `exclusiveTo` | {questIds} | completing/taking one of these locks this quest |\n| `inGroupWith` | {questIds} | quests of the same group |\n| `childQuests` | {questIds} | quests this unlocks |\n| `nextQuestInChain`, `parentQuest` | questId | chain links |\n| `breadcrumbFor` / `breadcrumbs` | questId / {questIds} | optional lead-in quests |\n| `leadIn` | {questIds} | *(1.6)* the quests that must be done before this one is offered, in the order they are done, where DungeonJournal's research knows more than `prerequisites` (WoW Forever's own dungeon quests, mostly). It can name both sides' or classes' versions of a step: skip the ones the player can't take. Never gates availability by itself |\n| `shareable` | `false` | *(1.6)* can't be shared with party members: each player picks it up themselves (from DungeonJournal; absent means shareable or unknown) |\n| `availableStartingWith` | questId | becomes available while that quest is active or done |\n| `availableUntilCompleted` | questId | unavailable once that quest is done |\n| `disabledByQuest` | questId | unavailable while that quest is active |\n| `requiredSkill` | `{skillId, value}` | profession requirement |\n| `requiredRanks` | `{ {skillId, value}, ... }` | alternative profession ranks |\n| `requiredMinRep`, `requiredMaxRep` | `{factionId, value}` | reputation window |\n| `requiredSpell`, `requiredSpecialization` | id | |\n| `flags`, `specialFlags` | mask | QuestFlags / special flags (repeatable=1, event=2, monthly=4, ...) |\n| `event` | true | seasonal / world-event quest |\n| `hidden` | `true` \\| `\"map\"` | *(1.2)* `true`: not obtainable in the game; never offer it (search, map, available quests). `\"map\"`: real, but don't show it as available on the map |\n| `hiddenReason` | string | *(1.2)* `\"questie\"` (Questie's blacklist), `\"notInQuestie\"` (only in pfQuest's client-file data: cut or unconfirmed), `\"placeholder\"` (`<UNUSED>`, `<NYI>`, ...) |\n| `rewards` | Rewards | see below |\n\n**Objectives**\n\n| Field | Type | Meaning |\n|---|---|---|\n| `npcs` | `{ {id, text, icon}, ... }` | kill / talk to |\n| `objects` | `{ {id, text, icon}, ... }` | interact |\n| `items` | `{ {id, text, icon}, ... }` | collect |\n| `reputation` | `{factionId, value}` | reach standing |\n| `killCredit` | `{ {npcs = {ids}, credit = npcId, text, icon}, ... }` | any of `npcs` gives credit for `credit` |\n| `spells` | `{ {id, text, item}, ... }` | cast spell (optionally using item) |\n| `areaTriggers` | {triggerIds} | explore (see `areaTriggers`) |\n| `zones` | {areaIds} | use quest item somewhere in that area |\n| `useItemOn` | `{ [itemId] = { npcs = {[npcId]=spellId}, objects = {[objectId]=spellId} } }` | item must be used on targets |\n| `explore` | `{ text, spawns = SpawnList }` | completion trigger location |\n| `extra` | `{ {spawns, icon, text, index, references}, ... }` | hidden/special objectives |\n\n| `order` | `{ {kind, index}, ... }` | the client's objective index order, e.g. `{ {\"items\",1}, {\"npcs\",1} }`: quest-log objective *n* is `objectives[order[n][1]][order[n][2]]`. Absent when there is at most one objective (the order is then trivial) |\n\n`text` and `icon` inside objective entries are optional overrides.\n\n**Rewards**: `{ xp = number, xpLevel = number, xpConfirmed = true, reputation = { {factionId, value}, ... }, items = {itemIds}, choice = true }`. *(1.3)* `choice`: the items are a choice of one (known for some WoW Forever quests).\n`xp` is the full XP the quest pays, rounded the way the server rounds it. A player more than five levels above `xpLevel` gets less: 80% at six levels above, 60% at seven, 50% from eight on (taken before rounding, so a share of `xp` can be one rounding step off). *(1.9)* `xpConfirmed`: `xp` is the game's own figure, read from the client's quest cache. WoW Forever multiplies many quests' XP (dungeon quests above all, mostly by x1.75 to x2.675), so without `xpConfirmed`, `xp` is Classic's figure from QuestieDB: right for a quest Forever doesn't multiply, short for one it does. `xpConfirmed` with no `xp`: the quest pays no XP.\n`items` lists every item this quest can reward (fixed or choice).\n\n### 3.2 `NorgannonDB.npcs[npcId]`\n\n| Field | Type | Meaning |\n|---|---|---|\n| `name`, `subName` | string | enUS name and title (e.g. \"Weapon Vendor\") |\n| `minLevel`, `maxLevel` | number | |\n| `rank` | number | 0 normal, 1 elite, 2 rare elite, 3 boss, 4 rare |\n| `factionTemplate` | number | FactionTemplate ID |\n| `reaction` | \"A\"/\"H\"/\"AH\"/nil | see §2 |\n| `flags` | mask | NPC flags (`NorgannonDB.enums.npcFlags`) |\n| `zone` | areaId | zone where it is most common |\n| `spawns` | SpawnList | |\n| `waypoints` | WaypointList | patrol paths |\n| `respawn` | number | typical respawn seconds |\n| `questStarts`, `questEnds` | {questIds} | |\n| `sells` | `{ [itemId] = count }` | vendor stock (0 = unlimited/unknown) |\n| `drops` | `{ [itemId] = chance }` | loot (direct; see also `lootTables`) |\n\n### 3.3 `NorgannonDB.objects[objectId]`\n\n`name`, `zone`, `spawns`, `waypoints` (transports), `factionTemplate`, `reaction`,\n`questStarts`, `questEnds`, `respawn`, `drops = { [itemId] = chance }`.\n\n### 3.4 `NorgannonDB.items[itemId]`\n\n| Field | Type | Meaning |\n|---|---|---|\n| `name` | string | enUS name |\n| `level`, `requiredLevel` | number | item level, level to use |\n| `class`, `subClass` | number | ItemClass / subclass |\n| `flags`, `foodType`, `ammoType` | number | |\n| `startQuest` | questId | quest started by this item |\n| `teachesSpell` | spellId | |\n| `relatedQuests` | {questIds} | quests that involve the item |\n| `rewardOf` | {questIds} | quests that reward it |\n| `drops` | `{ npcs = {[npcId]=chance}, objects = {[objectId]=chance}, items = {[containerItemId]=chance}, lootTables = {[tableId]=chance} }` | where it comes from |\n| `vendors` | `{ [npcId] = count }` | who sells it (0 = unlimited/unknown"
+      },
+      "json_summaries": [],
+      "lua_summaries": [
+        {
+          "path": "NorgannonDB-main/data/index.lua",
+          "bytes_uncompressed": 303094,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "1",
+            "73",
+            "108",
+            "137",
+            "171",
+            "172",
+            "236",
+            "241",
+            "242",
+            "259",
+            "260",
+            "316",
+            "352",
+            "390",
+            "406",
+            "462",
+            "497",
+            "534",
+            "548",
+            "558",
+            "614",
+            "615",
+            "618",
+            "620",
+            "636",
+            "708",
+            "774",
+            "785",
+            "787",
+            "796"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\ndo local function f() NorgannonDB.index = {hiddenQuests={[1]=true,[73]=true,[108]=true,[137]=true,[171]=true,[172]=true,[236]=true,[241]=true,[242]=true,[259]=true,[260]=true,[316]=true,[352]=true,[390]=true,[406]=true,[462]=true,[497]=true,[534]=true,[548]=true,[558]=true,[614]=true,[615]=true,[618]=true,[620]=true,[636]=true,[708]=true,[774]=true,[785]=true,[787]=true,[796]=true,[797]=true,[798]=true,[799]=true,[800]=true,[801]=true,[802]=true,[803]=true,[810]=true,[811]=true,[814]=true,[839]=true,[856]=true,[904]=true,[908]=true,[909]=true,[910]=true,[911]=true,[912]=true,[915]=true,[925]=true,[934]=true,[936]=true,[946]=true,[987]=true,[996]=\"map\",[998]=\"map\",[999]=true,[1005]=true,[1006]=true,[1099]=true,[1127]=true,[1155]=true,[1156]=true,[1157]=true,[1158]=true,[1161]=true,[1162]=true,[1163]=true,[1174]=true,[1263]=true,[1277]=true,[1278]=true,[1279]=true,[1280]=true,[1281]=true,[1283]=true,[1288]=true,[1289]=true,[1293]=true,[1294]=true,[1295]=true,[1296]=true,[1297]=true,[1299]=true,[1300]=true,[1318]=true,[1374]=true,[1380]=true,[1381]=true,[1390]=true,[1441]=true,[1460]=true,[1461]=true,[1468]=true,[1479]=true,[1500]=true,[1514]=\"map\",[1558]=true,[1657]=true,[1658]=true,[1659]=true,[1660]=true,[1687]=true,[1800]=true,[2358]=true,[2523]=\"map\",[2868]=true,[2878]=\"map\",[2971]=true,[3064]=true,[3111]=true,[3241]=true,[3363]=\"map\",[3366]=true,[3381]=true,[3383]=true,[3384]=true,[3401]=true,[3403]=true,[3404]=true,[3405]=true,[3422]=true,[3423]=true,[3424]=true,[3425]=true,[3482]=true,[3515]=true,[3516]=true,[3529]=true,[3581]=true,[3622]=true,[3861]=\"map\",[3885]=true,[3911]=true,[4113]=\"map\",[4114]=\"map\",[4115]=\"map\",[4116]=\"map\",[4117]=\"map\",[4118]=\"map\",[4119]=\""
+        },
+        {
+          "path": "NorgannonDB-main/data/items.lua",
+          "bytes_uncompressed": 5515429,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "5623",
+            "2113",
+            "3074",
+            "3160",
+            "4558",
+            "38",
+            "43",
+            "46",
+            "60",
+            "79",
+            "80",
+            "94",
+            "97",
+            "99",
+            "100",
+            "103",
+            "116",
+            "285",
+            "327",
+            "448",
+            "471",
+            "472",
+            "473",
+            "474",
+            "475",
+            "476",
+            "478",
+            "706",
+            "707",
+            "708"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nlocal R = NorgannonDB:_PackedLoader(\"items\")\ndo local function f(R)\nR(17,\"Martin Fury\")\nR(25,\"Worn Shortsword\",[[class=2,level=2,requiredLevel=1,subClass=7]])\nR(35,\"Bent Staff\",[[class=2,level=2,requiredLevel=1,subClass=10]])\nR(36,\"Worn Mace\",[[class=2,level=2,requiredLevel=1,subClass=4]])\nR(37,\"Worn Axe\",[[class=2,level=2,requiredLevel=1]])\nR(38,\"Recruit's Shirt\",[[class=4,level=1]])\nR(39,\"Recruit's Pants\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(40,\"Recruit's Boots\",[[class=4,level=1,subClass=3]])\nR(41,\"OLDRecruit's Belt\")\nR(42,\"OLDSquire's Belt\")\nR(43,\"Squire's Boots\",[[class=4,level=1,subClass=3]])\nR(44,\"Squire's Pants\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(45,\"Squire's Shirt\",[[class=4,drops={npcs={[5623]=0.02}},level=1]])\nR(46,\"OLDFootpad's Belt\")\nR(47,\"Footpad's Shoes\",[[class=4,level=1,subClass=2]])\nR(48,\"Footpad's Pants\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(49,\"Footpad's Shirt\",[[class=4,level=1]])\nR(50,\"OLDInitiate's Belt\")\nR(51,\"Neophyte's Boots\",[[class=4,level=1,subClass=1]])\nR(52,\"Neophyte's Pants\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(53,\"Neophyte's Shirt\",[[class=4,level=1]])\nR(54,\"OLDNovice's Belt\")\nR(55,\"Apprentice's Boots\",[[class=4,level=1,subClass=1]])\nR(56,\"Apprentice's Robe\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(57,\"Acolyte's Robe\",[[class=4,level=1,requiredLevel=1,subClass=1]])\nR(58,\"OLDAcolyte's Belt\")\nR(59,\"Acolyte's Shoes\",[[class=4,level=1,subClass=1]])\nR(60,\"Layered Tunic\",[[class=4,level=5,rewardOf={6},subClass=2]])\nR(61,\"Dwarven Leather Pants\",[[class=4,level=5,rewardOf={183},subClass=2]])\nR(77,\"Deprecated Outfitter Cloth Armor\")\nR(79,\"Dwarven Cloth Britches\",[[class=4,level=5,rewar"
+        },
+        {
+          "path": "NorgannonDB-main/data/npcs.lua",
+          "bytes_uncompressed": 6503231,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "14",
+            "1637",
+            "884",
+            "885",
+            "887",
+            "929",
+            "954",
+            "1129",
+            "1205",
+            "1206",
+            "1210",
+            "1529",
+            "1705",
+            "2409",
+            "2453",
+            "2589",
+            "2592",
+            "2601",
+            "2770",
+            "2772",
+            "2775",
+            "2794",
+            "2835",
+            "2838",
+            "2881",
+            "2882",
+            "2883",
+            "3369",
+            "3385",
+            "3393"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nlocal R = NorgannonDB:_PackedLoader(\"npcs\")\ndo local function f(R)\nR(1,\"Waypoint (Only GM can see it)\",[[factionTemplate=35,maxLevel=1,minLevel=1,reaction=\"AH\",subName=\"Visual\"]])\nR(2,\"Spawn Point (Only GM can see it)\",[[factionTemplate=35,maxLevel=1,minLevel=1,reaction=\"AH\",respawn=25,spawns={[14]={{46.2,9.3}},[1637]={{51.8,84.7}}}]])\nR(3,\"Flesh Eater\",[[drops={[884]=80,[885]=1,[887]=10.21,[929]=1.33,[954]=0.54,[1129]=80,[1205]=2.12,[1206]=0.2,[1210]=0.06,[1529]=0.02,[1705]=0.06,[2409]=0.02,[2453]=0.02,[2589]=11.89,[2592]=24.4,[2601]=0.02,[2770]=0.02,[2772]=0.04,[2775]=0.02,[2794]=1,[2835]=0.02,[2838]=0.02,[2881]=0.02,[2882]=0.02,[2883]=0.02,[3369]=0.02,[3385]=0.75,[3393]=0.02,[3394]=0.02,[3396]=0.02,[3608]=0.02,[3611]=0.02,[3612]=0.02,[3864]=0.02,[4292]=0.02,[4294]=0.02,[4296]=0.02,[4306]=4.58,[4345]=0.02,[4346]=0.02,[4347]=0.02,[4348]=0.02,[4349]=0.02,[4350]=0.02,[4409]=0.02,[4410]=0.02,[4412]=0.02,[4606]=4.73,[4632]=0.02,[5504]=0.02,[5529]=9.89,[5543]=0.02,[5578]=0.02,[5972]=0.02,[6044]=0.02,[6211]=0.02,[6344]=0.02,[6347]=0.02,[6348]=0.02,[6375]=0.02,[6390]=0.02,[6391]=0.02,[6454]=0.02,[6530]=26.7,[6566]=0.03,[6579]=0.02,[6588]=0.0044,[6716]=0.02,[7091]=0.02,[7360]=0.02,[7363]=0.02,[7364]=0.02,[9802]=1.25,[10316]=0.02,[10424]=0.02,[11038]=0.02,[11039]=0.02,[11081]=0.02,[211784]=0,[211853]=0,[211854]=0,[211855]=0,[248682]=0,[248683]=0,[248684]=0,[248685]=0,[248686]=0,[248687]=0,[248688]=0,[248689]=0,[248702]=0,[248703]=0,[248704]=0,[248705]=0,[248706]=0,[248707]=0,[262888]=0},factionTemplate=21,maxLevel=25,minLevel=24,respawn=300,spawns={[10]={{25.06,38.2},{25.37,36.04},{25.69,34.45},{23.81,39.21},{22.81,39.09},{22.04,32.62},{21.7,38.3},{22.2,36.96},{25.37,39.03}}},z"
+        },
+        {
+          "path": "NorgannonDB-main/data/objects.lua",
+          "bytes_uncompressed": 1740743,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "44",
+            "1309",
+            "44",
+            "40",
+            "40",
+            "40",
+            "40",
+            "10",
+            "1923",
+            "10",
+            "44",
+            "2007",
+            "33",
+            "2008",
+            "33",
+            "12",
+            "12",
+            "2005",
+            "33",
+            "2006",
+            "4094",
+            "33",
+            "10",
+            "44",
+            "10",
+            "12",
+            "44",
+            "40",
+            "40",
+            "40"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nlocal R = NorgannonDB:_PackedLoader(\"objects\")\ndo local function f(R)\nR(4,\"Bonfire Damage\")\nR(31,\"Old Lion Statue\",[[questEnds={94},questStarts={248,249},reaction=\"A\",respawn=10,spawns={[44]={{79.4,46.83}}},zone=44]])\nR(32,\"Sunken Chest\",[[drops={[1309]=100},reaction=\"A\",spawns={[44]={{36.43,54.66}}},zone=44]])\nR(33,\"Locked Chest\",[[questEnds={140},respawn=10,spawns={[40]={{25.97,16.91}}},zone=40]])\nR(34,\"Old Jug\",[[questEnds={139},questStarts={140},respawn=10,spawns={[40]={{40.63,17.03}}},zone=40]])\nR(35,\"Captain's Footlocker\",[[questEnds={136},questStarts={138},respawn=10,spawns={[40]={{25.91,47.75}}},zone=40]])\nR(36,\"Broken Barrel\",[[questEnds={138},questStarts={139},respawn=10,spawns={[40]={{40.52,47.79}}},zone=40]])\nR(37,\"Eliza's Tombstone\",[[reaction=\"A\",respawn=10,spawns={[10]={{28.9,30.5}}}]])\nR(38,\"Captain Sanders Chest\")\nR(41,\"Ambassador's Locker\",[[drops={[1923]=100},respawn=600,spawns={[10]={{64.99,66.12}}},zone=10]])\nR(47,\"Wanted: Lieutenant Fangore\",[[questStarts={180},reaction=\"A\",respawn=10,spawns={[44]={{21.66,46.44}}},zone=44]])\nR(52,\"Fall of Gurubashi\",[[drops={[2007]=100},spawns={[33]={{22.95,12.02}}},zone=33]])\nR(54,\"The Emperor's Tomb\",[[drops={[2008]=100},spawns={[33]={{24.7,8.93}}},zone=33]])\nR(55,\"A half-eaten body\",[[questEnds={37},questStarts={45},reaction=\"A\",respawn=900,spawns={[12]={{72.66,60.34}}},zone=12]])\nR(56,\"Rolf's corpse\",[[questEnds={45},questStarts={71},reaction=\"A\",respawn=900,spawns={[12]={{79.8,55.5}}},zone=12]])\nR(57,\"Moon Over the Vale\",[[drops={[2005]=100},spawns={[33]={{29.48,19.14}}},zone=33]])\nR(58,\"Gri'lek the Wanderer\",[[drops={[2006]=100,[4094]=100},spawns={[33]={{24.82,23.03}}},zone=33]])\nR(59,\"Mound of loose dirt\",[["
+        },
+        {
+          "path": "NorgannonDB-main/data/provenance.lua",
+          "bytes_uncompressed": 99119,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "1",
+            "2",
+            "1",
+            "2",
+            "1",
+            "2",
+            "4",
+            "1",
+            "2"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nNorgannonDB.packedProvenance = {default={items=3,npcs=3,objects=3,quests=3},except={items={[1]=\"(*HT(+)X(,A8(,A9(,A=(,\\\\X(,g_(0.*(0<M(0<N(0<O(0?=(0?>(0@7(2d+(38>(3<B(4*G(40[(:5Z(:5[(@+^(HWF(HWG(HWH(I->(I-J(I-d(I-e(I-f(JZO(JZP(K*[(NQa(Q3;(Q3@(Q3A(U1Q(U1R(VCK(VCL(VCM(VCR(VCS(VD@(VEK(VEL(VEM(VSL(VT9(VTK(VTL(VTP(VTX(VT`(VTd(VU9(VV^(VWK(VW](VW`(VZP(VZT(VZU(Y@3(Y@8(YA4(YF9(YW3(YW6(YWI(YWJ(YWK(YWL(YWM(YWN(YWO(YWP(YWQ(YWR(YWS(YWT(YX0(YX1(YX2(YX3(YZ`(YZa(YZb(Y[>(Y[?(Y[@(Y[A(Y[B(Y^6(YbA(Ybd(Ybe(Ybf(Yf8(Yf9(Yf:(YfG(YfT(Ygc(Z(.(Z(1(Z)((Z)Q(Z)R(Z)S(Z)V(Z)X(Z+C(Z+D(Z+F(Z-e(Z-f(Z-g(Z.((Z.G(Z.J(Z.T(Z.V(Z0\\\\(Z1T(Z5[(Z5](Z8O(Z8P(Z91(Z99(Z9T(Z9\\\\(Z9^(Z9_(Z9`(Z9a(Z9b(Z9c(Z9d(Z9e(Z9f(Z9g(Z:((Z:)(Z:1(Z:C(Z:S(Z;8(Z=3(Z=5(Z=7(Z=@(Z=A(Z=B(Z=G(Z=H(Z=I(Z>`(Z@0(Z@1(Z@P(Z@U(Z@V(Z@W(Z@X(Z@Y(Z@Z(Z@[(Z@\\\\(Z@](Z@^(Z@_(ZB*(ZB-(ZIR(ZI[(ZI^(ZIb(ZIg(ZJ1(ZJ5(ZJ8(ZJ:(ZJ;(ZK>(ZKb(ZL*(ZL+(ZL,(ZL-(ZL.(ZSN(ZT7(ZU[(ZU\\\\(ZU](ZYL(ZYM(ZYN(ZYO(ZZ-(ZZ/(ZZJ(ZZK(ZZL(ZZM(ZZN(Z[=(Z[>(Z\\\\3(Z\\\\4(Z\\\\F(Z\\\\G(Z\\\\H(Z\\\\\\\\(Z\\\\_(Z\\\\a(Z]((Z]5(Z]=(Z]?(Z]B(Z]C(Z]D(Z]F(Z]G(Z]H(Z`0(Z`F(Z`P(ZcA(ZcB(ZcC(ZcD(ZcE(ZcG(ZcH(ZcI(ZcJ(ZcK(ZcL(ZdR(ZdW(ZdY(Zde(ZeK(ZeM(ZeO(ZeP(ZeU(ZeV(ZeY(ZeZ(Ze^(Ze`(Zed(Zee(Zef(Zeg(Zf((Zf+(Zf,(Zf-(Zf1(Zf2(ZfG(ZfH(Zf_(Zfd(Zg)(Zg.(Zg3(Zg7(Zg8(Zg9(Zg;(Zg=(Zg>(Zg?(ZgD([*+([*,([*-([*.([*/([*9([*:([*;([*=([*?([*H([*I([*J([*K([30([5<([5Z([5[([60([6C([6T([6V([6X([6Y([6[([6\\\\([6]([6^([6_([6`([6a([6b([6c([6d([78([79([7:([9G([9R([9c([9d([9e([:-([:/([:0([:H([;A([;B([;J([;K([<)([<*([<+([</([<2([<3([<4([<;([<I([<J([<L([<M([<]([=2([=3([=4([=5([>:([>;([>A([>B([?R([A+([A,([AN([B0([B1([B5([BE([BL([CE([CF([CG([CQ([CS([CT([D<([D=([D@([DA([DL([Db([E3([E5([E;([E<([EC([EE([Ec([F)([F*([F,([F.([F/([F0([F1([H1([H3([H;([H>([H?([H@([HK([HL([L"
+        },
+        {
+          "path": "NorgannonDB-main/data/quests.lua",
+          "bytes_uncompressed": 3837061,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "331",
+            "15877",
+            "177788",
+            "15877",
+            "177788",
+            "15883",
+            "177788",
+            "7297",
+            "1200",
+            "12",
+            "12",
+            "40",
+            "33",
+            "44",
+            "15883",
+            "177788",
+            "38",
+            "1",
+            "38",
+            "7297",
+            "1200"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\nlocal R = NorgannonDB:_PackedLoader(\"quests\")\ndo local function f(R)\nR(1,\"The \\\"Chow\\\" Quest (123)aa\",[[hidden=true,hiddenReason=\"questie\",level=4,minLevel=1,races=255,rewards={xp=550,xpConfirmed=true,xpLevel=4},starters={items={6497}},text={description=\"$Tpunk;!  Kill Kobold Vermin, 2 of em. NEW TEST AGAIN\",objectives={\"Kill Kobold Vermin, 2 of em.\"}}]])\nR(2,\"Sharptalon's Claw\",[[finishers={npcs={12696}},inGroupWith={23,24},level=30,minLevel=20,prerequisites={any={6383}},races=8589934770,rewards={reputation={{81,100}},xp=2450,xpConfirmed=true,xpLevel=30},sourceItem=16305,starters={items={16305}},text={description=\"The mighty hippogryph Sharptalon has been slain, with the claw of the felled beast serving as a testament to your victory.  Senani Thunderheart at the Splintertree Post will no doubt be interested in seeing this trophy as proof of your deeds.\",objectives={\"Bring Sharptalon's Claw to Senani Thunderheart at Splintertree Post, Ashenvale.\"}},zoneOrSort=331]])\nR(5,\"Jitters' Growling Gut\",[[breadcrumbs={163},finishers={npcs={272}},flags=8,level=20,minLevel=17,nextQuestInChain=93,races=4294967373,rewards={reputation={{72,25}},xp=390,xpConfirmed=true,xpLevel=20},starters={npcs={288}},text={description=\"I've been stuck hiding in this ghost town for weeks, and I haven't eaten anything but grubs and weeds!  I need some decent food, and I'm willing to trade well for it.$B$BBring me a feast and I'll pay you handsomely.$B$BI heard Chef Grual at the Scarlet Raven Tavern in Darkshire makes very good Dusky Crab Cakes...\",objectives={\"Speak with Chef Grual.\"}},zoneOrSort=10]])\nR(6,\"Bounty on Garrick Padfoot\",[[finishers={npcs={823}},flags=8,level=5,minLevel=2,objectives={items"
+        },
+        {
+          "path": "NorgannonDB-main/data/world.lua",
+          "bytes_uncompressed": 449865,
+          "sampled_field_names": [],
+          "numeric_table_ids_sample": [
+            "1015",
+            "1016",
+            "1017",
+            "1018",
+            "2023",
+            "2043",
+            "2062",
+            "2073",
+            "10429",
+            "10430",
+            "10813",
+            "12000",
+            "12001",
+            "12002",
+            "12006",
+            "12008",
+            "12009",
+            "12010",
+            "12011",
+            "12012",
+            "12013",
+            "12014",
+            "12015",
+            "12016",
+            "12017",
+            "12397",
+            "12398",
+            "24016",
+            "24019",
+            "24024"
+          ],
+          "text_preview": "-- NorgannonDB 1.9 - generated by tools/norgannondb/build.py on 2026-11-22. Do not edit; see SPEC.md.\ndo local function f() NorgannonDB.lootTables = {[1015]={objects={180655}},[1016]={objects={180662}},[1017]={objects={180685}},[1018]={objects={180751,180901}},[2023]={npcs={7073}},[2043]={npcs={10819}},[2062]={npcs={11447,11497,11498}},[2073]={npcs={11120}},[10429]={npcs={10429}},[10430]={npcs={10429}},[10813]={npcs={10813}},[12000]={objects={179703}},[12001]={objects={179703}},[12002]={objects={181366}},[12006]={objects={179501}},[12008]={objects={179564,300400,300401,300402,300403}},[12009]={objects={142140,180165}},[12010]={objects={142142,176636,180164}},[12011]={objects={142143}},[12012]={objects={176583,176638,180167}},[12013]={objects={176584,176639,180168}},[12014]={objects={176586,176640,180166}},[12015]={objects={179564,300400,300401}},[12016]={objects={179564,300400}},[12017]={objects={179564}},[12397]={npcs={12397}},[12398]={npcs={12397}},[24016]={npcs={603,1046,1047,1048,1049,1050,1837,1838,1839,1841,1843,1845,1846,1850,1851,1852,1885,4364,4366,4368,4370,4371,4374,5312,5314,5317,5319,5320,5718,6560,6584,7370,7428,7429,7432,7433,7434,7446,7449,7454,7456,7461,7462,7463,7664,7667,7734,7735,7846,8197,8528,8529,8532,8542,8544,8545,8546,8550,8558,8561,8562,8563,8564,8716,8717,8718,8976,8979,9096,9516,9583,9693,9817,9818,9819,10083,10119,10198,10199,10200,10201,10202,10258,10316,10317,10318,10319,10366,10371,10372,10394,10398,10399,10400,10406,10407,10409,10412,10413,10416,10417,10421,10422,10423,10424,10425,10426,10439,10447,10464,10469,10472,10477,10478,10479,10480,10481,10486,10487,10488,10489,10491,10495,10498,10499,10500,10503,10664,10678,10680,10681,10683,10737,10738,10741,10742,10762,10814,10823,10824,10828,10946,10984,10996,11032,11043,11257,11284,11338,11"
+        }
+      ],
+      "sqlite_files": []
+    },
+    {
+      "archive": "wow_forever_kb.zip",
+      "archive_bytes": 56777,
+      "entry_count": 17,
+      "file_count": 13,
+      "uncompressed_bytes": 162446,
+      "extensions": {
+        ".yml": 1,
+        "[no extension]": 1,
+        ".md": 1,
+        ".py": 8,
+        ".json": 1,
+        ".html": 1
+      },
+      "files": [
+        {
+          "path": "wow-forever-kb-main/.github/workflows/pages.yml",
+          "bytes": 1281,
+          "compressed_bytes": 601
+        },
+        {
+          "path": "wow-forever-kb-main/.gitignore",
+          "bytes": 180,
+          "compressed_bytes": 135
+        },
+        {
+          "path": "wow-forever-kb-main/README.md",
+          "bytes": 9991,
+          "compressed_bytes": 4264
+        },
+        {
+          "path": "wow-forever-kb-main/build_db.py",
+          "bytes": 25495,
+          "compressed_bytes": 8220
+        },
+        {
+          "path": "wow-forever-kb-main/download_data.py",
+          "bytes": 3764,
+          "compressed_bytes": 1640
+        },
+        {
+          "path": "wow-forever-kb-main/export_ai.py",
+          "bytes": 36675,
+          "compressed_bytes": 10964
+        },
+        {
+          "path": "wow-forever-kb-main/export_api.py",
+          "bytes": 5661,
+          "compressed_bytes": 2256
+        },
+        {
+          "path": "wow-forever-kb-main/export_web.py",
+          "bytes": 3385,
+          "compressed_bytes": 1404
+        },
+        {
+          "path": "wow-forever-kb-main/forever_overrides.json",
+          "bytes": 521,
+          "compressed_bytes": 312
+        },
+        {
+          "path": "wow-forever-kb-main/query.py",
+          "bytes": 13539,
+          "compressed_bytes": 4535
+        },
+        {
+          "path": "wow-forever-kb-main/questie_sources.py",
+          "bytes": 15063,
+          "compressed_bytes": 5047
+        },
+        {
+          "path": "wow-forever-kb-main/vmangos_loot.py",
+          "bytes": 7031,
+          "compressed_bytes": 2381
+        },
+        {
+          "path": "wow-forever-kb-main/web/index.html",
+          "bytes": 39860,
+          "compressed_bytes": 12242
+        }
+      ],
+      "documentation": {
+        "wow-forever-kb-main/README.md": "# WoW Forever Armory & item data\n\n> **AI assistants (Claude, ChatGPT…):** to answer gear, quest or loot questions, read\n> https://gblaku.github.io/wow-forever-kb/llms.txt first. It explains how to answer and links\n> to every class, level, item and dungeon page.\n>\n> **Coding agents (Claude Code, Codex…):** you can also query the data directly. No build is needed:\n> ```bash\n> git clone https://github.com/gBlaku/wow-forever-kb && cd wow-forever-kb\n> curl -LO https://gblaku.github.io/wow-forever-kb/wow_forever.db\n> python query.py --class hunter --level 40 --slot ranged      # see --help; or use --sql\n> ```\n\nA free, searchable database of **World of Warcraft: Forever** items, quest rewards and boss loot.\nIt's built from the game client's own data, plus open-source quest and loot databases, and rebuilt\nautomatically every day.\n\n- **Search it:** https://gblaku.github.io/wow-forever-kb/\n- **Query it with SQL in your browser:** [open in Datasette Lite](https://lite.datasette.io/?url=https://gblaku.github.io/wow-forever-kb/wow_forever.db)\n- **Ask an AI:** paste https://gblaku.github.io/wow-forever-kb/llms.txt into Claude or ChatGPT, then\n  ask e.g. \"best weapons for a level 40 hunter\" or \"what drops in Uldaman\"\n- **Use it from code:** plain JSON and CSV files, listed [below](#data-api)\n\n## For players\n\nOpen the [Armory](https://gblaku.github.io/wow-forever-kb/):\n\n1. Pick your **class**, **level** and **slot**, or click a quick button like \"Hunter 40 · one-hand\".\n2. Results are sorted by DPS. Use **Sort by** to sort by a stat such as Agility.\n3. Click an item for its in-game style tooltip and **How to get it**: quest, boss with drop chance,\n   vendor, chest or crafting.\n4. The search box also finds bosses and zones. Try `Herod` or `Uldaman`.\n5. The **Quests** tab lists quests in your level range with what they reward. Rewards your class\n   can't use are crossed out.\n\nItems marked **Classic data** are still hidden in the Forever client. Their stats come from Classic\nand may change.\n\n## For AI assistants\n\n[`llms.txt`](https://gblaku.github.io/wow-forever-kb/llms.txt) is the entry point. It explains the\ndata and links to short Markdown pages an assistant can read in one go:\n\n- `ai/<class>.md`: weapon and armor rules, and links to levels 1-60\n- `ai/<class>/<level>.md`: best items per slot at that level, with stats and how to get each one,\n  plus quests with rewards ([example: hunter 40](https://gblaku.github.io/wow-forever-kb/ai/hunter/40.md))\n- `ai/item/<id>.md`: one item, with every source, drop chance and Wowhead link\n- `ai/zones.md` and `ai/zone/<name>.md`: dungeons, raids and zones, with their bosses and loot\n- `ai/names/<letter>.md`: item name index\n\nEvery link is written out in full because AI browsing tools only open URLs they have already seen.\nRankings use rough per-class stat values (listed on each class page), so the assistant should\nadjust for the player's spec.\n\n## Data API\n\nThere is no server and no key. These are static files on GitHub Pages, served with CORS, so they work\nfrom scripts, spreadsheets, bots and web pages. Base URL: `https://gblaku.github.io/wow-forever-kb/`\n\n| File | What's in it |\n|---|---|\n| [`api/meta.json`](https://gblaku.github.io/wow-forever-kb/api/meta.json) | Game build, when it was generated, counts, sources |\n| [`api/items.json`](https://gblaku.github.io/wow-forever-kb/api/items.json) · [`.csv`](https://gblaku.github.io/wow-forever-kb/api/items.csv) | Every known item (about 23,000), one object/row each |\n| [`api/item_sources.json`](https://gblaku.github.io/wow-forever-kb/api/item_sources.json) · [`.csv`](https://gblaku.github.io/wow-forever-kb/api/item_sources.csv) | How to get each item: quest, drop (with % chance), vendor, chest, crafted |\n| [`api/quests.json`](https://gblaku.github.io/wow-forever-kb/api/quests.json) · [`.csv`](https://gblaku.github.io/wow-forever-kb/api/quests.csv) | Every quest: level, pick-up level, faction, zone, quest giver |\n| [`api/proficiency.json`](https://gblaku.github.io/wow-forever-kb/api/proficiency.json) | Which weapons and armor each class can use, and from what level |\n| [`wow_forever.db`](https://gblaku.github.io/wow-forever-kb/wow_forever.db) | Everything in one SQLite database (about 22 MB) |\n\nIn the JSON files, empty fields are left out. The CSV files have every column.\n\n### Examples\n\nPython:\n\n```python\nimport json, urllib.request\n\nbase = \"https://gblaku.github.io/wow-forever-kb/api/\"\nitems = json.load(urllib.request.urlopen(base + \"items.json\"))\n\nhunter_bit = 1 << (3 - 1)  # class ids: Warrior 1, Paladin 2, Hunter 3, Rogue 4, Priest 5, Shaman 7, Mage 8, Warlock 9, Druid 11\ndaggers = [i for i in items\n           if i.get(\"subclass\") == \"Dagger\" and i.get(\"required_level\", 0) <= 40\n           and (i.get(\"class_mask\", -1) in (-1, 0) or i[\"class_mask\"] & hunter_bit)]\nfor i in sorted(daggers, key=lambda i: -i.get(\"dps\", 0))[:5]:\n    print(i[\"name\"], i.get(\"dps\"), i.get(\"agility\"), i.get(\"source_summary\"))\n```\n\nJavaScript:\n\n```js\nconst items = await (await fetch(\"https://gblaku.github.io/wow-forever-kb/api/items.json\")).json();\nconst ravager = items.find((i) => i.name === \"Ravager\");\nconsole.log(ravager.dps, ravager.source_summary); // \"Drop: Herod (lvl 40 elite, Scarlet Monastery, 25%)\"\n```\n\nSQL in the browser: [best agility weapons up to level 40](https://lite.datasette.io/?url=https://gblaku.github.io/wow-forever-kb/wow_forever.db#/wow_forever?sql=select%20name%2C%20subclass%2C%20required_level%2C%20dps%2C%20agility%2C%20attack_power%2C%20source_summary%0Afrom%20visible_items%0Awhere%20item_class%20%3D%20%27Weapon%27%20and%20required_level%20%3C%3D%2040%20and%20agility%20%3E%200%0Aorder%20by%20dps%20desc%20limit%2020).\nEdit the query and download the results as JSON or CSV.\n\n### Item fields\n\n| Field | Meaning |\n|---|---|\n| `id`, `name`, `wowhead` | Item ID, name, Wowhead link |\n| `quality`, `quality_name` | 0 Poor … 2 Uncommon, 3 Rare, 4 Epic, 5 Legendary |\n| `item_level`, `required_level` | As on the tooltip (`required_level` 0 = no requirement) |\n| `level_hint` | The level the item is really for: required level, or for items with no requirement, the level of its quest or the creature that drops it |\n| `item_class`, `subclass`, `slot` | e.g. Weapon / Dagger / One-Hand, Armor / Leather / Chest |\n| `class_mask`, `classes` | Class restriction (bit = class id − 1; −1 or 0 = everyone) |\n| `speed`, `min_damage`, `max_damage`, `dps` | Weapons (`dps_approx` = 1 for a few hand-tuned weapons) |\n| `armor` | Armor value |\n| `agility`, `strength`, `stamina`, `intellect`, `spirit`, `attack_power`, `crit`, `hit`, `spell_power`, `*_res`, … | Stats |\n| `effects` | Equip / Use / Chance on hit text |\n| `source_types`, `source_summary` | How to get it (summary). Details are in `item_sources` |\n| `estimated` | 1 = hidden in the Forever client; name and stats are from Classic |\n| `bonding`, `is_unique`, `item_set`, `required_reputation`, `sell_price_copper` | As named |\n\n`item_sources` columns: `item_id`, `kind` (quest, drop, vendor, object, crafted, container),\n`source_id` (quest, NPC, chest or spell ID; 0 = world-drop summary), `name`, `min_level`, `max_level`,\n`zone`, `extra` (faction for quests, elite/boss for creatures, recipe info), `chance` (% per kill\nor per chest), and `wowhead` (link to the quest, NPC, chest or recipe).\n\nWowhead links are built from the game's own IDs, so they always point at the right page. For items\nstill hidden in Forever, Wowhead may not show stats until a player finds the item.\n\n## Run it yourself\n\nNeeds Python 3.9+ with nothing else to install.\n\n```bash\npython download_data.py   # game tables, Questie and vmangos data (about 70 MB)\npython build_db.py        # builds wow_forever.db\npython export_web.py      # data for the page\npython export_api.py      # site/ folder: page + API files\npython export_ai.py       # site/llms.txt + site/ai/ pages for AI assistants\npython query.py --class hunter --level 40 --slot one-hand\npython query.py --quests --class hunter --faction horde --level 40\npython query.py --name \"Ravager\"\npython query.py --effect \"dodged or parried\" --slot hands   # Expertise, weapon skill, any effect text\n```\n\nRun `python query.py --help` for all options: class, level, slot, type, quality, stat, source,\nsort, and raw `--sql`.\n\nThe [GitHub Action](.github/workflows/pages.yml) runs these steps every day and publishes `site/`\nto GitHub Pages.\n\n## Where the data comes from\n\n| Data | Source |\n|---|---|\n| Items: names, stats, damage, armor, effects, crafting | WoW Forever client tables (DB2), exported by [wago.tools](https://wago.tools) (product `wowf`). Stats, damage and armor use Blizzard's item-budget formulas and match Wowhead on the items checked |\n| Quests, vendors | [Questie](https://github.com/Questie/QuestieDB) addon's WoW Forever database (`data/Forever`, GPLv3) |\n| Creature and chest loot, drop chances; stats for items still hidden in Forever | [vmangos](https://github.com/vmangos/core) Classic world database (GPLv2) |\n\n## Known limits\n\n- **New Forever content:** quests, loot and items added in WoW Forever aren't in the Questie and\n  vmangos data yet. About 7,500 new Forever items are hidden in the client, so there's no data for\n  them anywhere yet.\n- **Classic data:** Forever kept the Classic required level on 99% and the primary stats on 88% of\n  items visible in both. Treat `estimated` items as close, not exact.\n  Forever reworked weapon skill (smaller bonus, often plus Expertise), so Classic weapon skill on\n  hidden items is flagged. `forever_overrides.json` holds hand-checked Forever tooltips for hidden\n  items (add one only after checking it on Wowhead or in game).\n- **Class rules** follow Classic: Hunters and Shamans wear mail from 40, Warriors and Paladins wear\n  plate from 40.\n- **Random enchantments** (\"of the Monkey\" and similar) aren't included in item stats.\n\nNot affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of\nBlizzard Entertainment, Inc.\n"
+      },
+      "json_summaries": [
+        {
+          "path": "wow-forever-kb-main/forever_overrides.json",
+          "root_type": "dict",
+          "root_keys": [
+            "_about",
+            "14551"
+          ],
+          "root_key_count": 2,
+          "samples": {
+            "_about": "Hand-checked WoW Forever tooltips for items Blizzard still hides in the game files. Fields replace the Classic stand-in values. Add an item only after checking its Forever tooltip ",
+            "14551": {
+              "type": "object",
+              "keys": [
+                "_name",
+                "_checked",
+                "expertise",
+                "other_stats",
+                "effects",
+                "estimated"
+              ],
+              "sample": {
+                "_name": "Edgemaster's Handguards",
+                "_checked": "2026-12-02, Wowhead and foreverchanges.pro Forever tooltip",
+                "expertise": 10,
+                "other_stats": "+1 Weapon Damage | Increased Axes +1 | Increased Daggers +1 | Increased Swords +1",
+                "effects": null,
+                "estimated": 0
+              }
+            }
+          }
+        }
+      ],
+      "lua_summaries": [],
+      "sqlite_files": []
+    }
+  ]
+}
